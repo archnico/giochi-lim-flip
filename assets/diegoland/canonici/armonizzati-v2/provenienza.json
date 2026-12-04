@@ -1,0 +1,142 @@
+{
+  "polpo": {
+    "original": "exec-f0963031-b7eb-4d34-af98-f8bb88743b38.png",
+    "sha256_original": "4ba87799d814d7af7cb4f8f85415121ca3e1d2bca0c88ddb9b6d9420a0bca3ad",
+    "size_original": [
+      1536,
+      1024
+    ],
+    "sha256": "2c07f82e3cafbd8f953a356282169f3dd8ddca27794550bcc826dda3b182a30a",
+    "size": [
+      720,
+      480
+    ],
+    "bytes": 42974
+  },
+  "pesce": {
+    "original": "exec-551aab78-2c67-470e-8447-af780de6f57e.png",
+    "sha256_original": "60701b36a0388bbf891b313f10e333eebc3b9be57edd73663da8079e40a9de2e",
+    "size_original": [
+      1536,
+      1024
+    ],
+    "sha256": "9cbad91c63b7542b2e61a652fe59edf5f88f388ea27bc57753fd4b3f1b239f76",
+    "size": [
+      720,
+      480
+    ],
+    "bytes": 27156
+  },
+  "stella": {
+    "original": "exec-229ec95f-2601-44fa-91a8-a63493af89c4.png",
+    "sha256_original": "4b57b97247c3755e979535f3f9a2074e7f73b405468d8b1a2ef0c9bc5fcac16d",
+    "size_original": [
+      1536,
+      1024
+    ],
+    "sha256": "3f66dbb7cf541ccd915d4b4915f0f77a33783ab58e9ad251d4052e5dd803e374",
+    "size": [
+      720,
+      480
+    ],
+    "bytes": 21966
+  },
+  "squalo": {
+    "original": "exec-b142fb75-2829-4a8a-9765-73c39fe8fe0b.png",
+    "sha256_original": "d256c960e7e9285ccc40c344af23b65a0df9abaa294189ea47b49339045c1fe1",
+    "size_original": [
+      1920,
+      819
+    ],
+    "sha256": "11a5f5d5803ec4365454bc20fde3fecd9cd05d7a0be6a5a9c1a77ef55ee002d9",
+    "size": [
+      720,
+      307
+    ],
+    "bytes": 21868
+  },
+  "scacchi": {
+    "original": "exec-a213c3a0-f92b-4c74-930f-cffc03bea080.png",
+    "sha256_original": "e9b7bf0f58caad5c80fbf0a9897fb815a49f48ad407b10df29e609376c495f4a",
+    "size_original": [
+      1536,
+      1024
+    ],
+    "sha256": "3f6182ae7e58a8ae385970bee25e08f3812433c988a83afdca52e892bd4e2be7",
+    "size": [
+      720,
+      480
+    ],
+    "bytes": 20700
+  },
+  "salvagente": {
+    "original": "exec-bc5932bc-eadd-473d-89dd-bf4ea8ea956d.png",
+    "sha256_original": "9b4fa2cf21ea3d4e87bb2df865c3beb3ad71990d55b996b7749d6d61d068a838",
+    "size_original": [
+      1536,
+      1024
+    ],
+    "sha256": "8d9dc9d91b5f8b0908eb2d924c37af92a6cdcb3ff1e1370cba1e7b4f10b96b03",
+    "size": [
+      720,
+      480
+    ],
+    "bytes": 83652
+  },
+  "belafonte": {
+    "original": "exec-f8b10f01-f90a-4149-a9f5-89d177357bcb.png",
+    "sha256_original": "cdc1c355026aa217af5c88c4859d18cdb9b020600866fa226eb3555d5305578a",
+    "size_original": [
+      1536,
+      1024
+    ],
+    "sha256": "74ee3e7b9ec1ca30cb2e6ec15b0ad53d47002be5c01ff93072c6414dbc7a51f5",
+    "size": [
+      720,
+      480
+    ],
+    "bytes": 30280
+  },
+  "sottomarino": {
+    "original": "exec-07b5bc54-bc70-483d-9a5d-f2408a816601.png",
+    "sha256_original": "f19078204c0ed2a094c68be7c9558a878373e00e9d948ee84d9e974d37adb4b1",
+    "size_original": [
+      1536,
+      1024
+    ],
+    "sha256": "2335d6eae03db9e3f4cdbbaae9235e64e08f8cd52a084f015bfcae67d8c29983",
+    "size": [
+      720,
+      480
+    ],
+    "bytes": 28952
+  },
+  "chitarra": {
+    "original": "exec-be19bf42-de76-483f-8502-c492aeb18f9e.png",
+    "sha256_original": "1fb5af94b11c4ca4de9214502c63c2b81542edc24648e8f55af4b82abe5fc31d",
+    "size_original": [
+      1536,
+      1024
+    ],
+    "sha256": "2393a3fa1715d0cef87b8d8ede4fc453cba2854ce2f9ce8d0840817134dfcc86",
+    "size": [
+      720,
+      480
+    ],
+    "bytes": 32000
+  },
+  "esploratore": {
+    "original": "exec-870d6bad-d0d7-4530-ae5e-79ff2b71cd5f.png",
+    "sha256_original": "8bcf3f86ed30890c8b4faa7606604f718fee99502d2543d4c03e8cc5c3910e39",
+    "size_original": [
+      1024,
+      1536
+    ],
+    "sha256": "08f2994376087bb5e94eddb22a6177ca436c3d765d9a9c8bcf396690939a98d5",
+    "size": [
+      480,
+      720
+    ],
+    "bytes": 32372
+  }
+}
