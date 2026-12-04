@@ -10,18 +10,18 @@
   var catches=[
     {name:'PESCE',src:'assets/diegoland/pesce-canonico.webp'},
     {name:'POLPO',src:'assets/diegoland/polpo-canonico.webp'},
-    {name:'CONCHIGLIA',src:'assets/diegoland/vettori/conchiglia.svg'},
+    {name:'CONCHIGLIA',src:'assets/diegoland/vettori/conchiglia.png'},
     {name:'SOTTOMARINO',src:'assets/diegoland/acqua-sottomarino-canonico.webp'},
-    {name:'CUFFIA',src:'assets/diegoland/vettori/cuffia.svg'},
+    {name:'CUFFIA',src:'assets/diegoland/vettori/cuffia.png'},
     {name:'CHITARRA',src:'assets/diegoland/chitarra-canonica.webp'},
-    {name:'GRANCHIO',src:'assets/diegoland/vettori/granchio.svg'},
-    {name:'CAVALLUCCIO',src:'assets/diegoland/vettori/cavalluccio.svg'},
-    {name:'BALENA',src:'assets/diegoland/vettori/balena.svg'},
-    {name:'NARVALO',src:'assets/diegoland/vettori/narvalo.svg'},
-    {name:'BUSSOLA',src:'assets/diegoland/vettori/bussola.svg'},
-    {name:'BOA',src:'assets/diegoland/vettori/boa.svg'},
-    {name:'FARO',src:'assets/diegoland/vettori/faro.svg'},
-    {name:'RICCIO',src:'assets/diegoland/vettori/riccio.svg'}
+    {name:'GRANCHIO',src:'assets/diegoland/vettori/granchio.png'},
+    {name:'CAVALLUCCIO',src:'assets/diegoland/vettori/cavalluccio.png'},
+    {name:'BALENA',src:'assets/diegoland/vettori/balena.png'},
+    {name:'NARVALO',src:'assets/diegoland/vettori/narvalo.png'},
+    {name:'BUSSOLA',src:'assets/diegoland/vettori/bussola.png'},
+    {name:'BOA',src:'assets/diegoland/vettori/boa.png'},
+    {name:'FARO',src:'assets/diegoland/vettori/faro.png'},
+    {name:'RICCIO',src:'assets/diegoland/vettori/riccio.png'}
   ];
   function create(opts){
     var button=d.getElementById('fishBtn');
@@ -48,7 +48,7 @@
       if(button){
         button.setAttribute('aria-pressed',String(mode==='fish'));
         button.querySelector('span').textContent=mode==='fish'?'ACQUA':'PESCA';
-        button.querySelector('img').src=mode==='fish'?'assets/diegoland/onde.svg':'assets/diegoland/vettori/pesce.svg';
+        button.querySelector('img').src=mode==='fish'?'assets/diegoland/onde.png':'assets/diegoland/vettori/pesce.png';
         button.setAttribute('aria-label',mode==='fish'?'Torna agli schizzi':'Gioca a pescare');
       }
       if(hint)hint.textContent=mode==='fish'?'SEGUI LA LINEA':'FAI SPLASH!';

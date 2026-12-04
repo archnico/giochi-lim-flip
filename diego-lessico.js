@@ -3,7 +3,7 @@
  var base=[
   {word:'APE',emoji:'🐝'}, {word:'UVA',emoji:'🍇'},
   {word:'CANE',image:'assets/habitat/cane.webp',emoji:'🐶'},
-  {word:'RANA',image:'assets/colori/rana.svg',emoji:'🐸'},
+  {word:'RANA',image:'assets/colori/rana.png',emoji:'🐸'},
   {word:'TOPO',emoji:'🐭'},
   {word:'MARE',image:'assets/habitat/mare.webp',emoji:'🌊'},
   {word:'MAMMA',emoji:'👩‍👧'}, {word:'BABBO',emoji:'👨‍👧'}

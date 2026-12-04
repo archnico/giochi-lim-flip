@@ -66,16 +66,16 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 <body>
 <div id="app">
   <div class="top">
-    <strong class="pregra-brand"><img src="assets/icons/kit-v2/pregrafismo.svg" alt=""> PREGRAFISMO</strong>
+    <strong class="pregra-brand"><img src="assets/icons/kit-v2/pregrafismo.png" alt=""> PREGRAFISMO</strong>
     <div class="toolbar">
-      <button type="button" id="home" class="btn">⌂ GIOCHI</button>
-      <button id="fullscreen" type="button" class="btn">⛶ SCHERMO</button>
+      <button type="button" id="home" class="btn" aria-label="Giochi">⌂ GIOCHI</button>
+      <button id="fullscreen" type="button" class="btn" aria-label="Schermo intero">⛶ SCHERMO</button>
       <button id="sound" type="button" class="btn" aria-pressed="true">SUONI</button>
-      <button id="toolToggle" type="button" class="btn" aria-expanded="false" aria-controls="teacherTools">⚙</button>
+      <button id="toolToggle" type="button" class="btn" aria-label="Opzioni" aria-expanded="false" aria-controls="teacherTools">⚙</button>
     </div>
   </div>
   <div id="menu">
-    <div class="intro"><h1><img class="pg-intro-illustration" src="assets/icons/kit-v2/pregrafismo.svg" alt="" draggable="false"></h1><p class="pg-visual-instruction" aria-label="Segui la freccia e raggiungi il cerchio"><img src="assets/diegoland/ui/tocco.svg" alt="" draggable="false"><span aria-hidden="true">→</span><span class="pg-arrival-circle" aria-hidden="true"></span></p></div>
+    <div class="intro"><h1><img class="pg-intro-illustration" src="assets/icons/kit-v2/pregrafismo.png" alt="" draggable="false"></h1><p class="pg-visual-instruction" aria-label="Segui la freccia e raggiungi il cerchio"><img src="assets/diegoland/ui/tocco.png" alt="" draggable="false"><span aria-hidden="true">→</span><span class="pg-arrival-circle" aria-hidden="true"></span></p></div>
     <div class="deck-tabs" role="group" aria-label="Scegli i percorsi">
       <button id="deckPC" type="button" class="deck-tab selected" aria-pressed="true">CLASSICI · 32</button>
       <button id="deckExtra" type="button" class="deck-tab" aria-pressed="false">PERCORSI · 56</button>
@@ -85,7 +85,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
     <div id="chapters" class="chapters"></div>
   </div>
   <div id="play" hidden>
-    <div class="hud"><div><h1 id="ex-title"></h1><p id="ex-subtitle" aria-label="Parti dalla freccia e raggiungi il cerchio"><span class="pg-visual-instruction pg-small-cue"><img src="assets/diegoland/ui/tocco.svg" alt="" draggable="false"><span aria-hidden="true">→</span><span class="pg-arrival-circle" aria-hidden="true"></span></span></p></div><div class="hud-right"><span class="counter" id="ex-counter"></span><span id="mastery-stars" hidden aria-label="Allenamento cinque stelle"></span><div class="meter" aria-label="Avanzamento del disegno"><span id="trace-progress"></span></div></div></div>
+    <div class="hud"><div><h1 id="ex-title"></h1><p id="ex-subtitle" aria-label="Parti dalla freccia e raggiungi il cerchio"><span class="pg-visual-instruction pg-small-cue"><img src="assets/diegoland/ui/tocco.png" alt="" draggable="false"><span aria-hidden="true">→</span><span class="pg-arrival-circle" aria-hidden="true"></span></span></p></div><div class="hud-right"><span class="counter" id="ex-counter"></span><span id="mastery-stars" hidden aria-label="Allenamento cinque stelle"></span><div class="meter" aria-label="Avanzamento del disegno"><span id="trace-progress"></span></div></div></div>
     <div class="board-wrap">
       <div class="illustration-wing left-wing" aria-hidden="true"><svg id="scene-side-left" viewBox="0 0 220 500"></svg></div>
       <div class="illustration-wing right-wing" aria-hidden="true"><svg id="scene-side-right" viewBox="0 0 220 500"></svg></div>
@@ -111,7 +111,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
     <div class="board-tools">
       <button id="chaptersBtn" type="button" class="btn" title="Percorsi" aria-label="Torna ai percorsi">←</button>
       <button id="again" type="button" class="btn" title="Riprova" aria-label="Ricomincia">↻</button>
-      <span class="bottom-hint pg-visual-instruction" aria-hidden="true"><img src="assets/diegoland/ui/tocco.svg" alt="" draggable="false"><span>→</span><span class="pg-arrival-circle" aria-hidden="true"></span></span>
+      <span class="bottom-hint pg-visual-instruction" aria-hidden="true"><img src="assets/diegoland/ui/tocco.png" alt="" draggable="false"><span>→</span><span class="pg-arrival-circle" aria-hidden="true"></span></span>
       <button id="next" type="button" class="btn light" title="Salta o vai avanti" aria-label="Esercizio successivo, salta senza penalità">▶</button>
     </div>
     <div id="teacherTools" class="teacher-tools" hidden>
@@ -341,7 +341,7 @@ function chapterMenu(){state.session++;clearTimers();if(window.DiegoPremio)Diego
  chapters.forEach(function(c,ci){
   if((c.kind||'extra')!==state.deck)return;
   var b=document.createElement('button');b.type='button';b.className='chapter';var done=(progress[c.id]||[]).length;
-  var icons={'pc-prime':'assets/icons/kit-v2/traccia-rette.svg','pc-curve':'assets/icons/kit-v2/traccia-curve.svg','pc-forme':'assets/icons/kit-v2/traccia-cerchi.svg','pc-avventura':'assets/diegoland/acqua-sottomarino-canonico.webp','mare-disegni':'assets/diegoland/pesce-canonico.webp','prime-lettere':'assets/icons/kit-v2/pregrafismo.svg','altre-lettere':'assets/icons/kit-v2/pregrafismo.svg','altre-maiuscole':'assets/icons/kit-v2/pregrafismo.svg','cifre':'assets/icons/kit-v2/numeri.svg'};
+  var icons={'pc-prime':'assets/icons/kit-v2/traccia-rette.png','pc-curve':'assets/icons/kit-v2/traccia-curve.png','pc-forme':'assets/icons/kit-v2/traccia-cerchi.png','pc-avventura':'assets/diegoland/acqua-sottomarino-canonico.webp','mare-disegni':'assets/diegoland/pesce-canonico.webp','prime-lettere':'assets/icons/kit-v2/pregrafismo.png','altre-lettere':'assets/icons/kit-v2/pregrafismo.png','altre-maiuscole':'assets/icons/kit-v2/pregrafismo.png','cifre':'assets/icons/kit-v2/numeri.png'};
   var icon=icons[c.id]||'assets/icons/kit-v2/traccia-'+c.id+'.svg';
   var picture='<img src="'+icon+'" alt="" draggable="false">';
   b.innerHTML='<span class="symbol">'+picture+'</span><span class="name">'+c.title+'</span><span class="detail">'+c.detail+'</span><span class="stars">'+done+' / '+c.levels.length+'</span>';

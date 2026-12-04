@@ -57,7 +57,7 @@ html[data-diego-game="acqua"] header #sound:after{content:"♪";font-size:28px;}
 html[data-diego-game="acqua"] #tapwater{font-size:0;}
 html[data-diego-game="acqua"] #tapwater:after{
  content:"";display:block;width:65px;height:65px;margin:auto;
- background:url("assets/diegoland/ui/tocco.svg") center/contain no-repeat;
+ background:url("assets/diegoland/ui/tocco.png") center/contain no-repeat;
 }
 html[data-diego-game="acqua"] #pool .poolwater{transition:none!important;}
 html[data-diego-game="scacchi"] .controls h1,
