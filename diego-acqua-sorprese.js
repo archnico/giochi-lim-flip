@@ -15,7 +15,13 @@
     {name:'CUFFIA',src:'assets/diegoland/vettori/cuffia.svg'},
     {name:'CHITARRA',src:'assets/diegoland/chitarra-canonica.webp'},
     {name:'GRANCHIO',src:'assets/diegoland/vettori/granchio.svg'},
-    {name:'CAVALLUCCIO',src:'assets/diegoland/vettori/cavalluccio.svg'}
+    {name:'CAVALLUCCIO',src:'assets/diegoland/vettori/cavalluccio.svg'},
+    {name:'BALENA',src:'assets/diegoland/vettori/balena.svg'},
+    {name:'NARVALO',src:'assets/diegoland/vettori/narvalo.svg'},
+    {name:'BUSSOLA',src:'assets/diegoland/vettori/bussola.svg'},
+    {name:'BOA',src:'assets/diegoland/vettori/boa.svg'},
+    {name:'FARO',src:'assets/diegoland/vettori/faro.svg'},
+    {name:'RICCIO',src:'assets/diegoland/vettori/riccio.svg'}
   ];
   function create(opts){
     var button=d.getElementById('fishBtn');

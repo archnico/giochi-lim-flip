@@ -7,7 +7,32 @@
     ['pesce-canonico.webp', 'Pesce'],
     ['chitarra-canonica.webp', 'Chitarra'],
     ['polpo-canonico.webp', 'Polpo'],
-    ['stella-marina-canonica.webp', 'Stella']
+    ['stella-marina-canonica.webp', 'Stella'],
+    ['vettori/balena.svg', 'Balena'],
+    ['vettori/narvalo.svg', 'Narvalo'],
+    ['vettori/foca.svg', 'Foca'],
+    ['vettori/calamaro.svg', 'Calamaro'],
+    ['vettori/bussola.svg', 'Bussola'],
+    ['vettori/fotocamera.svg', 'Fotocamera'],
+    ['vettori/boa.svg', 'Boa'],
+    ['vettori/faro.svg', 'Faro'],
+    ['vettori/vela.svg', 'Vela'],
+    ['vettori/scafandro.svg', 'Scafandro'],
+    ['vettori/robot.svg', 'Robot'],
+    ['vettori/riccio.svg', 'Riccio'],
+    ['vettori/torcia.svg', 'Torcia'],
+    ['vettori/pinne.svg', 'Pinne'],
+    ['vettori/periscopio.svg', 'Periscopio'],
+    ['vettori/tazza.svg', 'Tazza'],
+    ['vettori/valigia.svg', 'Valigia'],
+    ['vettori/stivale.svg', 'Stivale'],
+    ['vettori/timone.svg', 'Timone'],
+    ['vettori/anemone.svg', 'Anemone'],
+    ['vettori/spugna.svg', 'Spugna'],
+    ['vettori/murena.svg', 'Murena'],
+    ['vettori/orca.svg', 'Orca'],
+    ['vettori/delfino.svg', 'Delfino'],
+    ['vettori/pesce-lanterna.svg', 'Pesce lanterna']
   ];
   var round = 0;
   function stop(host) {

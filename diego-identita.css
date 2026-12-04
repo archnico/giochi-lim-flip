@@ -1,0 +1,62 @@
+/* Diego · Identita marina 3: regole condivise, statiche, compatibili Tizen. */
+:root{--diego-radius:14px;--diego-edge:3px}
+html[data-diego-edition] body,html[data-diego-edition] button,html[data-diego-edition] input,html[data-diego-game] body,html[data-diego-game] button{font-family:Arial,Helvetica,sans-serif}
+html[data-diego-edition=flip] #app main{background:#12354E}
+html[data-diego-edition=flip] .diego-direct .diego-menu-card{background:#FFF9EC;border:3px solid #B4CDC2;border-radius:14px;box-shadow:none}
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-pregrafismo,html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-parole{background:#F2D6BD}
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-count,html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-unisci,html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-numeri{background:#FFEFAE}
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-habitat1,html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-colori,html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-acqua{background:#D2E3DE}
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-scacchi,html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-memory{background:#B4CDC2}
+html[data-diego-edition=flip] .diego-direct .diego-menu-art img{filter:none;max-width:100%;max-height:100%}
+html[data-diego-edition=flip] .diego-direct .diego-menu-copy h2{margin:0;letter-spacing:0;font-weight:800}
+@media(min-width:1251px){
+html[data-diego-edition=flip] .diego-direct .diego-menu-card{flex-direction:column;justify-content:center;align-items:center;padding:10px;gap:4px;text-align:center}
+html[data-diego-edition=flip] .diego-direct .diego-menu-copy{flex:none;order:2;width:100%}
+html[data-diego-edition=flip] .diego-direct .diego-menu-art{flex:1;order:1;width:90%;height:72%;max-height:72%;min-height:0}}
+html[data-diego-edition=flip] .gamewrap:not(.flip-section) .gamehead{background:#12354E;border-color:#B4CDC2}
+html[data-diego-edition=flip] .score .star.on{text-shadow:none}
+html[data-diego-edition=flip] .count-board{background:#FFF9EC;border:3px solid #B4CDC2;border-radius:14px;padding:8px;box-sizing:border-box}
+html[data-diego-edition=flip] .count-item{background:#F2D6BD30;border:2px solid #B4CDC2;border-radius:12px}
+html[data-diego-edition=flip] .count-item.counted{background:#D2E3DE;border-color:#08795E}
+html[data-diego-edition=flip] .count-option{box-shadow:none;background:#FFEFAE;border-color:#12354E;border-radius:14px}
+html[data-diego-edition=flip] .count-option.good{background:#D2E3DE;border-color:#08795E}
+html[data-diego-edition=flip] .count-option.bad{background:#FFF9EC;border-color:#B94030}
+html[data-diego-edition=flip] .count-question{color:#12354E}
+html[data-diego-edition=flip] .habitat-animal{background:#FFF9EC;border-radius:14px}
+html[data-diego-edition=flip] .habitatboard{grid-template-rows:minmax(0,1.35fr) minmax(0,1fr)}
+html[data-diego-edition=flip] .habitat-animal>img{max-height:100%;width:100%;height:100%;object-fit:contain}
+html[data-diego-edition=flip] .habitat-name{flex:none;background:#FFEFAE;color:#12354E;border-radius:8px}
+@media(min-width:1000px) and (min-height:580px){
+html[data-diego-edition=flip] .habitat-animal{flex-direction:row;padding:6px 12px;gap:12px}
+html[data-diego-edition=flip] .habitat-animal>img{flex:1;min-width:0;width:74%;height:100%}
+html[data-diego-edition=flip] .habitat-name{max-width:30%;font-size:clamp(24px,3.1vw,48px);overflow-wrap:break-word}}
+html[data-diego-edition=flip] .mem.closed::after{content:"";display:block;width:60%;height:60%;margin:auto;background:url("assets/diegoland/vettori/oblo.svg") center/contain no-repeat}
+html[data-diego-edition=flip] .answer,html[data-diego-edition=flip] .sortitem,html[data-diego-edition=flip] .mem,html[data-diego-edition=flip] .match-photo{box-shadow:none;border-radius:14px}
+html[data-diego-edition=flip] .sortitem{display:flex;align-items:center;justify-content:center;padding:8px}
+html[data-diego-edition=flip] .odd-figure{display:block;width:100%;height:100%;max-height:150px;object-fit:contain;pointer-events:none}
+html[data-diego-edition=flip] .match-photo img{border-radius:8px}
+html[data-diego-game=scacchi] .board{box-shadow:none}
+html[data-diego-edition=web] .tile{box-shadow:none;border-radius:14px}
+html[data-diego-edition] .nextbtn,html[data-diego-edition] #next,html[data-diego-game] #next,.diego-salta{background:#FFEFAE;color:#12354E;border:3px solid #F99D1B;border-radius:14px;box-shadow:none;text-shadow:none}
+html[data-diego-edition] .nextbtn:active,html[data-diego-edition] #next:active,.diego-salta:active{box-shadow:none}
+.diego-premio-oggetto{filter:none;box-shadow:none}
+@media(max-height:520px){html[data-diego-edition=flip] .count-board{padding:3px}}
+
+/* Rifiniture da revisione visiva. */
+@media(min-width:1251px){
+html[data-diego-edition=flip] .diego-direct .diego-menu-card:nth-child(11){grid-column:2}
+}
+@media(min-width:1000px) and (min-height:580px){
+html[data-diego-edition=flip] .habitat-animal>img{flex:0 1 auto;width:auto;max-width:70%;height:100%}
+html[data-diego-edition=flip] .habitat-animal{justify-content:center;gap:clamp(16px,3vw,60px)}
+}
+html[data-diego-edition=flip] .mem.closed{position:relative}
+html[data-diego-edition=flip] .mem.closed::after{position:absolute;left:20%;top:20%;margin:0}
+@media(min-width:1000px){
+html[data-diego-game=scacchi] main{grid-template-columns:minmax(0,1fr) minmax(170px,.26fr);max-width:1250px;justify-items:center}
+html[data-diego-game=scacchi] .controls{width:100%;max-width:300px}
+}
+/* I controlli conservano etichette e stati audio; solo aspetto comune. */
+html[data-diego-edition] header .iconbtn,html[data-diego-edition] header .tool,
+html[data-diego-edition] .top .btn,html[data-diego-game] header button,
+html[data-diego-game] header a{border-radius:10px;box-shadow:none}
