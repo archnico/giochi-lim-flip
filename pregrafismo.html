@@ -79,7 +79,8 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
     <div class="deck-tabs" role="group" aria-label="Scegli i percorsi">
       <button id="deckPC" type="button" class="deck-tab selected" aria-pressed="true">CLASSICI · 32</button>
       <button id="deckExtra" type="button" class="deck-tab" aria-pressed="false">PERCORSI · 56</button>
-      <button id="deckNuovi" type="button" class="deck-tab" aria-pressed="false">DISEGNI E LETTERE · 24</button>
+      <button id="deckNuovi" type="button" class="deck-tab" aria-pressed="false">DISEGNI · 8</button>
+      <button id="deckScrivi" type="button" class="deck-tab" aria-pressed="false">SCRIVI · ABC 123</button>
     </div>
     <div id="chapters" class="chapters"></div>
   </div>
@@ -212,7 +213,7 @@ var chapters=[
 if(!window.PregrafismoPCChapters||window.PregrafismoPCChapters.length!==4)throw new Error('Percorsi PC mancanti');
 chapters=window.PregrafismoPCChapters.concat(chapters,window.PregrafismoNuoviChapters||[]);
 var state={deck:'pc',chapter:-1,level:0,stroke:0,parts:[],samples:[],index:0,down:false,id:null,lastTouch:0,done:false,easy:true,mode:0,mastery:false,masteryStep:0,decorated:false,session:0,zoom:1,source:null,inputLast:null,activeBrush:null,brushLast:null,brushD:'',strokeCaptures:[],errors:0,startedAt:0};
-// Curriculum unico: tutte le 112 schede, nessun menu fra una scheda e l'altra.
+// Percorsi motori separati da lettere e cifre; avanzamento continuo in ciascuna raccolta.
  // Le fasce sono cognitive (retta, diagonale, angolo, curva, onda, anello,
  // forma, combinazione, lettera, disegno), NON moltiplicatori di difficolta'.
  // A parita' di fascia prima meno tratti e meno cambi di direzione.
@@ -223,25 +224,30 @@ function lessonGrade(ci,li){
    'acqua':6,'pc-avventura':6,'prime-lettere':7,'altre-lettere':8,
    'mare-disegni':9}[id];
  if(id==='pc-prime'&&li>=4)band=2;
+ if(id==='altre-maiuscole')band=8;
+ if(id==='cifre')band=8;
  if(id==='prime-lettere'&&li===4)band=0; // I: una linea sola
  if(id==='prime-lettere'&&li===5)band=2; // L: un angolo
  var turns=0;
  paths.forEach(function(p){var m=p.match(/[LlHhVvQqCcSsTtAaZz]/g);turns+=(m||[]).length});
  return band*100+Math.min(75,Math.max(0,paths.length-1)*12+turns*3);
 }
-var learningPath=[];
+var learningPath=[],letterPath=[],numberPath=[];
 chapters.forEach(function(c,ci){c.levels.forEach(function(level,li){
- learningPath.push({ci:ci,li:li,grade:lessonGrade(ci,li)});
+ var route=c.id==='cifre'?numberPath:c.kind==='scrivi'?letterPath:learningPath;
+ route.push({ci:ci,li:li,grade:lessonGrade(ci,li)});
 })});
 learningPath.sort(function(a,b){return a.grade-b.grade||a.ci-b.ci||a.li-b.li});
-function pathIndex(ci,li){for(var i=0;i<learningPath.length;i++){
- if(learningPath[i].ci===ci&&learningPath[i].li===li)return i;
+letterPath.sort(function(a,b){return a.grade-b.grade||a.ci-b.ci||a.li-b.li});
+function routeFor(ci){var c=chapters[ci];return c&&c.id==='cifre'?numberPath:c&&c.kind==='scrivi'?letterPath:learningPath}
+function pathIndex(ci,li){var route=routeFor(ci);for(var i=0;i<route.length;i++){
+ if(route[i].ci===ci&&route[i].li===li)return i;
 }return 0}
 function openAt(n,repeat){
- var i=Math.max(0,Math.min(learningPath.length-1,n)),p=learningPath[i];
+ var route=routeFor(state.chapter),i=Math.max(0,Math.min(route.length-1,n)),p=route[i];
  openLevel(p.ci,p.li,repeat);
 }
-var sessionTimers=[],demoTimer=0,audioCtx=null,progress={},traceRenderTimer=0,masteryProgress={},attempts={};
+var sessionTimers=[],demoTimer=0,progress={},traceRenderTimer=0,masteryProgress={},attempts={};
 // Disegno immediato su Canvas: ogni movimento aggiunge solo un segmento.
 // Nessuna ricostruzione del percorso SVG crescente ad ogni frame sulla Flip.
 var inkCanvas=document.getElementById('ink-canvas');
@@ -282,9 +288,10 @@ function syncInkCanvas(redraw){
 }
 try{progress=JSON.parse(localStorage.getItem('diego-pregrafismo-progress-v1')||'{}')||{}}catch(e){progress={}}
 try{masteryProgress=JSON.parse(localStorage.getItem('diego-pregrafismo-5stelle-v1')||'{}')||{};attempts=JSON.parse(localStorage.getItem('diego-pregrafismo-attempts-v1')||'{}')||{}}catch(e){masteryProgress={};attempts={}}
-function save(){try{localStorage.setItem('diego-pregrafismo-progress-v1',JSON.stringify(progress));
+var progressDirty=false;
+function save(){if(!progressDirty)return;try{localStorage.setItem('diego-pregrafismo-progress-v1',JSON.stringify(progress));
  localStorage.setItem('diego-pregrafismo-5stelle-v1',JSON.stringify(masteryProgress));
- localStorage.setItem('diego-pregrafismo-attempts-v1',JSON.stringify(attempts))}catch(e){}}
+ localStorage.setItem('diego-pregrafismo-attempts-v1',JSON.stringify(attempts));progressDirty=false}catch(e){}}
 function later(fn,ms){var id=setTimeout(fn,ms);sessionTimers.push(id);return id}
 function clearTimers(){sessionTimers.forEach(clearTimeout);sessionTimers=[];if(traceRenderTimer){clearTimeout(traceRenderTimer);traceRenderTimer=0}stopDemo()}
 function svg(tag,attr,parent){var n=document.createElementNS(S,tag);Object.keys(attr||{}).forEach(function(k){n.setAttribute(k,attr[k])});if(parent)parent.appendChild(n);return n}
@@ -296,7 +303,8 @@ function setMessage(text){
 }
 function title(){return chapters[state.chapter].levels[state.level][0]}
 function titoloBreve(){
- var t=title(),parti=t.toUpperCase().match(/[A-ZÀ-Ú]+/g)||[];
+ var t=title();if(chapters[state.chapter].kind==='scrivi')return t.split(' ')[0];
+ var parti=t.toUpperCase().match(/[A-ZÀ-Ú]+/g)||[];
  var v=window.DiegoLessico?window.DiegoLessico.parole(1):[];
  for(var i=0;i<parti.length;i++)for(var j=0;j<v.length;j++)if(parti[i]===v[j].word)return parti[i];
  var lettera=t.match(/^([A-Z]) di /);
@@ -304,7 +312,7 @@ function titoloBreve(){
 }
 function themeIndex(){return state.chapter<4?[0,2,5,6][state.chapter]:Math.min(6,state.chapter-4)}
 function deckButtons(){
- var names=['pc','extra','nuovi'],ids=['deckPC','deckExtra','deckNuovi'];
+ var names=['pc','extra','nuovi','scrivi'],ids=['deckPC','deckExtra','deckNuovi','deckScrivi'];
  names.forEach(function(name,i){var b=document.getElementById(ids[i]),selected=state.deck===name;
   b.className='deck-tab'+(selected?' selected':'');b.setAttribute('aria-pressed',String(selected))});
  menu.className=state.deck+'-deck'
@@ -313,6 +321,7 @@ function setDeck(name){state.deck=name;chapterMenu()}
 document.getElementById('deckPC').onclick=function(){setDeck('pc')};
 document.getElementById('deckExtra').onclick=function(){setDeck('extra')};
 document.getElementById('deckNuovi').onclick=function(){setDeck('nuovi')};
+document.getElementById('deckScrivi').onclick=function(){setDeck('scrivi')};
 
 function effectiveMode(){return state.mastery?Math.max(state.mode,[0,0,1,1,2][state.masteryStep]):state.mode}
 function labelButtons(){var c=chapters[state.chapter],mode=effectiveMode();
@@ -320,7 +329,7 @@ function labelButtons(){var c=chapters[state.chapter],mode=effectiveMode();
  document.getElementById('ex-title').setAttribute('aria-label',title());
  // Suggerimento composto da pittogrammi locali, non da emoji di sistema.
  document.getElementById('ex-subtitle').setAttribute('aria-label',c.levels[state.level][4]||c.title);
- document.getElementById('ex-counter').textContent=(state.routeIndex+1)+' / '+learningPath.length;
+ document.getElementById('ex-counter').textContent=(state.routeIndex+1)+' / '+routeFor(state.chapter).length;
  document.getElementById('easy').textContent=['ASSISTITO','GUIDATO','AUTONOMO'][state.mode];
  document.getElementById('easy').setAttribute('data-mode',String(state.mode));
  document.getElementById('mastery').textContent='5 STELLE';
@@ -328,11 +337,11 @@ function labelButtons(){var c=chapters[state.chapter],mode=effectiveMode();
  var stars=document.getElementById('mastery-stars');stars.hidden=!state.mastery;
  stars.textContent=state.mastery?('5 STELLE · '+(state.masteryStep+(state.done?1:0))+'/5'):'';
 }
-function chapterMenu(){state.session++;clearTimers();state.down=false;state.source=null;state.done=false;state.chapter=-1;menu.hidden=false;play.hidden=true;celebrate.hidden=true;var box=document.getElementById('chapters');clear(box);deckButtons();
+function chapterMenu(){state.session++;clearTimers();if(window.DiegoPremio)DiegoPremio.stop(celebrate);save();state.down=false;state.source=null;state.done=false;state.chapter=-1;menu.hidden=false;play.hidden=true;celebrate.hidden=true;var box=document.getElementById('chapters');clear(box);deckButtons();
  chapters.forEach(function(c,ci){
   if((c.kind||'extra')!==state.deck)return;
   var b=document.createElement('button');b.type='button';b.className='chapter';var done=(progress[c.id]||[]).length;
-  var icons={'pc-prime':'assets/icons/kit-v2/traccia-rette.svg','pc-curve':'assets/icons/kit-v2/traccia-curve.svg','pc-forme':'assets/icons/kit-v2/traccia-cerchi.svg','pc-avventura':'assets/diegoland/acqua-sottomarino-canonico.webp','mare-disegni':'assets/diegoland/pesce-canonico.webp','prime-lettere':'assets/icons/kit-v2/pregrafismo.svg','altre-lettere':'assets/diegoland/esploratore-canonico.webp'};
+  var icons={'pc-prime':'assets/icons/kit-v2/traccia-rette.svg','pc-curve':'assets/icons/kit-v2/traccia-curve.svg','pc-forme':'assets/icons/kit-v2/traccia-cerchi.svg','pc-avventura':'assets/diegoland/acqua-sottomarino-canonico.webp','mare-disegni':'assets/diegoland/pesce-canonico.webp','prime-lettere':'assets/icons/kit-v2/pregrafismo.svg','altre-lettere':'assets/icons/kit-v2/pregrafismo.svg','altre-maiuscole':'assets/icons/kit-v2/pregrafismo.svg','cifre':'assets/icons/kit-v2/numeri.svg'};
   var icon=icons[c.id]||'assets/icons/kit-v2/traccia-'+c.id+'.svg';
   var picture='<img src="'+icon+'" alt="" draggable="false">';
   b.innerHTML='<span class="symbol">'+picture+'</span><span class="name">'+c.title+'</span><span class="detail">'+c.detail+'</span><span class="stars">'+done+' / '+c.levels.length+'</span>';
@@ -341,7 +350,7 @@ function chapterMenu(){state.session++;clearTimers();state.down=false;state.sour
 }
 function stopDemo(){if(demoTimer){clearInterval(demoTimer);demoTimer=0}guide.setAttribute('visibility','hidden')}
 function showDemo(){if(state.chapter<0||state.done||state.down)return;stopDemo();var data=state.parts[state.stroke];if(!data)return;var t0=Date.now(),duration=Math.max(2100,Math.min(4200,data.length*4));guide.setAttribute('visibility','visible');setMessage('GUARDA');demoTimer=setInterval(function(){if(state.down||state.done){stopDemo();return}var p=Math.min(1,(Date.now()-t0)/duration),point=data.path.getPointAtLength(p*data.length);document.getElementById('guide-halo').setAttribute('cx',point.x);document.getElementById('guide-halo').setAttribute('cy',point.y);document.getElementById('guide-hand').setAttribute('cx',point.x);document.getElementById('guide-hand').setAttribute('cy',point.y);if(p>=1){stopDemo();setMessage('TOCCA') }},70)}
-function openLevel(ci,li,repeat){state.session++;clearTimers();if(window.DiegoPremio)DiegoPremio.stop(celebrate);state.chapter=ci;
+function openLevel(ci,li,repeat){state.session++;clearTimers();save();if(window.DiegoPremio)DiegoPremio.stop(celebrate);state.chapter=ci;
  state.deck=chapters[ci].kind||'extra';
  state.level=(li+chapters[ci].levels.length)%chapters[ci].levels.length;
  state.routeIndex=pathIndex(ci,state.level);
@@ -398,7 +407,7 @@ function activate(){
   d.path.setAttribute('opacity',i===state.stroke?[1,.76,.55][m]:(d.completed?'.45':'.16'));
   d.outer.setAttribute('opacity',i===state.stroke?[.76,.45,.20][m]:'.12');
  });
- state.samples=state.parts[state.stroke].samples;state.index=0;state.lastBell=0;state.down=false;
+ state.samples=state.parts[state.stroke].samples;state.index=0;state.lastMeter=-1;state.lastBell=0;state.down=false;
  var first=state.samples[0],last=state.samples[state.samples.length-1];
  // Cerchio di arrivo, anche per percorsi chiusi come la O.
  var finishRadius=dist(first,last)<8?59:40;
@@ -433,9 +442,12 @@ function mapEvent(e){
 function dist(a,b){var x=a.x-b.x,y=a.y-b.y;return Math.sqrt(x*x+y*y)}
 function startGesture(ev,id,source){if(state.chapter<0||state.done||state.down)return false;
  state.touchMatrix=null;var pt=mapEvent(ev),target=state.samples[state.index];
- if(!target||dist(pt,target)>Math.max([112,82,56][effectiveMode()],(board.viewBox.baseVal.width/Math.max(1,board.getBoundingClientRect().width))*26)){setMessage('TOCCA');return false}
+ if(!target||dist(pt,target)>Math.max([145,100,65][effectiveMode()],(board.viewBox.baseVal.width/Math.max(1,board.clientWidth))*55)){setMessage('TOCCA');return false}
  stopDemo();state.down=true;state.id=id;state.source=source||'manual';state.inputLast=pt;
- state.hitWidth=Math.max(1,board.getBoundingClientRect().width);
+ var matrix=state.touchMatrix;
+ state.unitPerPixel=matrix?Math.max(Math.abs(matrix.a),Math.abs(matrix.d)):board.viewBox.baseVal.width/Math.max(1,board.clientWidth);
+ state.tolerance=Math.max([100,65,35][effectiveMode()],state.unitPerPixel*[48,32,20][effectiveMode()]);
+ state.tolerance2=state.tolerance*state.tolerance;
  state.brushLast=pt;state.strokeCaptures.push([[Math.round(pt.x),Math.round(pt.y)]]);
  syncInkCanvas(false);if(inkCtx){inkSegment(pt,{x:pt.x+.1,y:pt.y+.1})}
  renderTrace();return true;
@@ -453,7 +465,7 @@ function scheduleTrace(){
  if(traceRenderTimer)return;
  // Meter/cursor can lag the finger slightly; the real Canvas ink never does.
  // Fewer SVG changes prevent expensive full-scene repaints on the Flip.
- var delay=Math.max(0,125-(Date.now()-(state.lastTraceDraw||0)));
+ var delay=Math.max(0,80-(Date.now()-(state.lastTraceDraw||0)));
  traceRenderTimer=setTimeout(flushTrace,delay);
 }
 // Un unico tratto SVG predefinito: niente percorsi dinamici duplicati nella Flip.
@@ -463,55 +475,56 @@ function renderTrace(){
  var r=state.index/Math.max(1,state.samples.length-1);
  // Never repaint the underlying full SVG path while the finger is moving.
  // Its completed state is applied once in completeStroke().
- if(!state.down)data.ink.style.strokeDashoffset=Math.max(0,data.length*(1-r));
- document.getElementById('trace-progress').style.width=Math.round(100*(state.stroke+r)/state.parts.length)+'%';
- var point=state.samples[state.index],cursor=document.getElementById('cursor');
- if(cursor){cursor.setAttribute('cx',point.x);cursor.setAttribute('cy',point.y);cursor.setAttribute('visibility','visible')}
- if(state.decorated&&window.PregrafismoScene)PregrafismoScene.moveTraveler(point);
+ // Il modello non viene ridipinto finche' il tratto non e' completo.
+ var meter=Math.round(100*(state.stroke+r)/state.parts.length);
+ if(meter!==state.lastMeter){document.getElementById('trace-progress').style.width=meter+'%';state.lastMeter=meter}
+ // Nessun cursore SVG mobile: il tratto canvas segue il dito direttamente.
+ if(state.decorated&&window.PregrafismoScene&&!state.down)PregrafismoScene.moveTraveler(state.samples[state.index]);
 }
 
 function moveStep(pt){
  if(!state.down||state.done)return;
- var lo=Math.max(0,state.index-3),hi=Math.min(state.samples.length-1,state.index+9);
- var best=-1,bestDist=1e9;
- for(var i=lo;i<=hi;i++){var di=dist(pt,state.samples[i]);if(di<bestDist){bestDist=di;best=i}}
- var tolerance=Math.max([68,46,28][effectiveMode()],(board.viewBox.baseVal.width/(state.hitWidth||board.clientWidth||1))*15);
- if(bestDist>tolerance){state.errors++;return}if(best<state.index)return;
- if(best>state.index){
-  state.index=best;
-  var r=state.index/(state.samples.length-1);
-  var phase=Math.min(3,Math.floor(r*4));
-  // Niente sintesi audio lungo il gesto: evita blocchi del thread UI Tizen.
-  if(phase>state.lastBell)state.lastBell=phase;
-  if(r>=.985||(r>.94&&dist(pt,state.samples[state.samples.length-1])<28))completeStroke();
+ // Finestra progressiva come nella pesca: solo distanze al quadrato, nessun DOM.
+ var samples=state.samples,lo=state.index,hi=Math.min(samples.length-1,lo+12);
+ var best=lo,bestDist=Infinity;
+ for(var i=lo;i<=hi;i++){
+  var dx=pt.x-samples[i].x,dy=pt.y-samples[i].y,d=dx*dx+dy*dy;
+  if(d<bestDist){bestDist=d;best=i}
  }
+ if(bestDist>state.tolerance2)return;
+ state.index=best;
+ var r=best/Math.max(1,samples.length-1);
+ // Il cerchio deve essere raggiunto dopo il percorso, anche per forme chiuse.
+ var end=samples[samples.length-1],ex=pt.x-end.x,ey=pt.y-end.y;
+ if(r>=.94&&ex*ex+ey*ey<=state.tolerance2)completeStroke();
 }
 function moveGesture(ev,id){
  if(!state.down||state.id!==id||state.done)return;
- var pt=mapEvent(ev),last=state.inputLast||pt,dd=dist(last,pt);
- // Eventi persi o salti enormi non devono disegnare una linea falsa.
+ var pt=mapEvent(ev),last=state.inputLast||pt;
+ if(!isFinite(pt.x)||!isFinite(pt.y))return;
+ var dx=pt.x-last.x,dy=pt.y-last.y,dd=Math.sqrt(dx*dx+dy*dy);
  if(dd>560){state.inputLast=pt;state.brushLast=null;return}
- // Il pixel arriva subito al dito; non aspetta il timer del percorso SVG.
+ // Disegna subito il tratto reale, una sola operazione canvas per evento.
  var capture=state.strokeCaptures[state.strokeCaptures.length-1];
- if(!state.brushLast||dist(pt,state.brushLast)>2){
+ if(!state.brushLast||dist(pt,state.brushLast)>1){
   if(inkCtx)inkSegment(state.brushLast||pt,pt);
   state.brushLast=pt;
  }
- if(capture&&capture.length<360&&(!capture.length||dist(pt,{x:capture[capture.length-1][0],y:capture[capture.length-1][1]})>8)){
+ if(capture&&capture.length<360&&(!capture.length||dist(pt,{x:capture[capture.length-1][0],y:capture[capture.length-1][1]})>6)){
   capture.push([Math.round(pt.x),Math.round(pt.y)]);
  }
- // A discontinuity cannot earn a completed path. Lost frames get interpolation.
- var count=Math.max(1,Math.min(45,Math.ceil(dd/12)));
+ // Interpolazione limitata: gestisce eventi touch radi senza sqrt per checkpoint.
+ var count=Math.max(1,Math.min(24,Math.ceil(dd/24))),prior=state.index;
  for(var k=1;k<=count;k++){
-  moveStep({x:last.x+(pt.x-last.x)*k/count,y:last.y+(pt.y-last.y)*k/count});
+  moveStep({x:last.x+dx*k/count,y:last.y+dy*k/count});
   if(!state.down||state.done)break;
  }
- if(state.down&&!state.done)scheduleTrace();
+ if(state.down&&!state.done){if(state.index===prior&&dd>state.tolerance)state.errors++;scheduleTrace()}
  state.inputLast=pt;
 }
 function endGesture(id){if(!state.down||state.id!==id)return;flushTrace();
  state.down=false;state.id=null;state.source=null;state.touchMatrix=null;state.inputLast=null;
- state.activeBrush=null;state.brushLast=null;var cursor=document.getElementById('cursor');if(cursor)cursor.setAttribute('visibility','hidden');if(!state.done)setMessage('SEGUI')}
+ state.activeBrush=null;state.brushLast=null;if(!state.done)setMessage('SEGUI')}
 function finishGestureEvent(ev,id){
  if(!state.down||state.id!==id)return;
  // Some Tizen pointerup events report stale (0,0) coordinates; do not
@@ -536,7 +549,7 @@ function finishLevel(){
  a.ultimoTracciato=state.strokeCaptures.slice(-3).map(function(points){return points.filter(function(pt,i){return i%3===0}).slice(-100)});
  attempts[key]=a;
  if(state.mastery&&state.masteryStep===4)masteryProgress[key]=true;
- save();labelButtons();
+ progressDirty=true;later(save,120);labelButtons();
  if(window.DiegoAudio)DiegoAudio.play('successo');setMessage('OK');
  var token=state.session;
  if(window.DiegoPremio)DiegoPremio.show(celebrate,function(){if(state.session===token&&state.done)nextLevel()});
@@ -547,7 +560,7 @@ function nextLevel(){if(state.chapter<0)return;
  if(state.mastery&&state.done&&state.masteryStep<4){
    state.masteryStep++;openLevel(state.chapter,state.level,true);return;
  }
- if(state.routeIndex+1>=learningPath.length){location.href='parole.html';return}
+ if(state.routeIndex+1>=routeFor(state.chapter).length){if(state.deck==='scrivi'){chapterMenu();return}location.href='parole.html';return}
  openAt(state.routeIndex+1);
 }
 function previousLevel(){if(state.chapter<0)return;openAt(state.routeIndex-1)}
@@ -571,7 +584,6 @@ function zoomBoard(delta){
  document.getElementById('zoom-readout').textContent=Math.round(state.zoom*100)+'%';
 }
 
-function chirp(){if(!window.DiegoAudio||!DiegoAudio.isEnabled())return;try{var AudioContext=window.AudioContext||window.webkitAudioContext;if(!AudioContext)return;if(!audioCtx)audioCtx=new AudioContext();var osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),t=audioCtx.currentTime;osc.type='sine';osc.frequency.setValueAtTime(600,t);osc.frequency.exponentialRampToValueAtTime(880,t+.12);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.05,t+.02);gain.gain.exponentialRampToValueAtTime(.0001,t+.18);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+.19)}catch(ignore){}}
 var sound=document.getElementById('sound');function syncSound(){var enabled=window.DiegoAudio?DiegoAudio.isEnabled():false;sound.textContent=enabled?'SUONI':'MUTO';sound.setAttribute('aria-pressed',String(enabled))}
 sound.onclick=function(){if(window.DiegoAudio){DiegoAudio.setEnabled(!DiegoAudio.isEnabled());syncSound();if(DiegoAudio.isEnabled())DiegoAudio.play('bravo')}};
 if(window.DiegoAudio)DiegoAudio.subscribe(syncSound);syncSound();
@@ -616,7 +628,7 @@ document.addEventListener('keydown',function(e){
 });
 document.getElementById('easy').onclick=function(){
  state.mode=(state.mode+1)%3;state.easy=state.mode===0;labelButtons();
- if(state.chapter>=0){state.session++;clearTimers();draw()}
+ if(state.chapter>=0)openLevel(state.chapter,state.level,true)
  setMessage(['ASSISTITO','GUIDATO','AUTONOMO'][state.mode]);
 };
 document.getElementById('mastery').onclick=function(){
@@ -662,6 +674,7 @@ board.addEventListener('touchstart',function(e){
  var t=e.changedTouches[0];
  if(state.down){
   // A true TouchEvent overrides synthetic/partial pointer events on the Flip.
+  if(state.source==='pointer'&&e.touches&&e.touches.length>1)return;
   if(state.source==='pointer'){
    state.source='touch';state.id=t.identifier;state.inputLast=mapEvent(t);
   }
@@ -674,7 +687,7 @@ window.addEventListener('touchmove',function(e){
  if(e.cancelable)e.preventDefault();
  for(var i=0;i<e.changedTouches.length;i++){
   var t=e.changedTouches[i];
-  if(state.source==='pointer'){
+  if(state.source==='pointer'&&(!e.touches||e.touches.length===1)){
    state.source='touch';state.id=t.identifier;state.inputLast=mapEvent(t);
   }
   if(state.source==='touch'&&t.identifier===state.id)moveGesture(t,t.identifier);
@@ -706,10 +719,10 @@ if(!usePointer){
   if(state.source==='mouse')finishGestureEvent(e,'mouse')
  });
 }
-window.addEventListener('resize',function(){if(state.chapter>=0)syncInkCanvas(true)});
+window.addEventListener('resize',function(){state.touchMatrix=null;if(state.chapter>=0){if(state.down)endGesture(state.id);syncInkCanvas(true)}});
 window.addEventListener('blur',function(){state.down=false;state.id=null;state.source=null;stopDemo()});
 document.addEventListener('visibilitychange',function(){if(document.hidden){state.down=false;state.id=null;state.source=null;stopDemo()}});
-window.addEventListener('pagehide',function(){clearTimers();if(audioCtx&&audioCtx.close)try{audioCtx.close()}catch(ignore){}});
+window.addEventListener('pagehide',function(){clearTimers();save()});
 // Riprendi il primo esercizio non completato, senza mostrare le raccolte.
 var firstRoute=0;
 while(firstRoute<learningPath.length-1){
@@ -718,7 +731,7 @@ while(firstRoute<learningPath.length-1){
  firstRoute++;
 }
 openAt(firstRoute);
-window.PregrafismoTest={chapters:chapters,state:state,learningPath:learningPath,openAt:openAt,openLevel:openLevel,nextLevel:nextLevel,previousLevel:previousLevel,chapterMenu:chapterMenu,startGesture:startGesture,moveGesture:moveGesture,endGesture:endGesture,mapEvent:mapEvent,zoomBoard:zoomBoard,panBoard:panBoard};
+window.PregrafismoTest={chapters:chapters,state:state,learningPath:learningPath,letterPath:letterPath,numberPath:numberPath,openAt:openAt,openLevel:openLevel,nextLevel:nextLevel,previousLevel:previousLevel,chapterMenu:chapterMenu,startGesture:startGesture,moveGesture:moveGesture,endGesture:endGesture,mapEvent:mapEvent,zoomBoard:zoomBoard,panBoard:panBoard};
 })();
 </script>
 </body>

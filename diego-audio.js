@@ -2,11 +2,12 @@
 (function (w, d) {
   'use strict';
   var names = { bravo: 'bravo.wav', fantastico: 'fantastico.wav', stella: 'stella.wav', bolle: 'bolle.wav', successo: 'successo.wav' };
+  var single = d.documentElement.getAttribute('data-diego-page')==='pregrafismo', player=null, lastPlay=0;
   var sounds = {}, enabled = true, button = null, listeners = [], sequence = 0;
   try { enabled = w.localStorage.getItem('diego-audio-enabled') !== 'false'; } catch (ignore) {}
   function report(e) { if (w.DiegoRuntime) w.DiegoRuntime.record('audio', e && e.name || 'Risorsa non disponibile'); }
   function reset(a) { try { a.pause(); } catch (ignore) {} try { a.currentTime = 0; } catch (ignore) {} }
-  function stop() { sequence++; Object.keys(sounds).forEach(function (k) { reset(sounds[k]); }); }
+  function stop() { sequence++; if(single){if(player&&!player.paused)reset(player);return;} Object.keys(sounds).forEach(function (k) { reset(sounds[k]); }); }
   function updateButton() {
     if (!button) return;
     button.textContent = enabled ? 'SUONI' : 'MUTO';
@@ -22,6 +23,19 @@
   function play(name) {
     if (!enabled || !names[name] || d.hidden) return false;
     try {
+      if(single){
+        var now=Date.now();
+        // Non accavallare decoder o richieste play/pause durante il premio.
+        if(now-lastPlay<900||(player&&!player.paused&&!player.ended))return false;
+        lastPlay=now;
+        if(!player){player=new w.Audio();player.preload='none';player.volume=.8;
+          var current=player;player.addEventListener('error',function(){report({name:'Audio pregrafismo'});if(player===current)player=null;});}
+        var url='assets/suoni/'+names[name];
+        if(player._diegoName!==name){player.src=url;player._diegoName=name;}else{try{player.currentTime=0;}catch(ignore){}}
+        var pending=player.play();
+        if(pending&&pending.catch)pending.catch(function(e){if(e.name!=='AbortError')report(e);});
+        return true;
+      }
       stop(); var token = sequence, a = sounds[name];
       if (!a) {
         a = new w.Audio('assets/suoni/' + names[name]); a.preload = 'auto'; a.volume = .8;

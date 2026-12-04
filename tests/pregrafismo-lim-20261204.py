@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Synthetic Tizen-like mixed-event regressions for Diego pregrafismo."""
+from pathlib import Path
+import json, socket, subprocess, time, urllib.request
+with socket.socket() as sock:
+    sock.bind(("127.0.0.1", 0)); port=sock.getsockname()[1]
+drv=subprocess.Popen(["geckodriver","--port",str(port)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+session=None
+def wd(method,url,payload=None):
+    raw=json.dumps(payload).encode() if payload is not None else None
+    req=urllib.request.Request(f"http://127.0.0.1:{port}{url}",data=raw,method=method,headers={"Content-Type":"application/json"})
+    with urllib.request.urlopen(req,timeout=25) as resp:return json.load(resp)["value"]
+def js(code):
+    return wd("POST",f"/session/{session}/execute/sync",{"script":code,"args":[]})
+def check(cond,msg):
+    assert cond,msg
+    print("PASS",msg,flush=True)
+try:
+    for _ in range(45):
+        try:wd("GET","/status");break
+        except Exception:time.sleep(.1)
+    session=wd("POST","/session",{"capabilities":{"alwaysMatch":{"browserName":"firefox","moz:firefoxOptions":{"args":["-headless","--width=1920","--height=1080"]}}}})["sessionId"]
+    wd("POST",f"/session/{session}/url",{"url":(Path(__file__).resolve().parents[1]/"pregrafismo.html").as_uri()})
+    check(js("return !!window.PregrafismoTest && !!window.PointerEvent"),"Pagina e PointerEvent presenti")
+    # Start as a PointerEvent; Tizen then provides the actual TouchEvent stream.
+    check(js("""
+    PregrafismoTest.openLevel(0,0);
+    var P=PregrafismoTest,B=document.getElementById('board'),p=P.state.samples[0],q=B.createSVGPoint();
+    q.x=p.x;q.y=p.y;var sc=q.matrixTransform(B.getScreenCTM());
+    B.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,
+      pointerType:'touch',pointerId:42,clientX:sc.x,clientY:sc.y,button:0}));
+    var t={identifier:7,clientX:sc.x,clientY:sc.y};
+    var e=new Event('touchstart',{bubbles:true,cancelable:true});
+    Object.defineProperty(e,'changedTouches',{value:[t]});B.dispatchEvent(e);
+    return P.state.source==='touch' && P.state.id===7 && P.state.down;
+    """),"Il touch reale subentra al pointer senza perdere il contatto")
+    check(js("""
+    var P=PregrafismoTest,B=document.getElementById('board'),p=P.state.samples[25],q=B.createSVGPoint();
+    q.x=p.x;q.y=p.y;var sc=q.matrixTransform(B.getScreenCTM());
+    window.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,
+      pointerType:'touch',pointerId:42,clientX:sc.x,clientY:sc.y}));
+    return P.state.index===0 && P.state.source==='touch';
+    """),"Eventi pointer duplicati ignorati durante il tocco")
+    check(js("""
+    var P=PregrafismoTest,B=document.getElementById('board'),samples=P.state.samples;
+    for(var i=1;i<Math.floor(samples.length*.77);i+=3){
+      var q=B.createSVGPoint();q.x=samples[i].x;q.y=samples[i].y;
+      var sc=q.matrixTransform(B.getScreenCTM());
+      var t={identifier:7,clientX:sc.x,clientY:sc.y};
+      var e=new Event('touchmove',{bubbles:true,cancelable:true});
+      Object.defineProperty(e,'changedTouches',{value:[t]});window.dispatchEvent(e);
+    }
+    var canvas=document.getElementById('ink-canvas');
+    return P.state.index>samples.length*.6 && P.state.down &&
+      canvas.width>0 && P.state.strokeCaptures[0].length>5;
+    """),"Il tocco segue la linea con inchiostro Canvas attivo")
+    time.sleep(.25)
+    check(js("""
+    var P=PregrafismoTest,s=P.state;
+    return s.parts[0].ink.style.strokeDashoffset!=='0' && s.down;
+    """),"Durante il gesto il progresso non ridisegna l'intero percorso SVG")
+    result=js("""
+    var P=PregrafismoTest,B=document.getElementById('board'),samples=P.state.samples;
+    var q=B.createSVGPoint(),p=samples[samples.length-1];
+    q.x=p.x;q.y=p.y;var sc=q.matrixTransform(B.getScreenCTM());
+    var t={identifier:7,clientX:sc.x,clientY:sc.y};
+    var e=new Event('touchend',{bubbles:true,cancelable:true});
+    Object.defineProperty(e,'changedTouches',{value:[t]});window.dispatchEvent(e);
+    return {done:P.state.done,down:P.state.down,source:P.state.source,index:P.state.index,samples:P.state.samples.length,stroke:P.state.stroke,ink:P.state.parts[0].ink.style.strokeDashoffset};
+    """)
+    check(result['done'] and not result['down'] and result['source'] is None and result['ink'] in ('0','0px'),"Il rilascio del dito completa la linea anche senza l'ultimo touchmove")
+    check(js("""
+    PregrafismoTest.openLevel(0,0);
+    var P=PregrafismoTest,B=document.getElementById('board'),p=P.state.samples[0],q=B.createSVGPoint();
+    q.x=p.x;q.y=p.y;var sc=q.matrixTransform(B.getScreenCTM());
+    var t={identifier:81,clientX:sc.x,clientY:sc.y};
+    var e=new Event('touchstart',{bubbles:true,cancelable:true});
+    Object.defineProperty(e,'changedTouches',{value:[t]});B.dispatchEvent(e);
+    var e2=new Event('touchcancel',{bubbles:true,cancelable:true});
+    Object.defineProperty(e2,'changedTouches',{value:[t]});window.dispatchEvent(e2);
+    return !P.state.down && P.state.source===null;
+    """),"Il touchcancel non lascia il disegno bloccato")
+    check(js("""
+    PregrafismoTest.openLevel(4,0);
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board');
+    var toClient=function(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;return q.matrixTransform(B.getScreenCTM())};
+    var start=toClient(S.samples[0]);
+    if(!P.startGesture({clientX:start.x,clientY:start.y},901,'manual'))return false;
+    var points=S.samples.slice();
+    for(var i=1;i<points.length;i+=3){
+       var sc=toClient(points[Math.min(i,points.length-1)]);
+       P.moveGesture({clientX:sc.x,clientY:sc.y},901);
+    }
+    if(S.stroke!==1){var sc=toClient(points[points.length-1]);P.moveGesture({clientX:sc.x,clientY:sc.y},901)}
+    if(S.stroke!==1||S.down||S.samples!==S.parts[1].samples)return false;
+    var second=toClient(S.samples[0]);
+    return P.startGesture({clientX:second.x,clientY:second.y},902,'manual') && S.down && S.stroke===1;
+    """),"Passaggio senza attesa fra due linee nello stesso esercizio")
+    check(js("""
+    var P=PregrafismoTest;
+    if(P.letterPath.length!==26||P.numberPath.length!==10||P.learningPath.length!==96)return false;
+    P.chapterMenu();document.getElementById('deckScrivi').click();
+    return document.querySelectorAll('#chapters .chapter').length===4;
+    """),"Raccolta SCRIVI separata: 26 maiuscole, 10 cifre, 96 percorsi")
+    result=js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),fail=[];
+    function point(p,dx,dy){var q=B.createSVGPoint();q.x=p.x+dx;q.y=p.y+dy;
+      var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    // Use real browser coordinate transforms with intentionally sparse input and 30-unit offset.
+    var route=P.letterPath.concat(P.numberPath);
+    for(var i=0;i<route.length;i++){
+      var r=route[i]; P.openLevel(r.ci,r.li);
+      for(var j=0;j<S.parts.length&&!S.done;j++){
+        var points=S.samples.slice(),id=1000+j;
+        if(!P.startGesture(point(points[0],26,25),id,'manual'))break;
+        for(var k=1;k<points.length&&S.down;k+=3)P.moveGesture(point(points[k],26,25),id);
+        if(S.down)P.moveGesture(point(points[points.length-1],26,25),id);
+        P.endGesture(id);
+        if(S.stroke!==j+1)break;
+      }
+      if(!S.done)fail.push(P.chapters[r.ci].levels[r.li][0]);
+    }
+    return fail;
+    """)
+    check(result==[],"Tutti i 36 caratteri completabili con tocco impreciso: "+str(result))
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board');
+    var r=P.learningPath[0];P.openLevel(r.ci,r.li);
+    function point(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    var points=S.samples.slice(),id=78;
+    P.startGesture(point(points[0]),id,'manual');
+    P.moveGesture(point(points[Math.floor(points.length*.4)]),id);
+    P.endGesture(id);var saved=S.index;
+    if(saved===0||S.done||!P.startGesture(point(points[saved]),id,'manual'))return false;
+    for(var i=saved+1;i<points.length&&S.down;i+=2)P.moveGesture(point(points[i]),id);
+    if(S.down)P.moveGesture(point(points[points.length-1]),id);
+    return S.stroke>=1;
+    """),"Ripresa del tratto dopo sollevamento del dito")
+    check(js("""
+    var P=PregrafismoTest,S=P.state;
+    var n=P.numberPath[P.numberPath.length-1];P.openLevel(n.ci,n.li);P.nextLevel();
+    return S.chapter===-1&&S.deck==='scrivi'&&!document.getElementById('menu').hidden;
+    """),"La fine delle cifre torna a SCRIVI senza entrare in altri giochi")
+    print("OK: regressioni Tizen touch superate",flush=True)
+finally:
+    if session:
+        try:wd("DELETE",f"/session/{session}")
+        except Exception:pass
+    drv.terminate()
