@@ -12,7 +12,7 @@ html[data-diego-edition=flip] .flip-home .flip-acqua .flip-visual{
 html[data-diego-edition=flip] .flip-home .flip-acqua .flip-visual::before{
   content:"";position:absolute;left:1%;bottom:3%;
   width:56%;height:55%;pointer-events:none;
-  opacity:.37;background:url("assets/diegoland/bolle.png") no-repeat center;
+  opacity:.37;background:url("assets/diegoland/carta-v1/bolle.png") no-repeat center;
   background-size:contain;
 }
 html[data-diego-edition=flip] .flip-home .flip-acqua .flip-visual img{position:relative;z-index:1}
@@ -33,7 +33,7 @@ html[data-diego-edition=flip] .flip-home .flip-acqua .flip-visual img{position:r
    Pattern statici e discreti: nessuna animazione o decodifica bitmap. */
 html[data-diego-edition=flip] .flip-games .flip-card::after{
   content:"";position:absolute;right:0;bottom:0;width:43%;height:42%;
-  background:url("assets/diegoland/onde.png") bottom right/100% 100% no-repeat;
+  background:url("assets/diegoland/carta-v1/onde.png") bottom right/100% 100% no-repeat;
   opacity:.10;pointer-events:none;z-index:0;
 }
 html[data-diego-edition=flip] .flip-games .flip-card .flip-visual{position:relative;z-index:1}

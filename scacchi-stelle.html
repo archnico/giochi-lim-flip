@@ -49,8 +49,8 @@ main{max-width:1500px;margin:auto;padding:10px 24px;display:grid;grid-template-c
  .teacher-panel .pick button,.teacher-panel .modes button{font-size:14px;min-height:45px}
  .controls{gap:5px}.controls h1{font-size:24px}.progress{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.star-celebrate.show{animation:none}}
-</style><link rel="stylesheet" href="diego-runtime.css"><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-games.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diego-flusso.css"><link rel="stylesheet" href="diego-premio.css"><script src="diego-flusso.js"></script><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita.css"></head><body>
-<header><strong><img class="chess-brand-logo" src="assets/diegoland/scacchi-logo.webp" alt="" draggable="false">DIEGO · SCACCHI</strong><a href="index.html" aria-label="Giochi" title="Giochi">⌂ MENU</a></header>
+</style><link rel="stylesheet" href="diego-runtime.css"><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-games.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diego-flusso.css"><link rel="stylesheet" href="diego-premio.css"><script src="diego-flusso.js"></script><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita-carta-v1.css"></head><body>
+<header><strong><img class="chess-brand-logo" src="assets/diegoland/menu-canonico-v2/scacchi.png" alt="" draggable="false">DIEGO · SCACCHI</strong><a href="index.html" aria-label="Giochi" title="Giochi">⌂ MENU</a></header>
 <main>
 <div class="board" id="board" aria-label="Scacchiera interattiva"></div>
 <section class="controls">
@@ -80,7 +80,7 @@ main{max-width:1500px;margin:auto;padding:10px 24px;display:grid;grid-template-c
 <div class="hint">Il gioco passa da solo alla prova successiva.</div>
 </div></details>
 </section></main>
-<script src="diego-audio.js"></script><script src="diego-premio.js"></script><script>
+<script src="diego-audio.js"></script><script src="diego-premio-carta-v1.js"></script><script>
 'use strict';
 const plans={
  king:{name:'RE',glyph:'♔',asset:'assets/scacchi/cburnett/wK.png',start:[6,4],
@@ -145,11 +145,11 @@ const flowSteps=[
 ];
 // Due pose dello squalo; berretto ridotto a 1 obiettivo ogni 5.
 const goalImages=[
- 'assets/diegoland/acqua-sottomarino-canonico.webp',
- 'assets/diegoland/squalo-giaguaro-nuoto.webp',
- 'assets/diegoland/squalo-giaguaro-virata.webp',
- 'assets/diegoland/acqua-sottomarino-canonico.webp',
- 'assets/diegoland/berretto.png'
+ 'assets/diegoland/menu-canonico-v2/acqua.png',
+ 'assets/diegoland/menu-canonico-v2/colori.png',
+ 'assets/diegoland/carta-v1/squalo-virata.png',
+ 'assets/diegoland/menu-canonico-v2/acqua.png',
+ 'assets/diegoland/carta-v1/berretto.png'
 ];
 const chessScope=DiegoRuntime.createScope();
 // Tre stelle subito, ma resta disponibile il livello Facile.

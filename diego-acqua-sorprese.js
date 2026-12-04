@@ -8,20 +8,22 @@
   function ease(t){t=clamp(t,0,1);return t*t*(3-2*t);}
   var PI=Math.PI;
   var catches=[
-    {name:'PESCE',src:'assets/diegoland/pesce-canonico.webp'},
-    {name:'POLPO',src:'assets/diegoland/polpo-canonico.webp'},
-    {name:'CONCHIGLIA',src:'assets/diegoland/vettori/conchiglia.png'},
-    {name:'SOTTOMARINO',src:'assets/diegoland/acqua-sottomarino-canonico.webp'},
-    {name:'CUFFIA',src:'assets/diegoland/vettori/cuffia.png'},
-    {name:'CHITARRA',src:'assets/diegoland/chitarra-canonica.webp'},
-    {name:'GRANCHIO',src:'assets/diegoland/vettori/granchio.png'},
-    {name:'CAVALLUCCIO',src:'assets/diegoland/vettori/cavalluccio.png'},
-    {name:'BALENA',src:'assets/diegoland/vettori/balena.png'},
-    {name:'NARVALO',src:'assets/diegoland/vettori/narvalo.png'},
-    {name:'BUSSOLA',src:'assets/diegoland/vettori/bussola.png'},
-    {name:'BOA',src:'assets/diegoland/vettori/boa.png'},
-    {name:'FARO',src:'assets/diegoland/vettori/faro.png'},
-    {name:'RICCIO',src:'assets/diegoland/vettori/riccio.png'}
+    {name:'PESCE',src:'assets/diegoland/menu-canonico-v2/same.png'},
+    {name:'POLPO',src:'assets/diegoland/menu-canonico-v2/unisci.png'},
+    {name:'CONCHIGLIA',src:'assets/diegoland/menu-canonico-v2/pregrafismo.png'},
+    {name:'PAGURO',src:'assets/diegoland/menu-canonico-v2/count.png'},
+    {name:'DELFINO',src:'assets/diegoland/menu-canonico-v2/habitat1.png'},
+    {name:'SOTTOMARINO',src:'assets/diegoland/menu-canonico-v2/acqua.png'},
+    {name:'CUFFIA',src:'assets/diegoland/carta-v1/vettori/cuffia.png'},
+    {name:'CHITARRA',src:'assets/diegoland/menu-canonico-v2/odd.png'},
+    {name:'GRANCHIO',src:'assets/diegoland/carta-v1/vettori/granchio.png'},
+    {name:'CAVALLUCCIO',src:'assets/diegoland/carta-v1/vettori/cavalluccio.png'},
+    {name:'BALENA',src:'assets/diegoland/carta-v1/vettori/balena.png'},
+    {name:'NARVALO',src:'assets/diegoland/carta-v1/vettori/narvalo.png'},
+    {name:'BUSSOLA',src:'assets/diegoland/carta-v1/vettori/bussola.png'},
+    {name:'BOA',src:'assets/diegoland/carta-v1/vettori/boa.png'},
+    {name:'FARO',src:'assets/diegoland/carta-v1/vettori/faro.png'},
+    {name:'RICCIO',src:'assets/diegoland/carta-v1/vettori/riccio.png'}
   ];
   function create(opts){
     var button=d.getElementById('fishBtn');
@@ -38,7 +40,7 @@
     }
     function load(){
       if(loaded)return;loaded=true;
-      img('assets/diegoland/squalo-giaguaro-nuoto.webp');
+      img('assets/diegoland/menu-canonico-v2/colori.png');
       for(var i=0;i<catches.length;i++)img(catches[i].src);
     }
     function setNotice(value){if(notice)notice.textContent=value;}
@@ -48,7 +50,7 @@
       if(button){
         button.setAttribute('aria-pressed',String(mode==='fish'));
         button.querySelector('span').textContent=mode==='fish'?'ACQUA':'PESCA';
-        button.querySelector('img').src=mode==='fish'?'assets/diegoland/onde.png':'assets/diegoland/vettori/pesce.png';
+        button.querySelector('img').src=mode==='fish'?'assets/diegoland/carta-v1/onde.png':'assets/diegoland/menu-canonico-v2/same.png';
         button.setAttribute('aria-label',mode==='fish'?'Torna agli schizzi':'Gioca a pescare');
       }
       if(hint)hint.textContent=mode==='fish'?'SEGUI LA LINEA':'FAI SPLASH!';
@@ -194,7 +196,7 @@
       var fly=ease(min(1,t/.55)),fade=t>.72?(1-t)/.28:1;
       var side=bite.side,shift=(1-fly)*(max(110,min(235,wdt*.17)));
       var x=bite.x+side*shift,y=bite.y+Math.sin((1-fly)*PI)*30-35*(1-fly);
-      var sz=max(130,min(230,wdt*.23)),shark=images['assets/diegoland/squalo-giaguaro-nuoto.webp'];
+      var sz=max(130,min(230,wdt*.23)),shark=images['assets/diegoland/menu-canonico-v2/colori.png'];
       ctx.save();ctx.globalAlpha=clamp(fade,0,1);
       ctx.translate(x,y);ctx.rotate(side*(1-fly)*.17);
       // Non esistono denti, ferite o vibrazioni: e' un semplice morsetto a sorpresa.

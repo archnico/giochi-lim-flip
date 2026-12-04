@@ -31,3 +31,6 @@ I 64 file SVG in assets/diegoland/pittogrammi/ sono pittogrammi originali
 creati per Diego. Non utilizzano font emoji del dispositivo o risorse esterne.
 Restano separate le licenze degli asset OpenMoji e Cburnett.
 Gli emoji ancora presenti nei dataset sono identificatori interni.
+
+## Carta opaca — 4 dicembre 2026
+I PNG in assets/diegoland/carta-v1/colori/ sono derivati da OpenMoji con contorni alleggeriti, palette moderata e texture; attribuzione OpenMoji, CC BY-SA 4.0, stessa licenza. I sorgenti originali SVG restano in assets/colori/. Gli altri derivati carta-v1 sono realizzati dai sorgenti originali Diego; i 13 soggetti della serie canonica approvata sono riutilizzati in PNG. I pezzi Cburnett restano invariati.

@@ -62,11 +62,11 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 <link rel="stylesheet" href="pregrafismo-diegoland-v2.css">
 <link rel="stylesheet" href="diego-premio.css">
 <script src="diego-runtime.js"></script>
-<link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita.css"></head>
+<link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita-carta-v1.css"></head>
 <body>
 <div id="app">
   <div class="top">
-    <strong class="pregra-brand"><img src="assets/icons/kit-v2/pregrafismo.png" alt=""> PREGRAFISMO</strong>
+    <strong class="pregra-brand"><img src="assets/diegoland/menu-canonico-v2/pregrafismo.png" alt=""> PREGRAFISMO</strong>
     <div class="toolbar">
       <button type="button" id="home" class="btn" aria-label="Giochi">⌂ GIOCHI</button>
       <button id="fullscreen" type="button" class="btn" aria-label="Schermo intero">⛶ SCHERMO</button>
@@ -75,7 +75,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
     </div>
   </div>
   <div id="menu">
-    <div class="intro"><h1><img class="pg-intro-illustration" src="assets/icons/kit-v2/pregrafismo.png" alt="" draggable="false"></h1><p class="pg-visual-instruction" aria-label="Segui la freccia e raggiungi il cerchio"><img src="assets/diegoland/ui/tocco.png" alt="" draggable="false"><span aria-hidden="true">→</span><span class="pg-arrival-circle" aria-hidden="true"></span></p></div>
+    <div class="intro"><h1><img class="pg-intro-illustration" src="assets/diegoland/menu-canonico-v2/pregrafismo.png" alt="" draggable="false"></h1><p class="pg-visual-instruction" aria-label="Segui la freccia e raggiungi il cerchio"><img src="assets/diegoland/ui/tocco.png" alt="" draggable="false"><span aria-hidden="true">→</span><span class="pg-arrival-circle" aria-hidden="true"></span></p></div>
     <div class="deck-tabs" role="group" aria-label="Scegli i percorsi">
       <button id="deckPC" type="button" class="deck-tab selected" aria-pressed="true">CLASSICI · 32</button>
       <button id="deckExtra" type="button" class="deck-tab" aria-pressed="false">PERCORSI · 56</button>
@@ -104,8 +104,8 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
       <div id="zoom-readout" aria-hidden="true">100%</div>
       <div id="message" role="status" aria-live="polite">TOCCA</div>
       <div id="celebrate" hidden aria-label="Percorso completato">
-        <img class="reward-medal" src="assets/diegoland/stella-marina-canonica.webp" alt="" aria-hidden="true" draggable="false">
-        <img class="reward-sub" src="assets/diegoland/acqua-sottomarino-canonico.webp" alt="" aria-hidden="true">
+        <img class="reward-medal" src="assets/diegoland/menu-canonico-v2/numeri.png" alt="" aria-hidden="true" draggable="false">
+        <img class="reward-sub" src="assets/diegoland/menu-canonico-v2/acqua.png" alt="" aria-hidden="true">
       </div>
     </div>
     <div class="board-tools">
@@ -128,8 +128,8 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
   </div>
 </div>
 <script src="diego-audio.js"></script>
-<script src="diego-premio.js"></script>
-<script src="diego-lessico.js"></script>
+<script src="diego-premio-carta-v1.js"></script>
+<script src="diego-lessico-carta-v1.js"></script>
 <script src="pregrafismo-scene.js"></script>
 <script src="pregrafismo-pc-data.js"></script>
 <script src="pregrafismo-nuovi.js"></script>
@@ -341,7 +341,7 @@ function chapterMenu(){state.session++;clearTimers();if(window.DiegoPremio)Diego
  chapters.forEach(function(c,ci){
   if((c.kind||'extra')!==state.deck)return;
   var b=document.createElement('button');b.type='button';b.className='chapter';var done=(progress[c.id]||[]).length;
-  var icons={'pc-prime':'assets/icons/kit-v2/traccia-rette.png','pc-curve':'assets/icons/kit-v2/traccia-curve.png','pc-forme':'assets/icons/kit-v2/traccia-cerchi.png','pc-avventura':'assets/diegoland/acqua-sottomarino-canonico.webp','mare-disegni':'assets/diegoland/pesce-canonico.webp','prime-lettere':'assets/icons/kit-v2/pregrafismo.png','altre-lettere':'assets/icons/kit-v2/pregrafismo.png','altre-maiuscole':'assets/icons/kit-v2/pregrafismo.png','cifre':'assets/icons/kit-v2/numeri.png'};
+  var icons={'pc-prime':'assets/icons/kit-v2/traccia-rette.png','pc-curve':'assets/icons/kit-v2/traccia-curve.png','pc-forme':'assets/icons/kit-v2/traccia-cerchi.png','pc-avventura':'assets/diegoland/menu-canonico-v2/acqua.png','mare-disegni':'assets/diegoland/menu-canonico-v2/same.png','prime-lettere':'assets/diegoland/menu-canonico-v2/pregrafismo.png','altre-lettere':'assets/diegoland/menu-canonico-v2/pregrafismo.png','altre-maiuscole':'assets/diegoland/menu-canonico-v2/pregrafismo.png','cifre':'assets/icons/kit-v2/numeri.png'};
   var icon=icons[c.id]||'assets/icons/kit-v2/traccia-'+c.id+'.svg';
   var picture='<img src="'+icon+'" alt="" draggable="false">';
   b.innerHTML='<span class="symbol">'+picture+'</span><span class="name">'+c.title+'</span><span class="detail">'+c.detail+'</span><span class="stars">'+done+' / '+c.levels.length+'</span>';

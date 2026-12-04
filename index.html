@@ -101,8 +101,8 @@ footer{min-height:52px;border-top:1px solid var(--line);padding:10px 20px;displa
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/app-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/app-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="diego-runtime.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-arte.css"><link rel="stylesheet" href="conta-marino.css"><link rel="stylesheet" href="diego-menu.css"><link rel="stylesheet" href="diego-premio.css">
-<link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita.css"></head>
+<link rel="stylesheet" href="diego-runtime.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-arte-carta-v1.css"><link rel="stylesheet" href="conta-marino.css"><link rel="stylesheet" href="diego-menu.css"><link rel="stylesheet" href="diego-premio.css">
+<link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita-carta-v1.css"></head>
 <body>
 <div id="app">
 <header><div class="brand">DIEGO</div><div class="toolbar"><button class="iconbtn" id="homeBtn" title="Torna al menu" aria-label="Torna al menu">⌂ <span class="tool-label">MENU</span></button><button class="iconbtn" id="testBtn" title="Prova il touch" aria-label="Prova il touch">⊕ <span class="tool-label">TEST</span></button><button class="iconbtn" id="fullBtn" title="Schermo intero" aria-label="Schermo intero">⛶ <span class="tool-label">SCHERMO</span></button></div></header>
@@ -111,7 +111,7 @@ footer{min-height:52px;border-top:1px solid var(--line);padding:10px 20px;displa
 </div>
 <div class="notice" id="notice"></div>
 <script src="diego-audio.js"></script>
-<script src="diego-lessico.js"></script>
+<script src="diego-lessico-carta-v1.js"></script>
 <script>
 const games=[
   {id:'pregrafismo',icon:'✏️',title:'Pregrafismo',desc:'112 percorsi · 32 classici + 56 altri + 24 nuovi'},
@@ -215,12 +215,12 @@ const flipVisual={
   pregrafismo:'assets/diegoland/menu-canonico-v2/pregrafismo.png',
   parole:'assets/diegoland/menu-canonico-v2/parole.png',
   acqua:'assets/diegoland/menu-canonico-v2/acqua.png',
-  animali:'assets/diegoland/squalo-giaguaro-virata.webp',
-  matematica:'assets/diegoland/vettori/numeri.png',
+  animali:'assets/diegoland/carta-v1/squalo-virata.png',
+  matematica:'assets/diegoland/carta-v1/vettori/numeri.png',
   scacchi:'assets/diegoland/menu-canonico-v2/scacchi.png',
-  attenzione:'assets/diegoland/stella-marina-canonica.webp',
-  associazioni:'assets/diegoland/salvagente-canonico.webp',
-  memoria:'assets/diegoland/polpo-canonico.webp',
+  attenzione:'assets/diegoland/menu-canonico-v2/numeri.png',
+  associazioni:'assets/diegoland/menu-canonico-v2/match.png',
+  memoria:'assets/diegoland/menu-canonico-v2/unisci.png',
   memory:'assets/diegoland/menu-canonico-v2/memory.png',
   match:'assets/diegoland/menu-canonico-v2/match.png',
   count:'assets/diegoland/menu-canonico-v2/count.png',
@@ -229,7 +229,7 @@ const flipVisual={
   same:'assets/diegoland/menu-canonico-v2/same.png',
   odd:'assets/diegoland/menu-canonico-v2/odd.png',
   habitat1:'assets/diegoland/menu-canonico-v2/habitat1.png',
-  habitat2:'assets/diegoland/squalo-giaguaro-nuoto.webp',
+  habitat2:'assets/diegoland/menu-canonico-v2/colori.png',
   colori:'assets/diegoland/menu-canonico-v2/colori.png',
 };
 function flipCard(title,desc,id,visual,kind,href){
@@ -310,48 +310,50 @@ function renderMatch(){
 // Inventario marino: un solo soggetto per esercizio; nessun menu intermedio.
 // Oggetti a contorni puliti, senza sfondi o ritagli; cambiano senza aprire menu.
 const countTypes=[
- {name:'SUB',file:'assets/diegoland/acqua-sottomarino-canonico.webp'},
- {name:'SQUALO',file:'assets/diegoland/squalo-giaguaro-nuoto.webp',alternate:'assets/diegoland/squalo-giaguaro-virata.webp'},
- {name:'PESCE',file:'assets/diegoland/pesce-canonico.webp'},
- {name:'POLPO',file:'assets/diegoland/polpo-canonico.webp'},
- {name:'STELLA',file:'assets/diegoland/stella-marina-canonica.webp'},
- {name:'CHITARRA',file:'assets/diegoland/chitarra-canonica.webp'},
- {name:'CUFFIA',file:'assets/diegoland/vettori/cuffia.png'},
- {name:'CONCHIGLIA',file:'assets/diegoland/vettori/conchiglia.png'},
- {name:'GRANCHIO',file:'assets/diegoland/vettori/granchio.png'},
- {name:'MEDUSA',file:'assets/diegoland/vettori/medusa.png'},
- {name:'CAVALLUCCIO',file:'assets/diegoland/vettori/cavalluccio.png'},
- {name:'BATISCAFO',file:'assets/diegoland/vettori/batiscafo.png'},
- {name:'BALENA',file:'assets/diegoland/vettori/balena.png'},
- {name:'ORCA',file:'assets/diegoland/vettori/orca.png'},
- {name:'DELFINO',file:'assets/diegoland/vettori/delfino.png'},
- {name:'NARVALO',file:'assets/diegoland/vettori/narvalo.png'},
- {name:'FOCA',file:'assets/diegoland/vettori/foca.png'},
- {name:'MURENA',file:'assets/diegoland/vettori/murena.png'},
- {name:'RICCIO',file:'assets/diegoland/vettori/riccio.png'},
- {name:'ANEMONE',file:'assets/diegoland/vettori/anemone.png'},
- {name:'SPUGNA',file:'assets/diegoland/vettori/spugna.png'},
- {name:'CALAMARO',file:'assets/diegoland/vettori/calamaro.png'},
- {name:'PESCE LANTERNA',file:'assets/diegoland/vettori/pesce-lanterna.png'},
- {name:'BINOCOLO',file:'assets/diegoland/vettori/binocolo.png'},
- {name:'BUSSOLA',file:'assets/diegoland/vettori/bussola.png'},
- {name:'TORCIA',file:'assets/diegoland/vettori/torcia.png'},
- {name:'FOTOCAMERA',file:'assets/diegoland/vettori/fotocamera.png'},
- {name:'PINNE',file:'assets/diegoland/vettori/pinne.png'},
- {name:'SCAFANDRO',file:'assets/diegoland/vettori/scafandro.png'},
- {name:'PERISCOPIO',file:'assets/diegoland/vettori/periscopio.png'},
- {name:'ROBOT',file:'assets/diegoland/vettori/robot.png'},
- {name:'BOA',file:'assets/diegoland/vettori/boa.png'},
- {name:'TIMONE',file:'assets/diegoland/vettori/timone.png'},
- {name:'FARO',file:'assets/diegoland/vettori/faro.png'},
- {name:'VELA',file:'assets/diegoland/vettori/vela.png'},
- {name:'TAZZA',file:'assets/diegoland/vettori/tazza.png'},
- {name:'STIVALE',file:'assets/diegoland/vettori/stivale.png'},
- {name:'VALIGIA',file:'assets/diegoland/vettori/valigia.png'},
- {name:'ANCORA',file:'assets/diegoland/vettori/ancora.png'},
- {name:'MANTA',file:'assets/diegoland/vettori/manta.png'},
- {name:'CORALLO',file:'assets/diegoland/vettori/corallo.png'},
- {name:'ALGHE',file:'assets/diegoland/vettori/alghe.png'}
+ {name:'SUB',file:'assets/diegoland/menu-canonico-v2/acqua.png'},
+ {name:'SQUALO',file:'assets/diegoland/menu-canonico-v2/colori.png',alternate:'assets/diegoland/carta-v1/squalo-virata.png'},
+ {name:'PESCE',file:'assets/diegoland/menu-canonico-v2/same.png'},
+ {name:'POLPO',file:'assets/diegoland/menu-canonico-v2/unisci.png'},
+ {name:'STELLA',file:'assets/diegoland/menu-canonico-v2/numeri.png'},
+ {name:'CHITARRA',file:'assets/diegoland/menu-canonico-v2/odd.png'},
+ {name:'CUFFIA',file:'assets/diegoland/carta-v1/vettori/cuffia.png'},
+ {name:'CONCHIGLIA',file:'assets/diegoland/menu-canonico-v2/pregrafismo.png'},
+ {name:'PAGURO',file:'assets/diegoland/menu-canonico-v2/count.png'},
+ {name:'SALVAGENTE',file:'assets/diegoland/menu-canonico-v2/match.png'},
+ {name:'GRANCHIO',file:'assets/diegoland/carta-v1/vettori/granchio.png'},
+ {name:'MEDUSA',file:'assets/diegoland/carta-v1/vettori/medusa.png'},
+ {name:'CAVALLUCCIO',file:'assets/diegoland/carta-v1/vettori/cavalluccio.png'},
+ {name:'BATISCAFO',file:'assets/diegoland/carta-v1/vettori/batiscafo.png'},
+ {name:'BALENA',file:'assets/diegoland/carta-v1/vettori/balena.png'},
+ {name:'ORCA',file:'assets/diegoland/carta-v1/vettori/orca.png'},
+ {name:'DELFINO',file:'assets/diegoland/menu-canonico-v2/habitat1.png'},
+ {name:'NARVALO',file:'assets/diegoland/carta-v1/vettori/narvalo.png'},
+ {name:'FOCA',file:'assets/diegoland/carta-v1/vettori/foca.png'},
+ {name:'MURENA',file:'assets/diegoland/carta-v1/vettori/murena.png'},
+ {name:'RICCIO',file:'assets/diegoland/carta-v1/vettori/riccio.png'},
+ {name:'ANEMONE',file:'assets/diegoland/carta-v1/vettori/anemone.png'},
+ {name:'SPUGNA',file:'assets/diegoland/carta-v1/vettori/spugna.png'},
+ {name:'CALAMARO',file:'assets/diegoland/carta-v1/vettori/calamaro.png'},
+ {name:'PESCE LANTERNA',file:'assets/diegoland/carta-v1/vettori/pesce-lanterna.png'},
+ {name:'BINOCOLO',file:'assets/diegoland/carta-v1/vettori/binocolo.png'},
+ {name:'BUSSOLA',file:'assets/diegoland/carta-v1/vettori/bussola.png'},
+ {name:'TORCIA',file:'assets/diegoland/carta-v1/vettori/torcia.png'},
+ {name:'FOTOCAMERA',file:'assets/diegoland/carta-v1/vettori/fotocamera.png'},
+ {name:'PINNE',file:'assets/diegoland/carta-v1/vettori/pinne.png'},
+ {name:'SCAFANDRO',file:'assets/diegoland/carta-v1/vettori/scafandro.png'},
+ {name:'PERISCOPIO',file:'assets/diegoland/carta-v1/vettori/periscopio.png'},
+ {name:'ROBOT',file:'assets/diegoland/carta-v1/vettori/robot.png'},
+ {name:'BOA',file:'assets/diegoland/carta-v1/vettori/boa.png'},
+ {name:'TIMONE',file:'assets/diegoland/carta-v1/vettori/timone.png'},
+ {name:'FARO',file:'assets/diegoland/carta-v1/vettori/faro.png'},
+ {name:'VELA',file:'assets/diegoland/carta-v1/vettori/vela.png'},
+ {name:'TAZZA',file:'assets/diegoland/carta-v1/vettori/tazza.png'},
+ {name:'STIVALE',file:'assets/diegoland/carta-v1/vettori/stivale.png'},
+ {name:'VALIGIA',file:'assets/diegoland/carta-v1/vettori/valigia.png'},
+ {name:'ANCORA',file:'assets/diegoland/carta-v1/vettori/ancora.png'},
+ {name:'MANTA',file:'assets/diegoland/carta-v1/vettori/manta.png'},
+ {name:'CORALLO',file:'assets/diegoland/carta-v1/vettori/corallo.png'},
+ {name:'ALGHE',file:'assets/diegoland/carta-v1/vettori/alghe.png'}
 ];
 const countPlan=[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8];
 let countSolved=0,countTouchedAudio=null;
@@ -492,7 +494,7 @@ function renderColori(){
  const choices=shuffle([{colors:a.answer,right:true},...a.wrong.map(colors=>({colors,right:false}))]);
  shell('COLORI','',
  `<div class="colori-board">
-   <div class="colori-figure"><img src="assets/colori/${a.file}.png" alt="${a.name}" draggable="false">${DiegoLessico.incluso(a.name)?'<strong>'+a.name+'</strong>':''}</div>
+   <div class="colori-figure"><img src="assets/diegoland/carta-v1/colori/${a.file}.png" alt="${a.name}" draggable="false">${DiegoLessico.incluso(a.name)?'<strong>'+a.name+'</strong>':''}</div>
    <div class="colori-choices">${choices.map((v,i)=>`<button class="colori-choice" data-choice="${i}" aria-label="${v.colors.join(' e ')}">${v.colors.map(c=>`<span class="colori-dot" style="background:${coloriPalette[c]}"></span>`).join('')}</button>`).join('')}</div>
  </div>`);
  main.querySelector('.gamewrap').classList.add('colori-wide');
@@ -509,7 +511,7 @@ function renderColori(){
 
 const oddArt={"🍎": "vettori/mela", "🍐": "pittogrammi/pera", "🍊": "pittogrammi/arancia", "🚗": "vettori/auto", "🐶": "vettori/cane", "🐱": "pittogrammi/gatto", "🐰": "pittogrammi/coniglio", "🌳": "pittogrammi/albero", "🚌": "pittogrammi/bus", "🚲": "vettori/bicicletta", "☀️": "pittogrammi/sole", "🌙": "pittogrammi/luna", "⭐": "vettori/stella-cielo", "👟": "pittogrammi/scarpa", "🧢": "vettori/cappellino", "🧤": "pittogrammi/guanto"};
 function renderOdd(){
-  const q=oddsets[Math.floor(Math.random()*oddsets.length)];shell('DIVERSO','',`<div class="sortarea">${shuffle(q.items).map(x=>`<button class="sortitem" data-v="${x}" aria-label="${x}"><img class="odd-figure" src="assets/diegoland/${oddArt[x]}.png" alt="" draggable="false"></button>`).join('')}</div>`);
+  const q=oddsets[Math.floor(Math.random()*oddsets.length)];shell('DIVERSO','',`<div class="sortarea">${shuffle(q.items).map(x=>`<button class="sortitem" data-v="${x}" aria-label="${x}"><img class="odd-figure" src="assets/diegoland/carta-v1/${oddArt[x]}.png" alt="" draggable="false"></button>`).join('')}</div>`);
   let answered=false;document.querySelectorAll('.sortitem').forEach(b=>b.onclick=()=>{if(answered)return;if(b.dataset.v===q.answer){answered=true;b.classList.add('good');point();later(renderOdd,900)}else{b.classList.add('bad');say('Prova ancora');later(()=>b.classList.remove('bad'),550)}})
 }
 document.getElementById('testBtn').onclick=()=>{location.href='test-lim.html'};

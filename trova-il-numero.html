@@ -52,9 +52,9 @@ footer{display:flex;justify-content:space-between;align-items:center;/*diego-fal
 @media(max-width:680px){.chooser{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;overflow:auto}.chapter{min-height:130px}main{overflow:auto}.controls{flex-wrap:wrap;justify-content:flex-end}.progressbox{/*diego-fallback*/--diego-gap:6px;grid-gap:6px;/*end-fallback*/gap:6px}}
 @media(max-height:630px){header{padding-top:5px;padding-bottom:5px}footer{min-height:56px;padding-top:4px;padding-bottom:4px}.control{min-height:42px}.board{border-radius:15px}}
 </style>
-<link rel="stylesheet" href="diego-runtime.css"><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-games.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diego-flusso.css"><link rel="stylesheet" href="diego-premio.css"><script src="diego-flusso.js"></script><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi.js"></script><!-- diego-focus-extra --><style>
+<link rel="stylesheet" href="diego-runtime.css"><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-games.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diego-flusso.css"><link rel="stylesheet" href="diego-premio.css"><script src="diego-flusso.js"></script><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><!-- diego-focus-extra --><style>
 header h1,header .subtitle,#message{display:none!important}
-</style><link rel="stylesheet" href="diego-identita.css"></head>
+</style><link rel="stylesheet" href="diego-identita-carta-v1.css"></head>
 <body>
 <header>
 <div><h1 id="heading">🔎 TROVA IL NUMERO</h1><p class="subtitle" id="subtitle">Scegli un capitolo: ogni numero è un gioco!</p></div>
@@ -83,7 +83,7 @@ header h1,header .subtitle,#message{display:none!important}
 <button class="control" id="reset">↻ RICOMINCIA</button>
 <button class="control" id="next" type="button" title="Avanti" aria-label="Salta senza penalità">▶</button>
 </footer>
-<script src="diego-audio.js"></script><script src="diego-premio.js"></script><script>
+<script src="diego-audio.js"></script><script src="diego-premio-carta-v1.js"></script><script>
 'use strict';
 // Dieci capitoli: 1–9 e 0. La scheda del 4 conserva le posizioni della fotografia.
 const chapterOrder=[1,2,3,4,5,6,7,8,9,0];
