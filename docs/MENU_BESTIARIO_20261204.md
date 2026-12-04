@@ -21,3 +21,6 @@ Non si alterano giochi, ordine, testi o comandi. Derivati PNG locali con traspar
 | Acqua | Sottomarino |
 
 Le corrispondenze sono stabili. I comandi funzionali non sono sostituiti da animali.
+
+## Correzione cache
+Le icone del menu hanno URL nuovi e immutabili (menu-canonico-v1), così un service worker precedente non può restituire la vecchia grafica con lo stesso nome. Navigazione online con rivalidazione; installazione cache con reload; fallback offline conservato. Per nuove revisioni grafiche cambiare la versione della directory.

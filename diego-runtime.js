@@ -163,7 +163,8 @@
     w.addEventListener('load', function () {
       if (!('serviceWorker' in navigator) || !w.isSecureContext) { offline = 'contesto non supportato'; return; }
       offline = 'preparazione';
-      navigator.serviceWorker.register('./sw.js').then(function (reg) {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        if (reg.update) reg.update().catch(function () {});
         offline = reg.active ? 'disponibile' : 'installazione';
         navigator.serviceWorker.ready.then(function () { offline = 'disponibile'; });
       }).catch(function (e) { offline = 'non disponibile'; record('offline', e.name); });
