@@ -177,3 +177,9 @@ html[data-diego-game=colori] .choice.bad{background:#FCE3DC;border-color:#B94030
 html[data-diego-game=colori] .drawing{width:90%;height:78%;min-height:0;display:flex;align-items:center;justify-content:center}
 html[data-diego-game=colori] .drawing img{width:100%;height:100%;max-width:560px;object-fit:contain}
 html[data-diego-game=colori] .name{color:#12354E}
+
+/* Tessera scrittura: segni tipografici funzionali, nessun nuovo animale. */
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-scrivi{background:#F2D6BD}
+html[data-diego-edition=flip] .diego-direct .flip-scrivi .diego-menu-copy h2{font-size:clamp(15px,1.55vw,26px);white-space:normal}
+html[data-diego-edition=flip] .diego-direct .diego-scrivi-art{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.04;font-size:clamp(30px,4.2vw,72px);font-weight:800;letter-spacing:.04em;color:#0093A5}
+html[data-diego-edition=flip] .diego-direct .diego-scrivi-art span+span{color:#12354E}
