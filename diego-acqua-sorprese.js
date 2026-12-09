@@ -7,6 +7,7 @@
   function clamp(x,a,b){return max(a,min(b,x));}
   function ease(t){t=clamp(t,0,1);return t*t*(3-2*t);}
   var PI=Math.PI;
+  // Solo soggetti del bestiario approvato; nessun prototipo.
   var catches=[
     {name:'PESCE',src:'assets/diegoland/menu-canonico-v2/same.png'},
     {name:'POLPO',src:'assets/diegoland/menu-canonico-v2/unisci.png'},
@@ -14,16 +15,7 @@
     {name:'PAGURO',src:'assets/diegoland/menu-canonico-v2/count.png'},
     {name:'DELFINO',src:'assets/diegoland/menu-canonico-v2/habitat1.png'},
     {name:'SOTTOMARINO',src:'assets/diegoland/menu-canonico-v2/acqua.png'},
-    {name:'CUFFIA',src:'assets/diegoland/carta-v1/vettori/cuffia.png'},
-    {name:'CHITARRA',src:'assets/diegoland/menu-canonico-v2/odd.png'},
-    {name:'GRANCHIO',src:'assets/diegoland/carta-v1/vettori/granchio.png'},
-    {name:'CAVALLUCCIO',src:'assets/diegoland/carta-v1/vettori/cavalluccio.png'},
-    {name:'BALENA',src:'assets/diegoland/carta-v1/vettori/balena.png'},
-    {name:'NARVALO',src:'assets/diegoland/carta-v1/vettori/narvalo.png'},
-    {name:'BUSSOLA',src:'assets/diegoland/carta-v1/vettori/bussola.png'},
-    {name:'BOA',src:'assets/diegoland/carta-v1/vettori/boa.png'},
-    {name:'FARO',src:'assets/diegoland/carta-v1/vettori/faro.png'},
-    {name:'RICCIO',src:'assets/diegoland/carta-v1/vettori/riccio.png'}
+    {name:'CHITARRA',src:'assets/diegoland/menu-canonico-v2/odd.png'}
   ];
   function create(opts){
     var button=d.getElementById('fishBtn');
