@@ -14,3 +14,6 @@ Ape, rana (zampe posteriori corrette), topo, cane e uva sono approvati individua
 
 ### Seconda integrazione, 9 dicembre
 Approvati Mare 01, Gatto 01 e Gufo 01. In Parole, Mare usa la nuova scena; Gatto passa dalla serie avanzata alla serie base e Gufo entra nella serie base, per dieci parole di base distinte. Entrambi disponibili anche in Abbina per riconoscimento; Habitat conserva le foto. Nessun uso nelle ricompense, nella pesca o nella Home. Gatto e Gufo: WebP trasparenti con margini puliti. Mare: scena opaca. Gufo: nuovo MP3 italiano generato localmente con eSpeak, 24 kHz mono; Gatto conserva la voce già presente.
+
+### Nuovi marini approvati — 9 dicembre
+Gabbiano 01 (berretto rosso), Balena 01 e Pesce luna 01 (seconda proposta) approvati individualmente da Nico. Master derivati WebP e registro SHA256 in assets/diegoland/canonici/marini-20261209/, PNG trasparenti per LIM in menu-canonico-v2. Gabbiano sostituisce ABC/123 nella tessera Lettere e numeri e identifica il capitolo. Tutti e tre entrano nel premio tattile; Balena e Pesce luna entrano nella pesca. Il gabbiano non si pesca. Le precedenti varianti non approvate non vengono riattivate. Foto didattiche e icone non marine restano separate.

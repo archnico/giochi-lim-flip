@@ -12,7 +12,10 @@
     ['menu-canonico-v2/habitat1.png', 'Delfino'],
     ['menu-canonico-v2/count.png', 'Paguro'],
     ['menu-canonico-v2/pregrafismo.png', 'Conchiglia'],
-    ['menu-canonico-v2/match.png', 'Salvagente']
+    ['menu-canonico-v2/match.png', 'Salvagente'],
+    ['menu-canonico-v2/gabbiano-01.png', 'Gabbiano'],
+    ['menu-canonico-v2/balena-01.png', 'Balena'],
+    ['menu-canonico-v2/pesce-luna-01.png', 'Pesce luna']
   ];
   var round = 0;
   function stop(host) {

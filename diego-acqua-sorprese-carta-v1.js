@@ -15,7 +15,9 @@
     {name:'PAGURO',src:'assets/diegoland/menu-canonico-v2/count.png'},
     {name:'DELFINO',src:'assets/diegoland/menu-canonico-v2/habitat1.png'},
     {name:'SOTTOMARINO',src:'assets/diegoland/menu-canonico-v2/acqua.png'},
-    {name:'CHITARRA',src:'assets/diegoland/menu-canonico-v2/odd.png'}
+    {name:'CHITARRA',src:'assets/diegoland/menu-canonico-v2/odd.png'},
+    {name:'BALENA',src:'assets/diegoland/menu-canonico-v2/balena-01.png'},
+    {name:'PESCE LUNA',src:'assets/diegoland/menu-canonico-v2/pesce-luna-01.png'}
   ];
   function create(opts){
     var button=d.getElementById('fishBtn');

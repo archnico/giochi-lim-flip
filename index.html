@@ -214,6 +214,7 @@ let topic=null;
 // EDIZIONE FLIP: navigazione visuale indipendente dalla versione PC.
 const flipVisual={
   pregrafismo:'assets/diegoland/menu-canonico-v2/pregrafismo.png',
+  scrivi:'assets/diegoland/menu-canonico-v2/gabbiano-01.png',
   parole:'assets/diegoland/menu-canonico-v2/parole.png',
   acqua:'assets/diegoland/menu-canonico-v2/acqua.png',
   animali:'assets/diegoland/carta-v1/squalo-virata.png',
@@ -253,7 +254,7 @@ function home(){
     return '<button type="button" class="diego-menu-card flip-'+g.id+'" data-game="'+g.id+
       '" aria-label="'+g.title+'"><div class="diego-menu-copy"><h2>'+
       (shortNames[g.id]||g.title)+'</h2></div><div class="diego-menu-art">'+
-      (g.id==='scrivi'?'<span class="diego-scrivi-art" aria-hidden="true"><span>ABC</span><span>123</span></span>':'<img src="'+picture+'" alt="" draggable="false">')+'</div></button>';
+      ('<img src="'+picture+'" alt="" draggable="false">')+'</div></button>';
   }).join('');
   main.innerHTML='<section class="diego-menu diego-direct" aria-label="Scegli il gioco">'+
      '<div class="diego-menu-grid">'+cards+'</div></section>';

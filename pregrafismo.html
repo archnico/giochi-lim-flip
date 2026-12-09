@@ -730,6 +730,8 @@ window.addEventListener('pagehide',function(){clearTimers();save()});
 var initialRoute=writingEntry?writingPath:learningPath;
 if(writingEntry){
  document.querySelector('.pregra-brand').lastChild.nodeValue=' LETTERE E NUMERI';
+ document.querySelector('.pregra-brand img').src='assets/diegoland/menu-canonico-v2/gabbiano-01.png';
+ document.querySelector('.pg-intro-illustration').src='assets/diegoland/menu-canonico-v2/gabbiano-01.png';
  document.title='Diego · Lettere e numeri';
  ['deckPC','deckExtra','deckNuovi'].forEach(function(id){document.getElementById(id).hidden=true});
  document.getElementById('deckScrivi').textContent='LETTERE E NUMERI';

@@ -1,0 +1,47 @@
+{
+  "gabbiano": {
+    "approval": "2026-12-09",
+    "source": "a_clean_flat_paper_cut_textured_vector_illustr.png",
+    "original_sha256": "39b07cd16daa5b8e5dbe351ab21ca65d122f57ef7a4fe5a62e8edd45b7a5082e",
+    "asset_sha256": "39c6c28c2d8b45f9b9f6d5ca917986ca934526a15319e0cd8fa4d958e6da7289",
+    "size": [
+      751,
+      740
+    ],
+    "png_sha256": "cf74c452329fd44d445bc94ac313c9d5fe43a6fa584865653f3e73d15d04076b",
+    "png_size": [
+      364,
+      359
+    ]
+  },
+  "balena": {
+    "approval": "2026-12-09",
+    "source": "a_clean_flat_paper_cut_texture_styled_vector_ill.png",
+    "original_sha256": "34f8b427a3f2919a9fb5a4a559073e95ddf03ececc98c43fbc2602e227fec63d",
+    "asset_sha256": "1defb96dd935bf3f6546925eea6788a82051b7a68a995e7b906b258019fc1f36",
+    "size": [
+      980,
+      690
+    ],
+    "png_sha256": "9e1401f19edc1fbc8fd3976aa76139efdb13de43a9b7f7062e25520a6fbc86bc",
+    "png_size": [
+      364,
+      256
+    ]
+  },
+  "pesce-luna": {
+    "approval": "2026-12-09",
+    "source": "a_clean_flat_paper_textured_vector_illustration.png",
+    "original_sha256": "83235c09ebf0c91dbd0b81c82149ee0d75d278182ec21a42065db8ffd79459dd",
+    "asset_sha256": "9af06232e1d5ddc010e82aed7835f498e9528d3c968beefa5818fc95bbe2d0bc",
+    "size": [
+      595,
+      740
+    ],
+    "png_sha256": "fa09f9d14fe31452ec7cc6cd124bbb7938cba50a562859207c61d4c4d3b5b76f",
+    "png_size": [
+      293,
+      364
+    ]
+  }
+}
