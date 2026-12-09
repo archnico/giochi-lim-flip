@@ -43,5 +43,32 @@
       744
     ],
     "source": "a_clean_vector_style_paper_cutout_illustration_on.png"
+  },
+  "mare": {
+    "original_sha256": "50bb6a55e12bd99fda28d63269425f2cb22880528437aa6e327e4699dfdc3e9f",
+    "asset_sha256": "1e89d35024050df2c62b7a1492cf605b28cc3f1a85d4d4727a2724e1e1e67b9d",
+    "size": [
+      980,
+      653
+    ],
+    "source": "a_clean_stylized_textured_paper_collage_illustra.png"
+  },
+  "gatto": {
+    "original_sha256": "ab2e9c27cdcb21f9b364aeb4ad929629e418e8ee6eaa5d526ac9423661bf1ef2",
+    "asset_sha256": "080fd43bd278e4a74d1a84ec9a0f3a8ae0f0b22f572772e2606319df59cc2805",
+    "size": [
+      726,
+      744
+    ],
+    "source": "a_clean_flat_paper_cutout_style_illustration_on.png"
+  },
+  "gufo": {
+    "original_sha256": "1c5265473b613ba5955f006d59c4153dbea63331ce5e8f5238d50eeee2c7a06f",
+    "asset_sha256": "97d1988d7ccd79c7bfc7411b21dadbd29af803fdb623fb97c7cd0a5b1d8dad16",
+    "size": [
+      606,
+      744
+    ],
+    "source": "a_clean_centered_flat_vector_style_paper_cutout.png"
   }
 }

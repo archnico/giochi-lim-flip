@@ -5,15 +5,17 @@
   {word:'CANE',illustration:'assets/diegoland/canonici/parole/cane-01.webp',image:'assets/habitat/cane.webp',emoji:'🐶'},
   {word:'RANA',illustration:'assets/diegoland/canonici/parole/rana-01.webp',image:'assets/diegoland/carta-v1/colori/rana.png',emoji:'🐸'},
   {word:'TOPO',illustration:'assets/diegoland/canonici/parole/topo-01.webp',emoji:'🐭'},
-  {word:'MARE',image:'assets/habitat/mare.webp',emoji:'🌊'},
+  {word:'MARE',illustration:'assets/diegoland/canonici/parole/mare-01.webp',image:'assets/habitat/mare.webp',emoji:'🌊'},
+  {word:'GUFO',illustration:'assets/diegoland/canonici/parole/gufo-01.webp',emoji:'🦉'},
+  {word:'GATTO',illustration:'assets/diegoland/canonici/parole/gatto-01.webp',emoji:'🐱'},
   {word:'MAMMA',emoji:'👩‍👧'}, {word:'BABBO',emoji:'👨‍👧'}
  ];
  var dopo=[
-  {word:'SOLE',emoji:'☀️'}, {word:'GATTO',emoji:'🐱'},
+  {word:'SOLE',emoji:'☀️'},
   {word:'NONNO',emoji:'👴'}, {word:'NONNA',emoji:'👵'},
   {word:'BRAVO',emoji:'🌟'}
  ];
- var figure=['APE','UVA','CANE','RANA','TOPO','MARE','SOLE','GATTO'];
+ var figure=['APE','UVA','CANE','RANA','TOPO','MARE','SOLE','GATTO','GUFO'];
  var key='diego-lessico-progressi-v1';
  function leggi(){
   try {var d=JSON.parse(w.localStorage.getItem(key)||'{}');
