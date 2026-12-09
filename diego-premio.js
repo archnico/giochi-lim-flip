@@ -1,6 +1,7 @@
 /* Diego · premio tattile marino. ES5, DOM leggero, nessuna risorsa esterna. */
 (function (w, d) {
   'use strict';
+  // Solo soggetti approvati individualmente: niente prototipi nel premio.
   var assets = [
     ['menu-canonico-v2/acqua.png', 'Sottomarino'],
     ['menu-canonico-v2/colori.png', 'Squalo'],
@@ -8,34 +9,10 @@
     ['menu-canonico-v2/odd.png', 'Chitarra'],
     ['menu-canonico-v2/unisci.png', 'Polpo'],
     ['menu-canonico-v2/numeri.png', 'Stella'],
-    ['carta-v1/vettori/balena.png', 'Balena'],
-    ['carta-v1/vettori/narvalo.png', 'Narvalo'],
-    ['carta-v1/vettori/foca.png', 'Foca'],
-    ['carta-v1/vettori/calamaro.png', 'Calamaro'],
-    ['carta-v1/vettori/bussola.png', 'Bussola'],
-    ['carta-v1/vettori/fotocamera.png', 'Fotocamera'],
-    ['carta-v1/vettori/boa.png', 'Boa'],
-    ['carta-v1/vettori/faro.png', 'Faro'],
-    ['carta-v1/vettori/vela.png', 'Vela'],
-    ['carta-v1/vettori/scafandro.png', 'Scafandro'],
-    ['carta-v1/vettori/robot.png', 'Robot'],
-    ['carta-v1/vettori/riccio.png', 'Riccio'],
-    ['carta-v1/vettori/torcia.png', 'Torcia'],
-    ['carta-v1/vettori/pinne.png', 'Pinne'],
-    ['carta-v1/vettori/periscopio.png', 'Periscopio'],
-    ['carta-v1/vettori/tazza.png', 'Tazza'],
-    ['carta-v1/vettori/valigia.png', 'Valigia'],
-    ['carta-v1/vettori/stivale.png', 'Stivale'],
-    ['carta-v1/vettori/timone.png', 'Timone'],
-    ['carta-v1/vettori/anemone.png', 'Anemone'],
-    ['carta-v1/vettori/spugna.png', 'Spugna'],
-    ['carta-v1/vettori/murena.png', 'Murena'],
-    ['carta-v1/vettori/orca.png', 'Orca'],
     ['menu-canonico-v2/habitat1.png', 'Delfino'],
     ['menu-canonico-v2/count.png', 'Paguro'],
     ['menu-canonico-v2/pregrafismo.png', 'Conchiglia'],
-    ['menu-canonico-v2/match.png', 'Salvagente'],
-    ['carta-v1/vettori/pesce-lanterna.png', 'Pesce lanterna']
+    ['menu-canonico-v2/match.png', 'Salvagente']
   ];
   var round = 0;
   function stop(host) {
