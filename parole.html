@@ -197,8 +197,9 @@ function mix(word){
 }
 function showPicture(item){
  var p=$('picture');clear(p);
- if(item.image){
-  var img=document.createElement('img');img.src=item.image;img.alt='';img.onerror=function(){clear(p);p.textContent=item.emoji};p.appendChild(img)
+ var picture=item.illustration||item.image;
+ if(picture){
+  var img=document.createElement('img');img.src=picture;img.alt='';img.onerror=function(){clear(p);p.textContent=item.emoji};p.appendChild(img)
  }else p.textContent=item.emoji;
 }
 function refreshSlots(){

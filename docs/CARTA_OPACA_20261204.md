@@ -8,3 +8,6 @@ Nico approva tutte le tredici illustrazioni armonizzate e richiede di applicare 
 
 ## Correzione del 9 dicembre 2026
 Il premio tattile e la pesca usano esclusivamente soggetti approvati: i derivati complementari non sono automaticamente approvati. Nessun prototipo (balena, narvalo, murena, pesce lanterna ecc.) nei due pool. Le foto didattiche e i comandi funzionali non sono interessati. Conservare i prototipi come materiale di lavoro, non come premi o catture.
+
+## 9 dicembre — soggetti didattici non marini
+Ape, rana (zampe posteriori corrette), topo, cane e uva sono approvati individualmente da Nico. Derivati WebP con alpha ripulito, senza alterare la forma o la palette, in assets/diegoland/canonici/parole/. Registro SHA256 in provenienza.json. Usarli soltanto dentro gli esercizi quando rappresentano la parola/figura richiesta, mai nelle tessere Home, ricompense, pesca o decorazioni generiche. In Parole sono preferiti alle immagini precedenti; in Abbina rimangono le fotografie e le immagini didattiche già definite, con le nuove figure per i soggetti privi di immagine. Habitat e Colori invariati.

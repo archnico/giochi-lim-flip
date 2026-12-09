@@ -1,0 +1,47 @@
+{
+  "ape": {
+    "original_sha256": "146ed94fd22156881efe410e7a6116352613b86f76ff13e2e444ed3c7fb49e18",
+    "asset_sha256": "f133911a3e245579c7087b8682212ae8ac8dd83352732d389441ca3f76f4a9c7",
+    "size": [
+      744,
+      647
+    ],
+    "source": "a_clean_vector_like_paper_cut_collage_illustration.png"
+  },
+  "rana": {
+    "original_sha256": "fc301d463bb4073e125a7a3d61608883cc61455544463f13fe65db0b21b37920",
+    "asset_sha256": "9d05f302697b2ae8c581c9c8abbf8c6ecfcf3d8168428b5558796bf9c108e5a4",
+    "size": [
+      744,
+      545
+    ],
+    "source": "a_refined_clean_paper_cut_textured_vector_illus.png"
+  },
+  "topo": {
+    "original_sha256": "79876831115cf91caae3c8af2f5e0419537bdbe7eb1108c2bcf691b4b73a8d3e",
+    "asset_sha256": "d1e553e17e4811e8e452d0250fa88f1621f7c23ddce3f14bbd6de7cc628067e6",
+    "size": [
+      744,
+      535
+    ],
+    "source": "a_clean_flat_paper_cutout_style_illustration_t.png"
+  },
+  "cane": {
+    "original_sha256": "8582454fc78600689b062e1f7c57267cd92922045fd0959b9c4cd58d7c2bea18",
+    "asset_sha256": "f3808f4bf8bade513a01803023af649e4c0633598098084c5d25a2ab4d940b35",
+    "size": [
+      744,
+      676
+    ],
+    "source": "a_clean_flat_vector_style_paper_cut_craft_illustra.png"
+  },
+  "uva": {
+    "original_sha256": "d8ab54f86da6d6629dfc186cef10a3d5ff77121798ad84e2fb4fe264b378c879",
+    "asset_sha256": "70fb035faa28c15e4e324f3d4d0e8d65d7805a6321fa3ee9273758852964ba31",
+    "size": [
+      664,
+      744
+    ],
+    "source": "a_clean_vector_style_paper_cutout_illustration_on.png"
+  }
+}
