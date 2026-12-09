@@ -114,7 +114,8 @@ footer{min-height:52px;border-top:1px solid var(--line);padding:10px 20px;displa
 <script src="diego-lessico-carta-v1.js"></script>
 <script>
 const games=[
-  {id:'pregrafismo',icon:'✏️',title:'Pregrafismo',desc:'112 percorsi · 32 classici + 56 altri + 24 nuovi'},
+  {id:'pregrafismo',icon:'✏️',title:'Pregrafismo',desc:'96 percorsi motori'},
+  {id:'scrivi',icon:'ABC',title:'Lettere e numeri',desc:'26 lettere maiuscole e 10 cifre da tracciare'},
   {id:'parole',icon:'🔤',title:'Componi la parola',desc:'Ascolta e ordina le lettere · senza intrusi'},
   {id:'scacchi',icon:'♖',title:'Scacchi',desc:'Sei pezzi: prendi sottomarini, squali e berretti'},
   {id:'match',icon:'🧩',title:'Abbina',desc:'Una parola grande · scegli fra due foto'},
@@ -200,7 +201,7 @@ function miniCelebration(){
 }
 function point(){var completed=stars===4;stars=Math.min(5,stars+1);refreshScore();miniCelebration();DiegoAudio.play(completed?'fantastico':'bravo')}
 const topics=[
-  {id:'pregrafismo',icon:'✏️',title:'Segni e parole',desc:'Traccia, ascolta, componi',ids:['pregrafismo','parole']},
+  {id:'pregrafismo',icon:'✏️',title:'Segni e parole',desc:'Traccia, ascolta, componi',ids:['pregrafismo','scrivi','parole']},
   {id:'acqua',icon:'🌊',title:'Acqua',desc:'Splash! Giochi sensoriali',ids:['acqua']},
   {id:'scacchi',icon:'♖',title:'Scacchi',desc:'Prendi gli oggetti con sei pezzi',ids:['scacchi']},
   {id:'matematica',icon:'🔢',title:'Matematica',desc:'Numeri, quantità e conteggio',ids:['count','numeri','unisci']},
@@ -244,15 +245,15 @@ function home(){
   // Una sola schermata per l'adulto: nessun passaggio categoria -> sotto-menu.
   // Habitat 2 arriva automaticamente dopo habitat 1; non e' un gioco separato.
   const visibleGames=games.filter(function(g){return g.id!=='habitat2'});
-  const shortNames={pregrafismo:'Segni',parole:'Parole',scacchi:'Scacchi',
+  const shortNames={pregrafismo:'Segni',scrivi:'Lettere e numeri',parole:'Parole',scacchi:'Scacchi',
     match:'Abbina',count:'Conta',unisci:'Unisci',numeri:'Numeri',same:'Uguale',
     memory:'Memory',odd:'Diverso',habitat1:'Animali',colori:'Colori',acqua:'Acqua'};
   const cards=visibleGames.map(function(g){
     var picture=flipVisual[g.id]||flipVisual.attenzione;
     return '<button type="button" class="diego-menu-card flip-'+g.id+'" data-game="'+g.id+
       '" aria-label="'+g.title+'"><div class="diego-menu-copy"><h2>'+
-      (shortNames[g.id]||g.title)+'</h2></div><div class="diego-menu-art"><img src="'+
-      picture+'" alt="" draggable="false"></div></button>';
+      (shortNames[g.id]||g.title)+'</h2></div><div class="diego-menu-art">'+
+      (g.id==='scrivi'?'<span class="diego-scrivi-art" aria-hidden="true"><span>ABC</span><span>123</span></span>':'<img src="'+picture+'" alt="" draggable="false">')+'</div></button>';
   }).join('');
   main.innerHTML='<section class="diego-menu diego-direct" aria-label="Scegli il gioco">'+
      '<div class="diego-menu-grid">'+cards+'</div></section>';
@@ -275,7 +276,7 @@ function openTopic(id){
   main.querySelectorAll('button[data-game]').forEach(function(b){b.onclick=function(){start(b.dataset.game)}});
 }
 
-function start(id){if(id==='pregrafismo'){location.href='pregrafismo.html';return}if(id==='parole'){location.href='parole.html';return}if(id==='scacchi'){location.href='scacchi-stelle.html';return}if(id==='acqua'){location.href='acqua.html?game=splash';return}if(id==='numeri'){location.href='trova-il-numero.html';return}if(id==='unisci'){location.href='unisci-quantita.html';return}current=id;stars=0;if(id==='count'){countSolved=0;countTouchedAudio=null}if(id==='colori'){coloriSolved=0;coloriDeck=[]}if(id==='memory'){memoryRounds=0}statusEl.textContent=games.find(g=>g.id===id).title;if(id==='habitat1'||id==='habitat2'){habitatDeck=[];habitatCorrect=0}render()}
+function start(id){if(id==='scrivi'){location.href='pregrafismo.html?raccolta=scrivi';return}if(id==='pregrafismo'){location.href='pregrafismo.html';return}if(id==='parole'){location.href='parole.html';return}if(id==='scacchi'){location.href='scacchi-stelle.html';return}if(id==='acqua'){location.href='acqua.html?game=splash';return}if(id==='numeri'){location.href='trova-il-numero.html';return}if(id==='unisci'){location.href='unisci-quantita.html';return}current=id;stars=0;if(id==='count'){countSolved=0;countTouchedAudio=null}if(id==='colori'){coloriSolved=0;coloriDeck=[]}if(id==='memory'){memoryRounds=0}statusEl.textContent=games.find(g=>g.id===id).title;if(id==='habitat1'||id==='habitat2'){habitatDeck=[];habitatCorrect=0}render()}
 function render(){roundToken++;if(current==='match')renderMatch();if(current==='count')renderCount();if(current==='same')renderSame();if(current==='memory')renderMemory();if(current==='odd')renderOdd();if(current==='habitat1'||current==='habitat2')renderHabitat();if(current==='colori')renderColori()}
 function renderMatch(){
  if(!matchDeck.length)matchDeck=shuffle(matchItems);
