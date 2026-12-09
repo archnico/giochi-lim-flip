@@ -5,3 +5,6 @@
 - Audio: per il solo pregrafismo, unico elemento audio riutilizzato, niente sovrapposizione di riproduzioni, pausa/mute e recupero dopo errori. Nessun WebAudio nel motore.
 - Test: `python tests/pregrafismo-lim-20261204.py` (Firefox/geckodriver: eventi misti touch, dati, 36 caratteri con offset, ripresa, navigazione); `node tests/pregrafismo-audio-20261204.cjs` (riproduttore simulato).
 - Collaudo fisico da effettuare su Samsung Flip: gesture veloci e lente, più sollevamenti, serie lunga con suoni attivi; verificare assenza di stalli audio e fluidità reale. I test automatizzati non rispondono per Tizen reale.
+
+## 9 dicembre — accesso autonomo Lettere e numeri
+Nuova tessera nel menu principale, accanto a Segni. Accesso diretto ai 36 tracciati esistenti, con sequenza autonoma (prime due lettere semplici, cifre 1–5, altre lettere, cifre 6–0), avanzamento e ripresa dai progressi già registrati. Segni mantiene i 96 percorsi motori. Nessun nuovo asset decorativo: la tessera usa ABC / 123.
