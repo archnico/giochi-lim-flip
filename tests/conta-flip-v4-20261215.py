@@ -32,6 +32,11 @@ try:
     for w,h in [(1920,1080),(1280,720),(960,540),(873,393),(393,873)]:
         cmd('POST','/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':w,'height':h,'deviceScaleFactor':1,'mobile':False}})
         visit(root/'conta-flip-v4.html')
+        # Unlock the full 2–8 deck by answering ten rounds correctly.
+        for i in range(10):
+            cap=3 if i<4 else 5
+            check(js("return +document.getElementById('art').dataset.n")<=cap,'premature difficulty')
+            js("document.querySelector('.number[data-n=\"'+document.getElementById('art').dataset.n+'\"]').click();document.getElementById('next').click()")
         seq=[];pos=set()
         for i in range(28):
             if i: js("document.getElementById('next').click()")

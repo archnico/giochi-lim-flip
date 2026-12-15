@@ -94,7 +94,7 @@ const cells=[
 [130,500,4],[330,500,0],[525,500,4],[1105,500,4],[1310,500,3],
 [120,635,9],[305,635,7],[490,635,4],[665,635,2],[840,635,8],[1015,635,1],[1190,635,5]
 ];
-const total=9;
+let total=3,completedSheets=0;
 const digitColors=['#f7bec0','#f7c89d','#f6df8e','#bbe9a5','#a0e1d0','#a5d5f7','#b7baf4','#e3bbf6','#eec2d9','#e3d6aa'];
 let colorMode=true,numberZoom=1;
 function panNumber(dx,dy){
@@ -160,6 +160,7 @@ function choose(g,value,x,y){
   node('text',{x:x+38,y:y-42,class:'check','aria-hidden':'true'},g).textContent='✓';
   found++;if(!muted)DiegoAudio.play(found===total?'fantastico':'bravo');update();
   if(found===total){
+   completedSheets++;
    const finishedChapter=target;
    numberFlow.complete(()=>{
     if(target!==finishedChapter||found!==total)return;
@@ -189,18 +190,28 @@ function valuesFor(n){
 function draw(){
  numberScope.reset();DiegoAudio.stop();
  layer.replaceChildren();found=0;
- const digits=valuesFor(target);
+ const size=[6,9,12,16,28][Math.min(4,Math.floor(completedSheets/2))];
+ const model=document.getElementById('model'),back=document.querySelector('.modelback');
+ let positions=[],digits=[],r=55;
+ if(size===28){positions=cells;digits=valuesFor(target);total=9;back.setAttribute('cx',736);back.setAttribute('r',225);model.setAttribute('x',731);model.setAttribute('y',535);model.style.fontSize='475px';}
+ else{
+  total=Math.ceil(size/2);const cols=size<=6?3:4,rows=Math.ceil(size/cols),cw=930/cols,ch=660/rows;
+  r=Math.floor(Math.min(cw,ch)*.43);
+  back.setAttribute('cx',230);back.setAttribute('r',190);model.setAttribute('x',230);model.setAttribute('y',495);model.style.fontSize='350px';
+  for(let i=0;i<size;i++){positions.push([480+cw*(i%cols+.5),30+ch*(Math.floor(i/cols)+.5)]);digits.push(i<total?target:(target+1+Math.floor(Math.random()*9))%10);}
+  for(let i=digits.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),v=digits[i];digits[i]=digits[j];digits[j]=v;}
+ }
  document.getElementById('celebration').classList.remove('show');
  document.getElementById('model').textContent=target;
  document.querySelector('.modelback').style.fill=colorMode?digitColors[target]:'';
  document.getElementById('model').style.fill=colorMode?'#192b3e':'';
  document.getElementById('celebration').setAttribute('aria-label','Esercizio completato');
- cells.forEach(([x,y],i)=>{
+ positions.forEach(([x,y],i)=>{
   const v=digits[i];
   const g=node('g',{class:'number',role:'button',tabindex:0,'data-number':v,'aria-label':'Numero '+v,'aria-pressed':'false'},layer);
-  const circle=node('circle',{cx:x,cy:y,r:55},g);
+  const circle=node('circle',{cx:x,cy:y,r:r},g);
   if(colorMode){circle.style.fill=digitColors[v];circle.style.stroke='#384c5f'}
-  node('text',{x:x,y:y+3},g).textContent=v;
+  const label=node('text',{x:x,y:y+3},g);label.style.fontSize=Math.round(r*1.22)+'px';label.textContent=v;
   g.addEventListener('click',()=>choose(g,v,x,y));
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(g,v,x,y)}});
  });

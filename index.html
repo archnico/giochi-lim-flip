@@ -144,7 +144,18 @@ html .canonical-wide .mem.closed .canonical-card-art{visibility:hidden!important
 html .canonical-wide .mem.closed::after{position:absolute;left:20%;top:20%;width:60%;height:60%;margin:0}
 html .canonical-wide .mem.done{opacity:.55;pointer-events:none}
 html .canonical-wide #nextBtn{line-height:1!important;z-index:2}
-</style><link rel="stylesheet" href="diego-nav-lim-v1.css"></head>
+</style><link rel="stylesheet" href="diego-nav-lim-v1.css">
+<style id="diego-lesson-geometry">
+html[data-diego-edition=flip] .gamewrap.lesson-wide{position:relative!important;display:block!important;box-sizing:border-box!important;max-width:none!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0 auto!important;overflow:hidden!important}
+.lesson-wide .gamehead{display:none!important}
+.lesson-wide .stage,.lesson-wide .match-simple,.lesson-wide .match-photo-grid,.lesson-wide .match-word,.lesson-wide .match-photo,.lesson-wide .samewrap,.lesson-wide .sameexample,.lesson-wide .sameanswers,.lesson-wide .sameanswers .answer,.lesson-wide #nextBtn{position:absolute!important;display:block!important;box-sizing:border-box!important;margin:0!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;transform:none!important}
+.lesson-wide .match-word{padding:0!important;line-height:1!important;letter-spacing:0!important}
+.lesson-wide .match-word:before{display:none!important}
+.lesson-wide .match-photo img,.lesson-wide .same-art{width:100%!important;height:100%!important;object-fit:contain!important}
+.lesson-wide .sameexample,.lesson-wide .sameanswers .answer{padding:6px!important}
+.lesson-wide #nextBtn{line-height:1!important;z-index:3}
+</style>
+</head>
 <body>
 <div id="app">
 <header><div class="brand">DIEGO</div><div class="toolbar"><button class="iconbtn" id="homeBtn" title="Torna al menu" aria-label="Torna al menu">⌂ <span class="tool-label">MENU</span></button><button class="iconbtn" id="testBtn" title="Prova il touch" aria-label="Prova il touch">⊕ <span class="tool-label">TEST</span></button><button class="iconbtn" id="fullBtn" title="Schermo intero" aria-label="Schermo intero">⛶ <span class="tool-label">SCHERMO</span></button></div></header>
@@ -312,8 +323,37 @@ function openTopic(id){
   main.querySelectorAll('button[data-game]').forEach(function(b){b.onclick=function(){start(b.dataset.game)}});
 }
 
-function start(id){if(id==='count'){location.href='conta-flip-v4.html';return;}if(id==='scrivi'){location.href='pregrafismo.html?raccolta=scrivi';return}if(id==='pregrafismo'){location.href='pregrafismo.html';return}if(id==='parole'){location.href='parole.html';return}if(id==='scacchi'){location.href='scacchi-stelle.html';return}if(id==='acqua'){location.href='acqua.html?game=splash';return}if(id==='numeri'){location.href='trova-il-numero.html';return}if(id==='unisci'){location.href='unisci-quantita.html';return}current=id;stars=0;if(id==='count'){countSolved=0;countRounds=0;countDeck=[];countLast=0;countTouchedAudio=null}if(id==='colori'){coloriSolved=0;coloriDeck=[]}if(id==='memory'){memoryRounds=0}statusEl.textContent=games.find(g=>g.id===id).title;if(id==='habitat1'||id==='habitat2'){habitatDeck=[];habitatCorrect=0}render()}
+function start(id){if(id==='count'){location.href='conta-flip-v4.html';return;}if(id==='scrivi'){location.href='pregrafismo.html?raccolta=scrivi';return}if(id==='pregrafismo'){location.href='pregrafismo.html';return}if(id==='parole'){location.href='parole.html';return}if(id==='scacchi'){location.href='scacchi-stelle.html';return}if(id==='acqua'){location.href='acqua.html?game=splash';return}if(id==='numeri'){location.href='trova-il-numero.html';return}if(id==='unisci'){location.href='unisci-quantita.html';return}current=id;stars=0;if(id==='count'){countSolved=0;countRounds=0;countDeck=[];countLast=0;countTouchedAudio=null}if(id==='colori'){coloriSolved=0;coloriDeck=[];coloriStage=0}if(id==='memory'){memoryRounds=0}statusEl.textContent=games.find(g=>g.id===id).title;if(id==='habitat1'||id==='habitat2'){habitatDeck=[];habitatCorrect=0}render()}
 function render(){roundToken++;if(current==='match')renderMatch();if(current==='count')renderCount();if(current==='same')renderSame();if(current==='memory')renderMemory();if(current==='odd')renderOdd();if(current==='habitat1'||current==='habitat2')renderHabitat();if(current==='colori')renderColori()}
+
+function layoutLesson(){
+ if(current!=='match'&&current!=='same')return;
+ var wrap=main.querySelector('.lesson-wide');if(!wrap)return;
+ var m=main.getBoundingClientRect(),cs=getComputedStyle(main);
+ var W=Math.floor(Math.min(main.clientWidth,innerWidth-m.left)-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)),H=Math.floor(Math.min(main.clientHeight,innerHeight-m.top)-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0));
+ if(W<1||H<1)return;
+ var gap=Math.max(6,Math.floor(H*.022)),nav=Math.min(108,Math.max(64,Math.floor(H*.16))),P=W-nav-gap;
+ function px(el,k,v){el.style.setProperty(k,Math.max(0,Math.floor(v))+'px','important')}
+ function rect(el,x,y,w,h){px(el,'left',x);px(el,'top',y);px(el,'width',w);px(el,'height',h)}
+ px(wrap,'width',W);px(wrap,'height',H);
+ rect(wrap.querySelector('.stage'),0,0,P,H);rect(wrap.querySelector('#nextBtn'),P+gap,Math.floor((H-nav)/2),nav,nav);
+ if(current==='match'){
+  var board=wrap.querySelector('.match-simple'),word=wrap.querySelector('.match-word'),grid=wrap.querySelector('.match-photo-grid'),cards=grid.querySelectorAll('button'),top=Math.floor(H*.19),cw=Math.floor((P-gap)/2);
+  rect(board,0,0,P,H);rect(word,0,0,P,top);px(word,'font-size',Math.min(top*.72,P/Math.max(3,word.textContent.length*.68)));
+  rect(grid,0,top+gap,P,H-top-gap);
+  for(var i=0;i<cards.length;i++)rect(cards[i],i*(cw+gap),0,cw,H-top-gap);
+ }else{
+  var board=wrap.querySelector('.samewrap'),model=wrap.querySelector('.sameexample'),grid=wrap.querySelector('.sameanswers'),cards=grid.querySelectorAll('button'),top=Math.floor(H*.42),cw=Math.floor((P-2*gap)/3),mw=Math.min(P,Math.floor(top*1.65));
+  rect(board,0,0,P,H);rect(model,Math.floor((P-mw)/2),0,mw,top);
+  rect(grid,0,top+gap,P,H-top-gap);
+  for(var i=0;i<cards.length;i++)rect(cards[i],i*(cw+gap),0,cw,H-top-gap);
+ }
+}
+function prepareLesson(){main.querySelector('.gamewrap').classList.add('lesson-wide');layoutLesson();requestAnimationFrame(layoutLesson)}
+window.addEventListener('resize',layoutLesson);
+document.addEventListener('fullscreenchange',layoutLesson);
+document.addEventListener('webkitfullscreenchange',layoutLesson);
+
 function renderMatch(){
  if(!matchDeck.length)matchDeck=shuffle(matchItems);
  const target=matchDeck.pop();
@@ -325,7 +365,7 @@ function renderMatch(){
  }).join('');
  shell('ABBINA','',
   '<div class="match-simple"><button type="button" class="match-word" title="Ascolta" aria-label="Ascolta '+target.name+'">'+target.name+'</button><div class="match-photo-grid">'+cards+'</div></div>');
- main.querySelector('.gamewrap').classList.add('match-wide');
+ main.querySelector('.gamewrap').classList.add('match-wide');prepareLesson();
  // La stessa parola si puo riascoltare prima di riconoscerne la foto.
  var wordButton=main.querySelector('.match-word');
  wordButton.onclick=function(){try{var a=new Audio('assets/parole/'+target.name.toLowerCase()+'.mp3');var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}};
@@ -503,6 +543,7 @@ function renderSame(){
   const target=sameItems[Math.floor(Math.random()*sameItems.length)];
   const choices=shuffle([target,...shuffle(sameItems.filter(x=>x!==target)).slice(0,2)]);
   shell('UGUALE','',`<div class="samewrap"><div class="sameexample" data-figure="${target.file}" role="img" aria-label="Figura da cercare: ${target.name}">${sameArt(target)}</div><div class="answers sameanswers">${choices.map(x=>`<button type="button" class="answer" data-a="${x.file}" aria-label="Scegli ${x.name}">${sameArt(x)}</button>`).join('')}</div></div>`);
+  prepareLesson();
   let answered=false;
   document.querySelectorAll('.sameanswers .answer').forEach(b=>b.onclick=()=>{
     if(answered)return;
@@ -635,9 +676,10 @@ const coloriAnimals=[
  {name:'PINGUINO',file:'pinguino',answer:['nero','bianco'],wrong:[['verde','giallo'],['rosa','marrone']]},
  {name:'VOLPE',file:'volpe',answer:['arancione','bianco'],wrong:[['verde','nero'],['blu','grigio']]}
 ];
-let coloriDeck=[],coloriSolved=0;
+let coloriDeck=[],coloriSolved=0,coloriStage=0;
 function renderColori(){
- if(!coloriDeck.length)coloriDeck=shuffle(coloriAnimals.filter(function(a){return a.answer.length===(coloriSolved<3?1:2)}));
+ var stage=coloriSolved<3?1:2;if(stage!==coloriStage){coloriStage=stage;coloriDeck=[];}
+ if(!coloriDeck.length)coloriDeck=shuffle(coloriAnimals.filter(function(a){return a.answer.length===stage}));
  const a=coloriDeck.pop();
  const choices=shuffle([{colors:a.answer,right:true},...a.wrong.map(colors=>({colors,right:false}))]);
  shell('COLORI','',

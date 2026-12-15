@@ -82,7 +82,15 @@ button:focus-visible{outline:5px solid #fff07e;outline-offset:3px}
 <link rel="stylesheet" href="parole-layout.css">
 <link rel="stylesheet" href="diegoland.css">
 <link rel="stylesheet" href="diego-premio.css">
-<link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita-carta-v1.css"><link rel="stylesheet" href="diego-nav-lim-v1.css"></head>
+<link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita-carta-v1.css"><link rel="stylesheet" href="diego-nav-lim-v1.css"><style>
+@media(min-width:800px) and (min-height:500px){
+#wordControls{display:flex!important;justify-content:space-between!important;gap:8px;grid-gap:8px}
+#wordControls .tool{min-height:64px!important;flex:1 1 0;max-width:none!important}
+#wordControls:not(.expanded) #undo,#wordControls:not(.expanded) #reset,#wordControls:not(.expanded) #prev{display:none!important}
+#wordControls #wordTools{flex:0 0 84px}
+}
+@media(max-width:799px),(max-height:499px){#wordTools{display:none!important}}
+</style></head>
 <body>
 <div id="app">
 <header class="top">
@@ -110,7 +118,8 @@ button:focus-visible{outline:5px solid #fff07e;outline-offset:3px}
       <div id="reward" hidden aria-label="Bravo">★</div>
     </div>
   </div>
-  <div class="controls">
+  <div class="controls" id="wordControls">
+    <button type="button" class="tool" id="wordTools" aria-expanded="false" aria-label="Strumenti insegnante" title="Strumenti insegnante">⚙</button>
     <button type="button" class="tool light" id="listen" title="Ascolta" aria-label="Ascolta">🔊</button>
     <button type="button" class="tool" id="undo" title="Annulla" aria-label="Annulla">↶</button>
     <button type="button" class="tool" id="reset" title="Riprova" aria-label="Riprova">↻</button>
@@ -256,6 +265,7 @@ function next(delta){if(!active)return;index=(index+delta+words.length)%words.le
 function begin(){
  $('intro').hidden=true;$('game').hidden=false;index=0;load()
 }
+$('wordTools').onclick=function(){var expanded=$('wordControls').classList.toggle('expanded');this.setAttribute('aria-expanded',String(expanded));};
 $('start').onclick=begin;
 // Diego entra subito nel primo esercizio, senza ulteriore pulsante AVVIA.
 begin();
