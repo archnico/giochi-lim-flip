@@ -100,7 +100,7 @@
   function layout() {
     layoutFrame = 0;
     if (!flexGap) {
-      var nodes = d.querySelectorAll('header,footer,main,.toolbar,.gamewrap,.gamehead,.stage,.samewrap,.habitat-animal,.colori-figure,.colori-choice,.controls,.pick,.modes,.page,.top,.heading,.bottom,.quantity-tile,.right,.menu,.mode,.view,.choice,.animal,.progressbox,.nav,.flip-card,.flip-visual,.flip-other');
+      var nodes = d.querySelectorAll('header,footer,main,.toolbar,.gamewrap,.gamehead,.stage,.samewrap,.habitat-animal,.colori-figure,.colori-choice,.controls,.pick,.modes,.page,.top,.heading,.bottom,.quantity-tile,.right,.menu,.mode,.view,.choice,.animal,.progressbox,.nav,.flip-card,.flip-visual,.flip-other,.wordside');
       for (var i = 0; i < nodes.length; i++) {
         var el = nodes[i], style = w.getComputedStyle(el), children = el.children;
         if (style.display.indexOf('flex') < 0) continue;

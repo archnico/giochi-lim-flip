@@ -144,7 +144,7 @@ html .canonical-wide .mem.closed .canonical-card-art{visibility:hidden!important
 html .canonical-wide .mem.closed::after{position:absolute;left:20%;top:20%;width:60%;height:60%;margin:0}
 html .canonical-wide .mem.done{opacity:.55;pointer-events:none}
 html .canonical-wide #nextBtn{line-height:1!important;z-index:2}
-</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css">
+</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css">
 <style id="diego-lesson-geometry">
 html[data-diego-edition=flip] .gamewrap.lesson-wide{position:relative!important;display:block!important;box-sizing:border-box!important;max-width:none!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0 auto!important;overflow:hidden!important}
 .lesson-wide .gamehead{display:none!important}
@@ -332,7 +332,7 @@ function layoutLesson(){
  var m=main.getBoundingClientRect(),cs=getComputedStyle(main);
  var W=Math.floor(Math.min(main.clientWidth,innerWidth-m.left)-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)),H=Math.floor(Math.min(main.clientHeight,innerHeight-m.top)-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0));
  if(W<1||H<1)return;
- var gap=Math.max(6,Math.floor(H*.022)),nav=Math.min(108,Math.max(64,Math.floor(H*.16))),P=W-nav-gap;
+ var gap=Math.max(8,Math.min(24,Math.floor(H*.025))),nav=Math.min(108,Math.max(64,Math.floor(H*.16))),P=W-nav-gap;
  function px(el,k,v){el.style.setProperty(k,Math.max(0,Math.floor(v))+'px','important')}
  function rect(el,x,y,w,h){px(el,'left',x);px(el,'top',y);px(el,'width',w);px(el,'height',h)}
  px(wrap,'width',W);px(wrap,'height',H);
@@ -568,7 +568,7 @@ function layoutCanonicalCards(){
  var stage=wrap.querySelector('.stage'),board=wrap.querySelector('.canonical-cards'),next=wrap.querySelector('#nextBtn'),cards=board.querySelectorAll('button'),m=main.getBoundingClientRect(),cs=getComputedStyle(main);
  var W=Math.floor(Math.min(main.clientWidth,innerWidth-m.left)-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)),H=Math.floor(Math.min(main.clientHeight,innerHeight-m.top)-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0));
  if(W<1||H<1)return;
- var gap=H<400?6:Math.max(10,Math.floor(H*.022)),nav=Math.max(46,Math.min(76,Math.floor(H*.12))),playW=W-nav-gap,cols=cards.length===4?2:cards.length/2,rows=2;
+ var gap=H<400?8:Math.max(12,Math.min(24,Math.floor(H*.025))),nav=Math.max(46,Math.min(76,Math.floor(H*.12))),playW=W-nav-gap,cols=cards.length===4?2:cards.length/2,rows=2;
  var cw=Math.floor(Math.min((playW-(cols-1)*gap)/cols,(H-gap)/2*1.35)),ch=Math.floor((H-gap)/2),x=Math.floor((playW-cols*cw-(cols-1)*gap)/2);
  function px(el,k,v){el.style.setProperty(k,Math.max(0,Math.floor(v))+'px','important')}
  function rect(el,a,b,w,h){px(el,'left',a);px(el,'top',b);px(el,'width',w);px(el,'height',h)}
@@ -594,7 +594,7 @@ function layoutHabitat(){
  W=Math.floor(Math.min(main.clientWidth,innerWidth-m.left)-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)),
  H=Math.floor(Math.min(main.clientHeight,innerHeight-m.top)-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0));
  if(W<1||H<1)return;
- var gap=H<400?6:Math.max(10,Math.floor(H*.016)),nav=Math.max(46,Math.min(76,Math.floor(H*.10))),play=H-gap,
+ var gap=H<400?8:Math.max(12,Math.min(24,Math.floor(H*.020))),nav=Math.max(46,Math.min(76,Math.floor(H*.10))),play=H-gap,
  upper=Math.floor((play-gap)*.50),lower=play-upper-gap, n=zones.length,
  animalW=Math.min(W-nav-gap,Math.floor(upper*2.7)), animalX=Math.floor((W-nav-gap-animalW)/2),
  zoneW=Math.min(Math.floor((W-(n-1)*gap)/n),Math.floor(lower*1.65)), startX=Math.floor((W-n*zoneW-(n-1)*gap)/2);

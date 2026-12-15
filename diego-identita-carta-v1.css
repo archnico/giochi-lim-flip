@@ -9,10 +9,6 @@ html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-habitat1,html[
 html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-scacchi,html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-memory{background:#B4CDC2}
 html[data-diego-edition=flip] .diego-direct .diego-menu-art img{filter:none;max-width:100%;max-height:100%}
 html[data-diego-edition=flip] .diego-direct .diego-menu-copy h2{margin:0;letter-spacing:0;font-weight:800}
-@media(min-width:1251px){
-html[data-diego-edition=flip] .diego-direct .diego-menu-card{flex-direction:column;justify-content:center;align-items:center;padding:10px;gap:4px;text-align:center}
-html[data-diego-edition=flip] .diego-direct .diego-menu-copy{flex:none;order:2;width:100%}
-html[data-diego-edition=flip] .diego-direct .diego-menu-art{flex:1;order:1;width:90%;height:72%;max-height:72%;min-height:0}}
 html[data-diego-edition=flip] .gamewrap:not(.flip-section) .gamehead{background:#12354E;border-color:#B4CDC2}
 html[data-diego-edition=flip] .score .star.on{text-shadow:none}
 html[data-diego-edition=flip] .count-board{background:#FFF9EC;border:3px solid #B4CDC2;border-radius:14px;padding:8px;box-sizing:border-box}
@@ -43,9 +39,7 @@ html[data-diego-edition] .nextbtn:active,html[data-diego-edition] #next:active,.
 @media(max-height:520px){html[data-diego-edition=flip] .count-board{padding:3px}}
 
 /* Rifiniture da revisione visiva. */
-@media(min-width:1251px){
-html[data-diego-edition=flip] .diego-direct .diego-menu-card:nth-child(11){grid-column:2}
-}
+
 @media(min-width:1000px) and (min-height:580px){
 html[data-diego-edition=flip] .habitat-animal>img{flex:0 1 auto;width:auto;max-width:70%;height:100%}
 html[data-diego-edition=flip] .habitat-animal{justify-content:center;gap:clamp(16px,3vw,60px)}
@@ -61,35 +55,6 @@ html[data-diego-edition] header .iconbtn,html[data-diego-edition] header .tool,
 html[data-diego-edition] .top .btn,html[data-diego-game] header button,
 html[data-diego-game] header a{border-radius:10px;box-shadow:none}
 
-/* Icone LIM 3.1: nessun dimensionamento dipendente da font-size o SVG decoder.
-   La griglia usa coordinate esplicite; funziona anche senza flex-gap/clamp/aspect-ratio. */
-html[data-diego-edition=flip] .diego-direct .diego-menu-card{position:relative;display:block;padding:0;overflow:hidden}
-html[data-diego-edition=flip] .diego-direct .diego-menu-art{
- position:absolute;display:flex;align-items:center;justify-content:center;left:8px;right:8px;top:5px;bottom:40px;
- width:auto;height:auto;max-height:none;min-height:0;margin:0;
-}
-html[data-diego-edition=flip] .diego-direct .diego-menu-art img{width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;filter:none}
-html[data-diego-edition=flip] .diego-direct .diego-menu-copy{
- position:absolute;left:3px;right:3px;bottom:5px;width:auto;z-index:2;text-align:center;
-}
-html[data-diego-edition=flip] .diego-direct .diego-menu-copy h2{font-size:24px;line-height:1.15;white-space:nowrap;margin:0}
-@media(min-width:850px) and (min-height:480px){
- html[data-diego-edition=flip] .diego-menu{height:100%;min-height:0}
- html[data-diego-edition=flip] .diego-direct .diego-menu-grid{flex:1;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-rows:auto;overflow:hidden}
- html[data-diego-edition=flip] .diego-direct .diego-menu-card:nth-child(11){grid-column:2}
-}
-@media(min-width:1251px) and (min-height:700px){
- html[data-diego-edition=flip] .diego-direct .diego-menu-art{bottom:51px;top:6px;left:9px;right:9px}
- html[data-diego-edition=flip] .diego-direct .diego-menu-copy h2{font-size:30px}
-}
-@media(max-width:849px){
- html[data-diego-edition=flip] .diego-direct .diego-menu-copy h2{font-size:19px}
- html[data-diego-edition=flip] .diego-direct .diego-menu-art{bottom:31px;top:3px}
-}
-@media(max-height:479px){
- html[data-diego-edition=flip] .diego-direct .diego-menu-grid{grid-auto-rows:130px;overflow:auto}
- html[data-diego-edition=flip] .diego-direct .diego-menu-copy h2{font-size:19px}
-}
 html[data-diego-edition=flip] .match-photo-symbol img.diego-pitto,
 html[data-diego-edition=flip] .match-photo-fallback img.diego-pitto{width:85%;height:85%;max-width:360px;max-height:360px;object-fit:contain}
 html[data-diego-edition=flip] .sameexample img.diego-pitto,
@@ -162,11 +127,6 @@ html[data-diego-game=scacchi] .teacher-tools>summary{
 html[data-diego-game=scacchi] .teacher-tools>summary{background-image:url("assets/diegoland/ui/comando-opzioni.png")!important;list-style:none}
 html[data-diego-game=scacchi] .teacher-tools>summary::-webkit-details-marker{display:none}
 
-/* Bestiario approvato: sagome rettangolari, spazio ottico non sprecato. */
-html[data-diego-edition=flip] .diego-direct .diego-menu-art img{
- width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;
-}
-
 /* Superfici di carta: nessun filtro o texture runtime, solo campiture. */
 html[data-diego-edition=flip] #app main{background:#12354E}
 html[data-diego-edition=flip] .mem.closed{background:#B4CDC2}
@@ -180,6 +140,5 @@ html[data-diego-game=colori] .name{color:#12354E}
 
 /* Tessera scrittura: segni tipografici funzionali, nessun nuovo animale. */
 html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-scrivi{background:#F2D6BD}
-html[data-diego-edition=flip] .diego-direct .flip-scrivi .diego-menu-copy h2{font-size:clamp(15px,1.55vw,26px);white-space:normal}
 html[data-diego-edition=flip] .diego-direct .diego-scrivi-art{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.04;font-size:clamp(30px,4.2vw,72px);font-weight:800;letter-spacing:.04em;color:#0093A5}
 html[data-diego-edition=flip] .diego-direct .diego-scrivi-art span+span{color:#12354E}

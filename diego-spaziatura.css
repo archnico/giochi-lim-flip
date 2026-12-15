@@ -1,0 +1,30 @@
+/* Diego: ritmo di carta, dimensioni letterali e fallback Tizen. */
+html[data-diego-edition=flip] .flip-games,
+html[data-diego-page=pregrafismo] .chapters,
+html[data-diego-game=numeri] .chooser {
+ grid-gap:18px;gap:18px;
+}
+html[data-diego-edition=flip] .flip-games .flip-card,
+html[data-diego-page=pregrafismo] .chapter,
+html[data-diego-game=numeri] .chapter {box-sizing:border-box;padding:12px;min-width:0}
+html[data-diego-page=pregrafismo] .chapter,
+html[data-diego-game=numeri] .chapter {gap:0;--diego-gap:0px}
+html[data-diego-page=pregrafismo] .chapter .symbol,
+html[data-diego-game=numeri] .chapter .symbol {margin-bottom:8px}
+html[data-diego-edition=web] #slots,html[data-diego-edition=web] #tiles {
+ gap:0;--diego-gap:0px
+}
+html[data-diego-edition=web] #slots>*+*,html[data-diego-edition=web] #tiles>*+* {margin-left:8px}
+html[data-diego-edition=web] .wordside {--diego-gap:12px;gap:12px}
+html[data-diego-edition=web] .playfield {grid-gap:16px;gap:16px}
+html[data-diego-game=colori] .main,html[data-diego-game=colori] .choices,
+html[data-diego-edition=flip] .colori-board,html[data-diego-edition=flip] .colori-choices {
+ grid-gap:12px;gap:12px
+}
+@media(max-width:700px),(max-height:540px) {
+ html[data-diego-edition=flip] .flip-games,
+ html[data-diego-page=pregrafismo] .chapters,
+ html[data-diego-game=numeri] .chooser {grid-gap:12px;gap:12px}
+ html[data-diego-edition=web] #slots>*+*,html[data-diego-edition=web] #tiles>*+* {margin-left:5px}
+ html[data-diego-edition=web] .playfield {grid-gap:9px;gap:9px}
+}
