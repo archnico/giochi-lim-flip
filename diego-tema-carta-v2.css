@@ -1,0 +1,48 @@
+/* Diego: canone carta opaca / Wada, solo superfici e stati.
+   Valori letterali per il browser Flip; nessuna modifica alle misure. */
+html[data-diego-edition] body,html[data-diego-audio-no-toggle] body{font-family:Arial,Helvetica,sans-serif}
+html[data-diego-game=colori] body,html[data-diego-game=scacchi] body,html[data-diego-game=numeri] body,html[data-diego-game=unisci] body,html[data-diego-edition=web] #app{background:#12354E;color:#FFF9EC}
+html[data-diego-edition=flip] body header,html[data-diego-edition=flip] #app header,html[data-diego-edition=web] .top,html[data-diego-game=unisci] .top,html[data-diego-game=numeri] footer{background:#12354E;color:#FFF9EC;border-color:#B4CDC2}
+html[data-diego-page=pregrafismo] .top{background:#FFF9EC;color:#12354E;border-color:#B4CDC2}
+/* Navigation: retain canonical icon background images and existing sizing. */
+html[data-diego-edition] header button,html[data-diego-edition] header a,html[data-diego-edition] .top .toolbar button,html[data-diego-edition] .top a.back{box-shadow:none;text-shadow:none}
+html[data-diego-edition=flip] .diego-direct .diego-menu-card{color:#12354E}
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-match,html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-same,html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-odd{background:#FFF9EC}
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-habitat2{background:#D2E3DE}
+html[data-diego-edition=flip] .answer,html[data-diego-edition=flip] .sortitem,html[data-diego-edition=flip] .mem,html[data-diego-edition=flip] .sameexample,html[data-diego-edition=flip] .match-photo,html[data-diego-game=colori] .animal,html[data-diego-game=colori] .choice,html[data-diego-game=unisci] .pair-tile{background-color:#FFF9EC;border-color:#B4CDC2;box-shadow:none;color:#12354E}
+html[data-diego-edition=flip] .mem.closed{background:#B4CDC2;color:transparent}
+html[data-diego-edition=flip] .tile.selected,html[data-diego-edition=flip] .sortitem.chosen,html[data-diego-game=unisci] .pair-tile.selected{border-color:#F99D1B;box-shadow:inset 0 0 0 3px #F99D1B}
+html[data-diego-edition=flip] .answer.good,html[data-diego-edition=flip] .tile.good,html[data-diego-edition=flip] .tile.ok,html[data-diego-edition=flip] .sortitem.good,html[data-diego-edition=flip] .mem.done,html[data-diego-game=colori] .choice.good,html[data-diego-game=unisci] .pair-tile.matched{background:#D2E3DE;border-color:#08795E;color:#12354E}
+html[data-diego-edition=flip] .answer.bad,html[data-diego-edition=flip] .tile.bad,html[data-diego-edition=flip] .sortitem.bad,html[data-diego-game=colori] .choice.bad,html[data-diego-game=unisci] .pair-tile.wrong{background:#FCE3DC;border-color:#B94030;color:#12354E}
+/* Counts: same color grammar as the main menu, not a separate beige app. */
+html[data-diego-audio-no-toggle] body{background:#12354E;color:#FFF9EC}
+html[data-diego-audio-no-toggle] #version{color:#B4CDC2}
+html[data-diego-audio-no-toggle] #home,html[data-diego-audio-no-toggle] #full{background:#FFEFAE;border-color:#F99D1B;color:#12354E}
+html[data-diego-audio-no-toggle] .figure.done,html[data-diego-audio-no-toggle] .number.good{background:#D2E3DE;border-color:#08795E}
+html[data-diego-audio-no-toggle] .number{background:#FFEFAE;border-color:#B4CDC2;color:#12354E}
+html[data-diego-audio-no-toggle] .number.good{background:#D2E3DE;border-color:#08795E}
+html[data-diego-audio-no-toggle] .number.bad{background:#FCE3DC;border-color:#B94030}
+/* Words: letters of equal visual weight, not color-coded by position. */
+html[data-diego-edition=web] .scene{background:#FFF9EC;border-color:#B4CDC2;box-shadow:none}
+html[data-diego-edition=web] .scene:before,html[data-diego-edition=web] .scene:after{background:#D2E3DE;opacity:.65}
+html[data-diego-edition=web] .wordside{background:#12354E;box-shadow:none}
+html[data-diego-edition=web] .slot{background:#23596C;border-color:#B4CDC2;color:#FFF9EC;box-shadow:none}
+html[data-diego-edition=web] .slot.filled{background:#D2E3DE;border-color:#08795E;color:#12354E;box-shadow:none}
+html[data-diego-edition=web] .tile,html[data-diego-edition=web] .tile:nth-child(n){background:#FFEFAE;border-color:#B4CDC2;color:#12354E;box-shadow:none}
+html[data-diego-edition=web] .bigbtn{box-shadow:none}
+html[data-diego-edition=web] #next{box-shadow:none}
+/* Chapter cards: calm, flat paper colors. Do not recolor exercise content. */
+html[data-diego-page=pregrafismo] .chapter,html[data-diego-game=numeri] .chapter{background:#FFF9EC;border-color:#B4CDC2;color:#12354E;box-shadow:none}
+html[data-diego-page=pregrafismo] .chapter:nth-child(2n),html[data-diego-game=numeri] .chapter:nth-child(2n){background:#FFEFAE}
+html[data-diego-page=pregrafismo] .chapter:nth-child(3n),html[data-diego-game=numeri] .chapter:nth-child(3n){background:#D2E3DE}
+html[data-diego-page=pregrafismo] .chapter:nth-child(4n){background:#F2D6BD}
+html[data-diego-page=pregrafismo] .chapter .detail{color:#12354E}
+html[data-diego-page=pregrafismo] .board-wrap,html[data-diego-game=numeri] .board{box-shadow:none;border-color:#B4CDC2}
+html[data-diego-game=numeri] #next,html[data-diego-game=scacchi] .again{background:#FFEFAE;color:#12354E;border-color:#F99D1B;box-shadow:none}
+html[data-diego-game=scacchi] .pick button,html[data-diego-game=scacchi] .modes button{background:#FFF9EC;color:#12354E;border-color:#B4CDC2;box-shadow:none}
+html[data-diego-game=scacchi] .pick button.on,html[data-diego-game=scacchi] .modes button.on{background:#FFEFAE;border-color:#F99D1B;color:#12354E}
+html[data-diego-game=acqua] #menu{background:#12354E}
+html[data-diego-game=acqua] .mode,html[data-diego-game=acqua] .mode:nth-child(n){background:#D2E3DE;color:#12354E;border-color:#B4CDC2;box-shadow:none}
+html[data-diego-game=acqua] .tapbtn{box-shadow:none}
+/* Intentional exceptions: habitat photos, color swatches, chess squares,
+   drawing strokes, water scene and reward animations stay unchanged. */
