@@ -109,6 +109,17 @@ footer{min-height:52px;border-top:1px solid var(--line);padding:10px 20px;displa
 html[data-diego-edition=flip] .samewrap .sameanswers .answer,.samewrap .sameanswers .answer{width:27%;max-width:300px;height:24vh;min-height:0;max-height:250px;box-sizing:border-box;margin:0 6px;padding:8px;display:flex;align-items:center;justify-content:center}
 .samewrap .same-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 @media(max-height:540px){.samewrap{gap:0}.samewrap .sameexample{height:25vh;margin-bottom:8px}.samewrap .sameanswers .answer,html[data-diego-edition=flip] .samewrap .sameanswers .answer{height:23vh;padding:4px}}
+</style><style id="conta-lim-v3">
+/* Conta v3: dimensioni esplicite, isolamento da fogli CSS in cache. */
+html.count-is-open #main{overflow:hidden!important}
+html.count-is-open .gamewrap.count-wide{position:relative!important;display:block!important;box-sizing:border-box!important;max-width:none!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0 auto!important;overflow:hidden!important}
+html.count-is-open .count-wide .gamehead{position:absolute!important;box-sizing:border-box!important;min-height:0!important;max-height:none!important;overflow:hidden!important;margin:0!important}
+html.count-is-open .count-wide .stage,html.count-is-open .count-wide .count-board,html.count-is-open .count-wide .count-objects,html.count-is-open .count-wide .count-choices,html.count-is-open .count-wide .count-question{position:absolute!important;display:block!important;box-sizing:border-box!important;min-height:0!important;max-height:none!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
+html.count-is-open .count-wide .count-choices{overflow:visible!important}
+html.count-is-open .count-wide .count-item,html.count-is-open .count-wide .count-option,html.count-is-open .count-wide #nextBtn{position:absolute!important;display:block!important;box-sizing:border-box!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
+html.count-is-open .count-wide .count-item img{position:absolute!important;top:4%!important;left:4%!important;width:92%!important;height:92%!important;max-height:92%!important;object-fit:contain;pointer-events:none}
+html.count-is-open .count-wide .count-option{font-family:Arial,sans-serif!important;font-weight:900!important;text-align:center!important;border-radius:20px!important}
+html.count-is-open .count-wide #nextBtn{line-height:1!important;z-index:2}
 </style></head>
 <body>
 <div id="app">
@@ -285,7 +296,7 @@ function openTopic(id){
   main.querySelectorAll('button[data-game]').forEach(function(b){b.onclick=function(){start(b.dataset.game)}});
 }
 
-function start(id){if(id==='scrivi'){location.href='pregrafismo.html?raccolta=scrivi';return}if(id==='pregrafismo'){location.href='pregrafismo.html';return}if(id==='parole'){location.href='parole.html';return}if(id==='scacchi'){location.href='scacchi-stelle.html';return}if(id==='acqua'){location.href='acqua.html?game=splash';return}if(id==='numeri'){location.href='trova-il-numero.html';return}if(id==='unisci'){location.href='unisci-quantita.html';return}current=id;stars=0;if(id==='count'){countSolved=0;countTouchedAudio=null}if(id==='colori'){coloriSolved=0;coloriDeck=[]}if(id==='memory'){memoryRounds=0}statusEl.textContent=games.find(g=>g.id===id).title;if(id==='habitat1'||id==='habitat2'){habitatDeck=[];habitatCorrect=0}render()}
+function start(id){if(id==='scrivi'){location.href='pregrafismo.html?raccolta=scrivi';return}if(id==='pregrafismo'){location.href='pregrafismo.html';return}if(id==='parole'){location.href='parole.html';return}if(id==='scacchi'){location.href='scacchi-stelle.html';return}if(id==='acqua'){location.href='acqua.html?game=splash';return}if(id==='numeri'){location.href='trova-il-numero.html';return}if(id==='unisci'){location.href='unisci-quantita.html';return}current=id;stars=0;if(id==='count'){countSolved=0;countRounds=0;countDeck=[];countLast=0;countTouchedAudio=null}if(id==='colori'){coloriSolved=0;coloriDeck=[]}if(id==='memory'){memoryRounds=0}statusEl.textContent=games.find(g=>g.id===id).title;if(id==='habitat1'||id==='habitat2'){habitatDeck=[];habitatCorrect=0}render()}
 function render(){roundToken++;if(current==='match')renderMatch();if(current==='count')renderCount();if(current==='same')renderSame();if(current==='memory')renderMemory();if(current==='odd')renderOdd();if(current==='habitat1'||current==='habitat2')renderHabitat();if(current==='colori')renderColori()}
 function renderMatch(){
  if(!matchDeck.length)matchDeck=shuffle(matchItems);
@@ -365,8 +376,65 @@ const countTypes=[
  {name:'CORALLO',file:'assets/diegoland/carta-v1/vettori/corallo.png'},
  {name:'ALGHE',file:'assets/diegoland/carta-v1/vettori/alghe.png'}
 ];
-const countPlan=[2,2,3,3,4,4,5,5,6,6,7,7,8,8];
-let countSolved=0,countTouchedAudio=null;
+let countDeck=[],countLast=0,countRounds=0,countSolved=0,countTouchedAudio=null;
+function nextCountQuantity(){
+ if(!countDeck.length){
+  countDeck=shuffle([2,3,4,5,6,7,8]);
+  if(countDeck[countDeck.length-1]===countLast)countDeck.reverse();
+ }
+ countLast=countDeck.pop();
+ return countLast;
+}
+// Geometria in pixel: nessun flex/grid sizing per immagini e risposte.
+function layoutCount(){
+ if(current!=='count')return;
+ var wrap=main.querySelector('.count-wide');if(!wrap)return;
+ var header=main.querySelector('.gamehead'),stage=main.querySelector('.stage'),
+ board=main.querySelector('.count-board'),objects=main.querySelector('.count-objects'),
+ question=main.querySelector('.count-question'),choices=main.querySelector('.count-choices'),
+ next=main.querySelector('#nextBtn'),items=objects.querySelectorAll('.count-item'),
+ buttons=choices.querySelectorAll('.count-option');
+ var m=main.getBoundingClientRect(),cs=getComputedStyle(main),
+ left=parseFloat(cs.paddingLeft)||0,right=parseFloat(cs.paddingRight)||0,
+ top=parseFloat(cs.paddingTop)||0,bottom=parseFloat(cs.paddingBottom)||0;
+ var W=Math.floor(Math.min(main.clientWidth,window.innerWidth-m.left)-left-right),
+ H=Math.floor(Math.min(main.clientHeight,window.innerHeight-m.top)-top-bottom);
+ if(W<1||H<1)return;
+ var gap=H<400?6:Math.max(10,Math.floor(H*.016)),
+ head=H<400?34:Math.min(76,Math.floor(H*.09)),
+ play=H-head-gap,band=Math.floor(play*.28),
+ q=H<400?22:Math.min(42,Math.floor(play*.055)),
+ artH=play-band-q-gap*3,
+ navW=Math.max(54,Math.min(138,Math.floor(W*.13))),
+ answerW=W-navW-gap, bw=Math.floor((answerW-2*gap)/3),
+ n=items.length,cols=n<=3?n:n<=6?3:4,rows=Math.ceil(n/cols),
+ cellW=Math.floor((W-(cols-1)*gap)/cols),cellH=Math.floor((artH-(rows-1)*gap)/rows);
+ function px(el,k,v){el.style.setProperty(k,Math.max(0,v)+'px','important')}
+ function rect(el,x,y,w,h){px(el,'left',x);px(el,'top',y);px(el,'width',w);px(el,'height',h)}
+ px(wrap,'width',W);px(wrap,'height',H);
+ rect(header,0,0,W,head);
+ rect(stage,0,head+gap,W,play);
+ rect(board,0,0,W,play);
+ rect(objects,0,0,W,artH);
+ rect(question,0,artH+gap,W,q);px(question,'font-size',Math.floor(q*.87));
+ var answerY=play-band-gap;
+ rect(choices,0,answerY,answerW,band);
+ for(var i=0;i<items.length;i++){
+  var col=i%cols,row=Math.floor(i/cols),rowCount=Math.min(cols,n-row*cols);
+  rect(items[i],Math.floor((cols-rowCount)*(cellW+gap)/2)+col*(cellW+gap),row*(cellH+gap),cellW,cellH);
+ }
+ for(var j=0;j<buttons.length;j++){
+  rect(buttons[j],j*(bw+gap),0,bw,band);
+  px(buttons[j],'font-size',Math.floor(Math.min(band*.66,bw*.60,120)));
+  px(buttons[j],'line-height',band-8);
+ }
+ rect(next,W-navW,head+gap+answerY,navW,band);
+ px(next,'font-size',Math.floor(Math.min(band*.48,navW*.55,58)));
+}
+window.addEventListener('resize',layoutCount);
+window.addEventListener('orientationchange',function(){setTimeout(layoutCount,100)});
+document.addEventListener('fullscreenchange',layoutCount);
+document.addEventListener('webkitfullscreenchange',layoutCount);
 function countNumber(n){
  // Lettura vocale locale del browser, se disponibile: nessun servizio online.
  if(!DiegoAudio.isEnabled()||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
@@ -379,18 +447,18 @@ function countNumber(n){
  }catch(e){/* voce assente sulla LIM: rimane il riscontro visivo */}
 }
 function renderCount(){
- const step=countSolved;
- const n=step<countPlan.length?countPlan[step]:8;
+ const step=countRounds++;
+ const n=nextCountQuantity();
  const type=countTypes[step%countTypes.length];
  // Due pose dello stesso squalo: una figura uniforme per ciascun esercizio.
  const art=type.alternate && Math.floor(step/countTypes.length)%2 ? type.alternate : type.file;
- const neighbours=n===2?[3,4]:n===8?[6,7]:[n-1,n+1];
+ const neighbours=shuffle([2,3,4,5,6,7,8].filter(x=>x!==n)).slice(0,2);
  const options=shuffle([n,...neighbours]);
  const cols=n<=3?n:n<=6?3:4, rows=Math.ceil(n/cols);
  const figures=Array.from({length:n},(_,i)=>'<button type="button" class="count-item" data-index="'+i+'" aria-label="Tocca '+type.name+' '+(i+1)+'"><img src="'+art+'" alt="" draggable="false"><span class="count-badge" aria-hidden="true"></span></button>').join('');
  const choices=options.map(x=>'<button type="button" class="count-option" data-n="'+x+'" aria-label="'+x+'">'+x+'</button>').join('');
- shell('CONTA','', '<div class="count-board"><div class="count-objects" data-n="'+n+'" data-kind="'+type.name+'" style="grid-template-columns:repeat('+cols+',minmax(0,1fr));grid-template-rows:repeat('+rows+',minmax(0,1fr))">'+figures+'</div><div class="count-question">QUANTI?</div><div class="count-choices">'+choices+'</div></div>');
- main.querySelector('.gamewrap').classList.add('count-wide');document.documentElement.classList.add('count-is-open');
+ shell('CONTA','', '<div class="count-board"><div class="count-objects" data-n="'+n+'" data-kind="'+type.name+'">'+figures+'</div><div class="count-question">QUANTI?</div><div class="count-choices">'+choices+'</div></div>');
+ main.querySelector('.gamewrap').classList.add('count-wide');document.documentElement.classList.add('count-is-open');layoutCount();requestAnimationFrame(layoutCount);
  let touched=0,answered=false;
  main.querySelectorAll('.count-item').forEach(b=>{
   b.onclick=()=>{
