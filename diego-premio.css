@@ -124,3 +124,22 @@
   .diego-premio-oggetto.diego-premio-salta,
   .diego-premio-bolle.diego-premio-bolle-on { animation: none; }
 }
+
+/* 2026-12-15: geometry measured in px, outside clipping ancestors.
+   All motion stays inside its allocated tile, including on legacy Tizen. */
+.diego-premio-portal {background:#FFF9EC;border:0;border-radius:26px;box-shadow:0 10px 24px #12354E70;pointer-events:none;}
+.diego-premio-play {display:block;position:relative;box-sizing:border-box;overflow:visible;pointer-events:none;}
+.diego-premio-play .diego-premio-oggetto {pointer-events:auto;overflow:hidden;transform:none;-webkit-transform:none;box-shadow:0 4px 0 #539AA0;}
+.diego-premio-oggetto.diego-premio-salta {animation:none;-webkit-animation:none;}
+.diego-premio-oggetto.diego-premio-salta img {-webkit-animation:diego-premio-safe .55s ease-out both;animation:diego-premio-safe .55s ease-out both;}
+.diego-premio-bolle {left:0;right:0;top:9px;text-align:center;font-size:24px;}
+.diego-premio-bolle.diego-premio-bolle-on {-webkit-animation:diego-bolle-safe .65s ease-out both;animation:diego-bolle-safe .65s ease-out both;}
+@-webkit-keyframes diego-premio-safe {0%,100%{-webkit-transform:scale(.88)} 45%{-webkit-transform:scale(.99)}}
+@keyframes diego-premio-safe {0%,100%{transform:scale(.88)} 45%{transform:scale(.99)}}
+@-webkit-keyframes diego-bolle-safe {0%,100%{opacity:0} 35%{opacity:1}}
+@keyframes diego-bolle-safe {0%,100%{opacity:0} 35%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.diego-premio-oggetto.diego-premio-salta img,.diego-premio-bolle.diego-premio-bolle-on{animation:none;-webkit-animation:none}}
+
+#celebrate.diego-premio-attivo {position:absolute;}
+#celebrate.diego-premio-attivo .bigstar,#celebrate.diego-premio-attivo .yay {display:none!important;animation:none!important;}
+#reward.diego-premio-attivo {animation:none!important;}

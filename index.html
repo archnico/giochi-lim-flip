@@ -242,7 +242,7 @@ function miniCelebration(){
   const f=document.createElement('div');f.id='mini-celebrate';
   f.setAttribute('aria-label','Risposta corretta');
   f.innerHTML='<span class="reward-star" aria-hidden="true">★</span>';
-  main.appendChild(f);
+  document.body.appendChild(f);
   gameScope.later(()=>{if(f.parentNode)f.parentNode.removeChild(f)},720);
 }
 function point(){var completed=stars===4;stars=Math.min(5,stars+1);refreshScore();miniCelebration();DiegoAudio.play(completed?'fantastico':'bravo')}
@@ -368,7 +368,7 @@ function renderMatch(){
  main.querySelector('.gamewrap').classList.add('match-wide');prepareLesson();
  // La stessa parola si puo riascoltare prima di riconoscerne la foto.
  var wordButton=main.querySelector('.match-word');
- wordButton.onclick=function(){try{var a=new Audio('assets/parole/'+target.name.toLowerCase()+'.mp3');var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}};
+ wordButton.onclick=function(){DiegoAudio.playFile('assets/parole/'+target.name.toLowerCase()+'.mp3',{interrupt:true})};
  main.querySelectorAll('.match-photo img').forEach(img=>{
   img.onerror=function(){this.hidden=true;this.nextElementSibling.hidden=false};
  });

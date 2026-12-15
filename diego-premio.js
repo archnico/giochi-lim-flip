@@ -17,19 +17,38 @@
     ['menu-canonico-v2/balena-01.png', 'Balena'],
     ['menu-canonico-v2/pesce-luna-01.png', 'Pesce luna']
   ];
-  var round = 0;
+  var round = 0, activeHost = null;
+  function fit(host, surface) {
+    var W = d.documentElement.clientWidth || w.innerWidth, H = d.documentElement.clientHeight || w.innerHeight;
+    var gap = 12, pad = 24, size = Math.max(32, Math.floor(Math.min(205, (W - 2*pad - 2*gap - 24)/3, (H - 100)*.53)));
+    var width = 3*size + 2*gap + 2*pad, height = size + 72;
+    var frame = surface.parentNode === host ? host : surface;
+    frame.style.cssText = 'position:fixed;left:'+Math.round((W-width)/2)+'px;top:'+Math.round((H-height)/2)+'px;right:auto;bottom:auto;transform:none;-webkit-transform:none;width:'+width+'px;height:'+height+'px;max-width:none;max-height:none;min-width:0;margin:0;padding:0;box-sizing:border-box;z-index:38;overflow:visible;';
+    if (frame === host) {
+      surface.style.width = width+'px'; surface.style.height = height+'px';
+    }
+    var buttons = surface.querySelectorAll('button');
+    for (var i=0;i<buttons.length;i++) {
+      var b=buttons[i];
+      b.style.cssText = 'position:absolute;box-sizing:border-box;left:'+(pad+i*(size+gap))+'px;top:44px;width:'+size+'px;height:'+size+'px;min-width:0;max-width:none;min-height:0;max-height:none;margin:0;';
+    }
+  }
   function stop(host) {
     if (!host) return;
     if (host._diegoPremioTimer) w.clearTimeout(host._diegoPremioTimer);
     host._diegoPremioTimer = 0;
     host._diegoPremioActive = false;
-    var child = host.querySelector('.diego-premio-play');
+    var child = host._diegoPremioSurface;
+    if (host._diegoPremioResize) w.removeEventListener('resize', host._diegoPremioResize);
+    host._diegoPremioResize = null; host._diegoPremioSurface = null;
+    if (activeHost === host) activeHost = null;
     if (child && child.parentNode) child.parentNode.removeChild(child);
     host.classList.remove('diego-premio-attivo');
   }
   function show(host, done) {
     if (!host || typeof done !== 'function') return;
-    stop(host);
+    if (activeHost && activeHost !== host) stop(activeHost);
+    stop(host); activeHost = host;
     var id = ++round, started = Date.now(), lastSound = 0;
     host._diegoPremioActive = true;
     host.classList.add('diego-premio-attivo');
@@ -82,8 +101,18 @@
       surface.appendChild(btn);
     }
     host._diegoPremioId = id;
-    host.appendChild(surface);
+    host._diegoPremioSurface = surface;
+    if (host.parentNode === d.body && host.classList.contains('diego-flusso-premio')) {
+      host.appendChild(surface);
+    } else {
+      surface.classList.add('diego-premio-portal');
+      d.body.appendChild(surface);
+    }
+    host._diegoPremioResize = function () { fit(host, surface); };
+    host._diegoPremioResize();
+    w.addEventListener('resize', host._diegoPremioResize);
     schedule(3100);
   }
+  w.addEventListener('pagehide', function () { if (activeHost) stop(activeHost); });
   w.DiegoPremio = { show: show, stop: stop };
 })(window, document);

@@ -150,6 +150,7 @@ function htmlButton(parent,label,klass,i){
 }
 function stopVoice(){
  audioToken++;clearTimeout(revealTimer);
+ if(window.DiegoAudio)DiegoAudio.stop();
  if(currentSound){try{currentSound.pause();currentSound.currentTime=0}catch(e){}currentSound=null}
  try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
 }
@@ -189,11 +190,7 @@ function speak(){
   finish();
  }
  try{
-  var a=new Audio('assets/parole/'+words[index].word.toLowerCase()+'.mp3');
-  currentSound=a;a.preload='auto';a.volume=.95;
-  a.onended=finish;a.onerror=fallback;
-  var result=a.play();
-  if(result&&result.catch)result.catch(fallback);
+  if(!window.DiegoAudio||!DiegoAudio.playFile('assets/parole/'+words[index].word.toLowerCase()+'.mp3',{interrupt:true,volume:.95,done:finish,error:fallback}))fallback();
  }catch(e){fallback()}
 }
 function mix(word){
@@ -244,7 +241,7 @@ function win(){
  done=true;stopVoice();$('instruction').textContent='';
  $('tiles').hidden=true;$('reward').hidden=false;$('reward').textContent='';$('undo').disabled=true;
  $('listen').disabled=false;
- if(window.DiegoAudio)window.DiegoAudio.play('bravo');
+ if(window.DiegoAudio)window.DiegoAudio.playFile('assets/suoni/bravo.wav',{interrupt:true});
  try{window.localStorage.setItem('diego-parole-completate',String(index+1))}catch(e){}
  window.DiegoLessico.registra(words[index].word,'componi');
  if(serie===1)words=gradedWords(window.DiegoLessico.parole(1));

@@ -59,6 +59,17 @@ try:
                 js("document.getElementById('diego-salta').click()")
                 check(js("return !document.querySelector('.diego-flusso-premio')"),'advance did not remove reward')
                 print('PASS', 'modern' if base==root else 'legacy-css',w,h,'board',before,'reward',r['rect'],flush=True)
+                # Same shared reward in clipped inline hosts (Parole and Pregrafismo).
+                for page,host in [('parole.html','reward'),('pregrafismo.html','celebrate')]:
+                    visit(base/page)
+                    check(js("var e=document.getElementById('%s');e.hidden=false;DiegoPremio.show(e,function(){});return !!document.querySelector('body > .diego-premio-portal')" % host),'portal missing '+page)
+                    check(js("var p=document.querySelector('body > .diego-premio-portal');return [p].concat(Array.from(p.querySelectorAll('button'))).every(function(e){var b=e.getBoundingClientRect();return b.left>=0&&b.top>=0&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1&&b.width>=44&&b.height>=44})"),'portal clipping '+page)
+                    js("document.querySelector('.diego-premio-portal button').click()")
+                    time.sleep(.15)
+                    check(js("return Array.from(document.querySelectorAll('.diego-premio-portal button img')).every(function(e){var b=e.getBoundingClientRect();return b.left>=0&&b.top>=0&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1})"),'animation clipping '+page)
+                    check(js("DiegoPremio.stop(document.getElementById('%s'));return !document.querySelector('.diego-premio-portal')" % host),'portal cleanup '+page)
+                print('PASS portals Parole/Pregrafismo',w,h,flush=True)
+
 finally:
     if session:
         try:cmd('DELETE','')

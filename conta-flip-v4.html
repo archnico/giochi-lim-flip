@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><title>Conta — Diego V4</title>
+<html lang="it" data-diego-audio-no-toggle="true"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><title>Conta — Diego V4</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#F5EBDD;color:#12354E;font-family:Arial,sans-serif}
@@ -20,7 +20,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#F5EBDD;col
 @media(max-width:600px){#home,#full{font-size:2.5vh;padding:0 4px}#title{font-size:3.4vh}.number{font-size:12vw}#next{font-size:8vw}}
 </style><link rel="stylesheet" href="diego-nav-lim-v1.css"></head>
 <body><div id="screen"><div id="head"><a id="home" href="./index.html?from=conta-v4">MENU</a><h1 id="title">CONTA <span id="stars"></span></h1><span id="version">FLIP · V4</span><button id="full" type="button">⛶</button></div><div id="art"></div><div id="question">QUANTI?</div><div id="answers"><button type="button" class="number" style="left:0%">2</button><button type="button" class="number" style="left:28%">3</button><button type="button" class="number" style="left:56%">4</button><button type="button" id="next" aria-label="Avanti">▶</button></div></div>
-<script>
+<script src="diego-audio.js"></script><script>
 (function(){
 "use strict";
 var types=[
@@ -72,7 +72,7 @@ var types=[
 var deck=[],last=0,round=0,n=0,solved=0,stage=0,touched=0,locked=false,timer=0,voice=null;
 var art=document.getElementById('art'),answers=document.getElementById('answers'),buttons=answers.getElementsByClassName('number'),next=document.getElementById('next');
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=a[i];a[i]=a[j];a[j]=v;}return a;}
-function say(n){try{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){window.speechSynthesis.cancel();voice=new SpeechSynthesisUtterance(['','uno','due','tre','quattro','cinque','sei','sette','otto'][n]);voice.lang='it-IT';window.speechSynthesis.speak(voice);}}catch(e){}}
+function say(n){if(!DiegoAudio.isEnabled())return;try{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){window.speechSynthesis.cancel();voice=new SpeechSynthesisUtterance(['','uno','due','tre','quattro','cinque','sei','sette','otto'][n]);voice.lang='it-IT';window.speechSynthesis.speak(voice);}}catch(e){}}
 function newRound(){
  clearTimeout(timer);try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
  var cap=solved<4?3:solved<10?5:8;
@@ -91,7 +91,7 @@ function newRound(){
  var pool=[];for(var k=2;k<=Math.max(4,cap);k++)if(k!==n)pool.push(k);shuffle(pool);var options=shuffle([n,pool[0],pool[1]]);
  for(var j=0;j<3;j++){buttons[j].className='number';buttons[j].textContent=options[j];buttons[j].setAttribute('data-n',options[j]);}
 }
-function answer(){if(locked)return;var b=this;if(Number(b.getAttribute('data-n'))===n){locked=true;b.className='number good';solved++;document.getElementById('stars').textContent=solved%5===0?'★★★★★':new Array(solved%5+1).join('★');try{var sound=new Audio('assets/suoni/bravo.wav');sound.play();}catch(e){}timer=setTimeout(newRound,780);}else{b.className='number bad';setTimeout(function(){if(b.className==='number bad')b.className='number';},450);}}
+function answer(){if(locked)return;var b=this;if(Number(b.getAttribute('data-n'))===n){locked=true;b.className='number good';solved++;document.getElementById('stars').textContent=solved%5===0?'★★★★★':new Array(solved%5+1).join('★');try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}DiegoAudio.play('bravo');timer=setTimeout(newRound,780);}else{b.className='number bad';setTimeout(function(){if(b.className==='number bad')b.className='number';},450);}}
 for(var j=0;j<3;j++)buttons[j].onclick=answer;
 next.onclick=newRound;
 document.getElementById('full').onclick=function(){var el=document.documentElement,fn=el.requestFullscreen||el.webkitRequestFullscreen||el.webkitRequestFullScreen;if(fn)try{fn.call(el);}catch(e){}};

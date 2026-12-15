@@ -35,10 +35,11 @@ const marinePaths={
  bolle:'acqua-bolle-naturali.wav',risacca:'acqua-risacca.wav',corrente:'acqua-corrente.wav'
 };
 const marinePlayers={};let marineStep=0;
-function stopMarine(key){let a=marinePlayers[key];if(!a)return;try{a.pause();a.currentTime=0}catch(e){}}
-function stopAllMarine(){Object.keys(marinePlayers).forEach(stopMarine)}
+function stopMarine(key){if(flipLite){DiegoAudio.stopFile('assets/suoni/'+marinePaths[key]);return}let a=marinePlayers[key];if(!a)return;try{a.pause();a.currentTime=0}catch(e){}}
+function stopAllMarine(){if(flipLite){Object.keys(marinePaths).forEach(stopMarine);return}Object.keys(marinePlayers).forEach(stopMarine)}
 function playMarine(key,loop){
  if(!soundOn||document.hidden||!marinePaths[key])return false;
+ if(flipLite){if(key==='risacca')return true;return DiegoAudio.playFile('assets/suoni/'+marinePaths[key],{loop:!!loop,interrupt:!!loop,volume:key==='corrente'?.30:key==='bolle'?.35:.53})}
  try{
   let a=marinePlayers[key];
   if(!a){
@@ -64,7 +65,7 @@ function waterSound(secs=.55){
  if(playMarine(key,false))return;
  syntheticWaterSound(secs);
 }
-function syntheticWaterSound(secs=.55){let c=soundContext();if(!c)return;const t=c.currentTime,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=noise;f.type='bandpass';f.frequency.setValueAtTime(850,t);f.frequency.exponentialRampToValueAtTime(260,t+secs);f.Q.value=.55;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.34,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+secs);s.connect(f).connect(g).connect(c.destination);s.start(t,Math.random()*.7);s.stop(t+secs+.01);waterNodes.push(s);s.onended=()=>{s.disconnect();f.disconnect();g.disconnect();const i=waterNodes.indexOf(s);if(i>=0)waterNodes.splice(i,1)}}
+function syntheticWaterSound(secs=.55){if(flipLite)return;let c=soundContext();if(!c)return;const t=c.currentTime,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=noise;f.type='bandpass';f.frequency.setValueAtTime(850,t);f.frequency.exponentialRampToValueAtTime(260,t+secs);f.Q.value=.55;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.34,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+secs);s.connect(f).connect(g).connect(c.destination);s.start(t,Math.random()*.7);s.stop(t+secs+.01);waterNodes.push(s);s.onended=()=>{s.disconnect();f.disconnect();g.disconnect();const i=waterNodes.indexOf(s);if(i>=0)waterNodes.splice(i,1)}}
 $('sound').textContent=soundOn?'🔊 SUONO':'🔇 MUTO';$('sound').setAttribute('aria-pressed',String(soundOn));
 DiegoAudio.subscribe(function(enabled){soundOn=enabled;$('sound').textContent=enabled?'SUONI':'MUTO';$('sound').setAttribute('aria-pressed',String(enabled));$('sound').setAttribute('aria-label',enabled?'Disattiva suoni':'Attiva suoni');if(!enabled){stopAllMarine();waterNodes.slice().forEach(s=>{try{s.stop()}catch(e){}});if(ac&&ac.suspend){const p=ac.suspend();if(p&&p.catch)p.catch(()=>{})}}});
 $('sound').onclick=()=>{DiegoAudio.setEnabled(!soundOn);if(soundOn)playMarine('bolle',false)};
@@ -148,7 +149,7 @@ function frame(now){
  if(waves.length||droplets.length||(splashExtra&&splashExtra.animating()))seaFrame=requestAnimationFrame(frame);
 }
 function resetPool(){stopHold();poolLevel=0;$('water').style.height='0%';$('toy').style.bottom='6px';$('pooltitle').textContent='TIENI PREMUTO PER RIEMPIRE LA PISCINA!';$('tapwater').textContent='🚰 APRI L\'ACQUA'}
-function updatePool(now){if(!hold||view!=='pool')return;const elapsed=Math.max(0,Math.min(50,now-lastHold));lastHold=now;poolLevel=Math.min(100,poolLevel+elapsed*.033);if(!flipLite||now-lastPoolPaint>=32||poolLevel>=100){lastPoolPaint=now;$('water').style.height=poolLevel+'%';$('toy').style.bottom='calc('+poolLevel+'% + 6px)'}/* flusso naturale continuo: nessun generatore per ogni frame */if(poolLevel>=100){stopHold();$('pooltitle').textContent='🌊 ⭐';$('tapwater').textContent='🔁 ANCORA!';DiegoAudio.play('fantastico');waterFlow.complete(function(){show('splash')});return}holdFrame=requestAnimationFrame(updatePool)}
+function updatePool(now){if(!hold||view!=='pool')return;const elapsed=Math.max(0,Math.min(50,now-lastHold));lastHold=now;poolLevel=Math.min(100,poolLevel+elapsed*.033);if(!flipLite||now-lastPoolPaint>=32||poolLevel>=100){lastPoolPaint=now;$('water').style.height=poolLevel+'%';$('toy').style.bottom='calc('+poolLevel+'% + 6px)'}/* flusso naturale continuo: nessun generatore per ogni frame */if(poolLevel>=100){stopHold();$('pooltitle').textContent='🌊 ⭐';$('tapwater').textContent='🔁 ANCORA!';DiegoAudio.playFile('assets/suoni/fantastico.wav',{interrupt:true});waterFlow.complete(function(){show('splash')});return}holdFrame=requestAnimationFrame(updatePool)}
 function stopHold(){hold=false;stopMarine('corrente');cancelAnimationFrame(holdFrame);$('jet').classList.remove('on');$('tapwater').classList.remove('pressing')}
 function startHold(){if(view!=='pool')return;if(poolLevel>=100){waterFlow.begin();resetPool();return}if(hold)return;hold=true;lastHold=performance.now();$('tapwater').classList.add('pressing');$('jet').classList.add('on');if(!playMarine('corrente',true))syntheticWaterSound(.7);holdFrame=requestAnimationFrame(updatePool)}
 DiegoRuntime.press($('tapwater'),{start:startHold,end:stopHold});
