@@ -357,7 +357,7 @@ const countTypes=[
  {name:'CORALLO',file:'assets/diegoland/carta-v1/vettori/corallo.png'},
  {name:'ALGHE',file:'assets/diegoland/carta-v1/vettori/alghe.png'}
 ];
-const countPlan=[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8];
+const countPlan=[2,2,3,3,4,4,5,5,6,6,7,7,8,8];
 let countSolved=0,countTouchedAudio=null;
 function countNumber(n){
  // Lettura vocale locale del browser, se disponibile: nessun servizio online.
@@ -376,12 +376,12 @@ function renderCount(){
  const type=countTypes[step%countTypes.length];
  // Due pose dello stesso squalo: una figura uniforme per ciascun esercizio.
  const art=type.alternate && Math.floor(step/countTypes.length)%2 ? type.alternate : type.file;
- const neighbours=n===1?[2,3]:n===8?[6,7]:[n-1,n+1];
+ const neighbours=n===2?[3,4]:n===8?[6,7]:[n-1,n+1];
  const options=shuffle([n,...neighbours]);
  const cols=n<=3?n:n<=6?3:4, rows=Math.ceil(n/cols);
  const figures=Array.from({length:n},(_,i)=>'<button type="button" class="count-item" data-index="'+i+'" aria-label="Tocca '+type.name+' '+(i+1)+'"><img src="'+art+'" alt="" draggable="false"><span class="count-badge" aria-hidden="true"></span></button>').join('');
  const choices=options.map(x=>'<button type="button" class="count-option" data-n="'+x+'" aria-label="'+x+'">'+x+'</button>').join('');
- shell('CONTA','', '<div class="count-board"><div class="count-objects" data-n="'+n+'" data-kind="'+type.name+'" style="--count-cols:'+cols+';--count-rows:'+rows+'">'+figures+'</div><div class="count-question">QUANTI?</div><div class="count-choices">'+choices+'</div></div>');
+ shell('CONTA','', '<div class="count-board"><div class="count-objects" data-n="'+n+'" data-kind="'+type.name+'" style="grid-template-columns:repeat('+cols+',minmax(0,1fr));grid-template-rows:repeat('+rows+',minmax(0,1fr))">'+figures+'</div><div class="count-question">QUANTI?</div><div class="count-choices">'+choices+'</div></div>');
  main.querySelector('.gamewrap').classList.add('count-wide');document.documentElement.classList.add('count-is-open');
  let touched=0,answered=false;
  main.querySelectorAll('.count-item').forEach(b=>{
