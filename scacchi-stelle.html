@@ -63,6 +63,29 @@ html[data-diego-game=scacchi] .board{max-width:100%;margin:0 auto}
  html[data-diego-game=scacchi] .teacher-tools[open] .teacher-panel{position:fixed;right:16px;top:76px;width:280px;max-height:calc(100vh - 92px);overflow:auto}
 }
 @media(max-width:850px){html[data-diego-game=scacchi] main{grid-template-columns:1fr}}
+/* Il premio non deve entrare nel flusso della scacchiera: diego-premio.css
+   applica position:relative quando il premio viene attivato. Override locale
+   anche con CSS condivisi ancora in cache sulla Flip. */
+html[data-diego-game=scacchi] body > .diego-flusso-premio.diego-premio-attivo{
+ position:fixed;left:50%;top:50%;right:auto;bottom:auto;
+ transform:translate(-50%,-50%);z-index:35;
+ width:86vw;max-width:770px;margin:0;box-sizing:border-box;
+ padding:30px 12px;max-height:70vh;
+}
+html[data-diego-game=scacchi] body > .diego-flusso-premio .diego-premio-oggetto{
+ width:24vw;max-width:215px;height:20vh;max-height:188px;min-width:0;
+}
+html[data-diego-game=scacchi] body > .diego-flusso-premio .diego-premio-play{
+ width:100%;max-width:100%;
+}
+html[data-diego-game=scacchi] body > .star-celebrate{
+ position:fixed;left:50%;top:50%;font-size:100px;font-size:12vh;
+ line-height:1;z-index:34;
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-diego-game=scacchi] body > .star-celebrate.show{opacity:1;transform:translate(-50%,-50%)}
+}
+
 </style><link rel="stylesheet" href="diego-nav-lim-v1.css"></head><body>
 <header><strong><img class="chess-brand-logo" src="assets/diegoland/menu-canonico-v2/scacchi.png" alt="" draggable="false">DIEGO · SCACCHI</strong><a href="index.html" aria-label="Giochi" title="Giochi">⌂ MENU</a></header>
 <main>
@@ -72,7 +95,6 @@ html[data-diego-game=scacchi] .board{max-width:100%;margin:0 auto}
 <div class="instruction" id="instruction" role="status">Tocca la stella!</div>
 <div class="progress" id="progress" aria-live="polite">★ 0 / 3</div>
 <div class="flow-strip" id="flowStrip" aria-label="Percorso progressivo"><span id="flowTitle">TORRE</span><span id="flowDots">● ○ ○</span></div>
-<div class="star-celebrate" id="starCelebrate" aria-hidden="true">★</div>
 <details class="teacher-tools" id="teacherTools"><summary aria-label="Opzioni per adulto">⚙</summary>
 <div class="teacher-panel">
 <button class="auto-resume" id="autoResume" type="button">▶ PERCORSO</button>
@@ -94,6 +116,7 @@ html[data-diego-game=scacchi] .board{max-width:100%;margin:0 auto}
 <div class="hint">Il gioco passa da solo alla prova successiva.</div>
 </div></details>
 </section></main>
+<div class="star-celebrate" id="starCelebrate" aria-hidden="true">★</div>
 <script src="diego-audio.js"></script><script src="diego-premio-carta-v1.js"></script><script>
 'use strict';
 const plans={
