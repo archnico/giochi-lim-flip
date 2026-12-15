@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""LIM desktop and simulated old-Tizen CSS regression (not a physical Flip)."""
+from pathlib import Path
+import json, socket, subprocess, time, urllib.request, tempfile, re, shutil
+root=Path(__file__).resolve().parents[1]
+def port():
+    with socket.socket() as s:
+        s.bind(('127.0.0.1',0)); return s.getsockname()[1]
+p=port(); driver=subprocess.Popen(['chromedriver','--port='+str(p)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+session=None
+def wd(method,url,payload=None):
+    req=urllib.request.Request('http://127.0.0.1:'+str(p)+url,data=json.dumps(payload).encode() if payload is not None else None,method=method,headers={'Content-Type':'application/json'})
+    with urllib.request.urlopen(req,timeout=20) as r: return json.load(r)['value']
+def cmd(method,url,payload=None):return wd(method,'/session/'+session+url,payload)
+def js(s):return cmd('POST','/execute/sync',{'script':s,'args':[]})
+def visit(path):cmd('POST','/url',{'url':path.as_uri()})
+def check(c,msg):
+    if not c:raise AssertionError(msg)
+def audit(label,selector='button:not([disabled]),a[href],.sq'):
+    r=js("""return Array.from(document.querySelectorAll(%s)).filter(e=>{let b=e.getBoundingClientRect(),s=getComputedStyle(e);return b.width>0&&b.height>0&&s.visibility!=='hidden'&&s.display!=='none'&&b.top<innerHeight&&b.left<innerWidth}).map(e=>{let b=e.getBoundingClientRect();return {name:e.id||e.className||e.textContent.slice(0,20),w:Math.round(b.width),h:Math.round(b.height),bottom:Math.round(b.bottom)}}).filter(b=>b.w<44||b.h<44||b.bottom>innerHeight+2)"""%json.dumps(selector).replace('innerHeight+2','innerHeight+2')) # viewport checked in JS
+    print('AUDIT',label,json.dumps(r,ensure_ascii=False),flush=True)
+def legacy_css(s):
+    # Remove modern size declarations; grid-gap fallbacks remain.
+    s=re.sub(r'(?m)(?<![\w-])[-\w]+\s*:\s*[^;{}]*\b(?:clamp|min|max)\([^;{}]*(?:;|(?=\}))','',s)
+    s=re.sub(r'(?<![\w-])aspect-ratio\s*:[^;{}]*(?:;|(?=\}))','',s)
+    return s
+try:
+    for _ in range(50):
+        try: wd('GET','/status');break
+        except Exception:time.sleep(.1)
+    session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-gpu']}}}})['sessionId']
+    with tempfile.TemporaryDirectory() as td:
+        old=Path(td)
+        for f in root.iterdir():
+            if f.suffix=='.css':(old/f.name).write_text(legacy_css(f.read_text()))
+            elif f.suffix=='.html':(old/f.name).write_text(re.sub(r'<style>(.*?)</style>',lambda m:'<style>'+legacy_css(m[1])+'</style>',f.read_text(),flags=re.S))
+            elif f.suffix in ('.js','.webmanifest') or f.name=='assets':(old/f.name).symlink_to(f)
+        for base in (root,old):
+            for w,h in [(1920,1080),(1280,720),(960,540),(873,393)]:
+                cmd('POST','/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':w,'height':h,'deviceScaleFactor':1,'mobile':False}})
+                visit(base/'index.html')
+                js("start('same')")
+                time.sleep(.15)
+                r=js('''var result={};for(var i=0;i<120;i++){renderSame();var t=document.querySelector('.sameexample'),a=Array.from(document.querySelectorAll('.sameanswers .answer'));if(a.length!==3||new Set(a.map(e=>e.dataset.a)).size!==3||a.filter(e=>e.dataset.a===t.dataset.figure).length!==1||a.find(e=>e.dataset.a===t.dataset.figure).firstChild.src!==t.firstChild.src)throw Error('matching');var idx=a.findIndex(e=>e.dataset.a===t.dataset.figure);result[idx]=(result[idx]||0)+1;}return result''')
+                check(len(r)==3,str(r))
+                time.sleep(.25)
+                r=js('''var a=Array.from(document.querySelectorAll('.same-art'));return a.map(e=>{var b=e.parentElement.getBoundingClientRect();return [e.complete,e.naturalWidth,b.width,b.height,b.top,b.bottom,b.left,b.right,innerWidth,innerHeight]})''')
+                check(all(x[0] and x[1]>0 and x[2]>=65 and x[3]>=65 and x[4]>=0 and x[5]<=x[9]+1 and x[6]>=0 and x[7]<=x[8]+1 for x in r),str((w,h,r)))
+                check(js('''var t=document.querySelector('.sameexample').dataset.figure;var a=Array.from(document.querySelectorAll('.sameanswers .answer'));var wrong=a.find(e=>e.dataset.a!==t),right=a.find(e=>e.dataset.a===t);wrong.click();var bad=wrong.classList.contains('bad');right.click();return bad&&right.classList.contains('good')'''),'feedback')
+                print('PASS', 'modern' if base==root else 'legacy-css',w,h,'120 rounds, loaded images, touch sizes',[(round(x[2]),round(x[3])) for x in r],flush=True)
+finally:
+    if session:
+        try:cmd('DELETE','')
+        except Exception:pass
+    driver.terminate()
