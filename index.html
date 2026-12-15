@@ -120,6 +120,20 @@ html.count-is-open .count-wide .count-item,html.count-is-open .count-wide .count
 html.count-is-open .count-wide .count-item img{position:absolute!important;top:4%!important;left:4%!important;width:92%!important;height:92%!important;max-height:92%!important;object-fit:contain;pointer-events:none}
 html.count-is-open .count-wide .count-option{font-family:Arial,sans-serif!important;font-weight:900!important;text-align:center!important;border-radius:20px!important}
 html.count-is-open .count-wide #nextBtn{line-height:1!important;z-index:2}
+</style><style id="habitat-lim-v2">
+/* Habitat: explicit geometry, independent of flex/grid height propagation. */
+html[data-diego-edition=flip] .gamewrap.habitat-wide{position:relative!important;display:block!important;box-sizing:border-box!important;max-width:none!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0 auto!important;overflow:hidden!important}
+html[data-diego-edition=flip] .habitat-wide .gamehead,html[data-diego-edition=flip] .habitat-wide .stage,html[data-diego-edition=flip] .habitat-wide .habitatboard,html[data-diego-edition=flip] .habitat-wide .habitat-animal,html[data-diego-edition=flip] .habitat-wide .habitat-choices,html[data-diego-edition=flip] .habitat-wide .habitat-zone,html[data-diego-edition=flip] .habitat-wide #nextBtn{position:absolute!important;display:block!important;box-sizing:border-box!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
+html[data-diego-edition=flip] .habitat-wide .gamehead{display:none!important}
+html[data-diego-edition=flip] .habitat-wide .habitat-animal{border:3px solid #B4CDC2;background:#FFF9EC;border-radius:14px}
+html[data-diego-edition=flip] .habitat-wide .habitat-animal>img,html[data-diego-edition=flip] .habitat-wide .habitat-zone>img{position:absolute!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;object-fit:contain;pointer-events:none}
+html[data-diego-edition=flip] .habitat-wide .habitat-name{position:absolute!important;display:block!important;max-width:none!important;box-sizing:border-box!important;padding:0 6px!important;text-align:center;line-height:1.15;overflow-wrap:break-word}
+html[data-diego-edition=flip] .habitat-wide .habitat-emoji{position:absolute;text-align:center}
+html[data-diego-edition=flip] .habitat-wide .habitat-emoji[hidden]{display:none!important}
+html[data-diego-edition=flip] .habitat-wide .habitat-zone{background:#12354E;border:4px solid #B4CDC2;border-radius:14px;box-shadow:none}
+html[data-diego-edition=flip] .habitat-wide .habitat-zone.good{border-color:#77d68b}
+html[data-diego-edition=flip] .habitat-wide .habitat-zone.wrong{border-color:#ff8b7a}
+html[data-diego-edition=flip] .habitat-wide #nextBtn{line-height:1!important;z-index:2}
 </style></head>
 <body>
 <div id="app">
@@ -508,6 +522,37 @@ function renderMemory(){
   shell('MEMORY','',`<div class="memgrid">${deck.map((v,i)=>`<button class="mem closed" data-v="${v}" data-i="${i}">${v}</button>`).join('')}</div>`);
   document.querySelectorAll('.mem').forEach(b=>b.onclick=()=>{if(lock||!b.classList.contains('closed'))return;b.classList.remove('closed');open.push(b);if(open.length===2){lock=true;if(open[0].dataset.v===open[1].dataset.v){later(()=>{open.forEach(x=>x.classList.add('done'));open=[];lock=false;done++;point();if(done===pairsNow){memoryRounds++;later(renderMemory,800)}},350)}else{later(()=>{open.forEach(x=>x.classList.add('closed'));open=[];lock=false},650)}}})
 }
+function layoutHabitat(){
+ if(current!=='habitat1'&&current!=='habitat2')return;
+ var wrap=main.querySelector('.habitat-wide');if(!wrap)return;
+ var stage=wrap.querySelector('.stage'),board=wrap.querySelector('.habitatboard'),animal=wrap.querySelector('.habitat-animal'),choices=wrap.querySelector('.habitat-choices'),zones=choices.querySelectorAll('.habitat-zone'),next=wrap.querySelector('#nextBtn'),name=animal.querySelector('.habitat-name'),img=animal.querySelector('img'),emoji=animal.querySelector('.habitat-emoji');
+ var m=main.getBoundingClientRect(),cs=getComputedStyle(main),
+ W=Math.floor(Math.min(main.clientWidth,innerWidth-m.left)-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)),
+ H=Math.floor(Math.min(main.clientHeight,innerHeight-m.top)-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0));
+ if(W<1||H<1)return;
+ var gap=H<400?6:Math.max(10,Math.floor(H*.016)),nav=Math.max(46,Math.min(76,Math.floor(H*.10))),play=H-gap,
+ upper=Math.floor((play-gap)*.50),lower=play-upper-gap, n=zones.length,
+ animalW=Math.min(W-nav-gap,Math.floor(upper*2.7)), animalX=Math.floor((W-nav-gap-animalW)/2),
+ zoneW=Math.min(Math.floor((W-(n-1)*gap)/n),Math.floor(lower*1.65)), startX=Math.floor((W-n*zoneW-(n-1)*gap)/2);
+ function px(el,k,v){el.style.setProperty(k,Math.max(0,Math.floor(v))+'px','important')}
+ function rect(el,x,y,w,h){px(el,'left',x);px(el,'top',y);px(el,'width',w);px(el,'height',h)}
+ function fit(im,x,y,w,h){var ratio=im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:1.5,iw=Math.min(w,h*ratio),ih=iw/ratio;rect(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih)}
+ px(wrap,'width',W);px(wrap,'height',H);
+ rect(stage,0,0,W,play);rect(board,0,0,W,play);
+ rect(animal,animalX,0,animalW,upper);
+ var aw=animalW-6,ah=upper-6,pad=gap, labelW=Math.floor(aw*.32),photoW=aw-labelW-pad*3;
+ fit(img,pad,pad,photoW,ah-pad*2);
+ rect(emoji,pad,pad,photoW,ah-pad*2);px(emoji,'font-size',ah*.65);px(emoji,'line-height',ah-pad*2);
+ var fs=Math.floor(Math.min(ah*.20,labelW/Math.max(3,name.textContent.length*.62),66)),labelH=Math.ceil(fs*1.2+12);
+ rect(name,aw-labelW-pad,(ah-labelH)/2,labelW,labelH);px(name,'font-size',fs);px(name,'line-height',labelH);
+ rect(choices,0,upper+gap,W,lower);
+ for(var i=0;i<n;i++){rect(zones[i],startX+i*(zoneW+gap),0,zoneW,lower);fit(zones[i].querySelector('img'),0,0,zoneW-8,lower-8)}
+ rect(next,W-nav,0,nav,nav);px(next,'font-size',nav*.55);
+}
+window.addEventListener('resize',layoutHabitat);
+window.addEventListener('orientationchange',function(){setTimeout(layoutHabitat,100)});
+document.addEventListener('fullscreenchange',layoutHabitat);
+document.addEventListener('webkitfullscreenchange',layoutHabitat);
 function renderHabitat(){
   const level=current==='habitat2'?2:1;
   const animal=nextHabitat();
@@ -529,6 +574,8 @@ function renderHabitat(){
       </div>
     </div>`);
   main.querySelector('.gamewrap').classList.add('habitat-wide');
+  main.querySelectorAll('.habitatboard img').forEach(function(im){im.addEventListener('load',layoutHabitat)});
+  layoutHabitat();requestAnimationFrame(layoutHabitat);
   const back=document.createElement('button');back.className='iconbtn habitat-back';back.textContent='⚙';back.setAttribute('aria-label','Scegli gli esercizi');back.onclick=home;
   main.querySelector('.gamehead').append(back);
   let answered=false;
