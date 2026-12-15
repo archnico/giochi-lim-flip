@@ -3,7 +3,7 @@
 html[data-diego-edition] body,html[data-diego-audio-no-toggle] body{font-family:Arial,Helvetica,sans-serif}
 html[data-diego-game=colori] body,html[data-diego-game=scacchi] body,html[data-diego-game=numeri] body,html[data-diego-game=unisci] body,html[data-diego-edition=web] #app{background:#12354E;color:#FFF9EC}
 html[data-diego-edition=flip] body header,html[data-diego-edition=flip] #app header,html[data-diego-edition=web] .top,html[data-diego-game=unisci] .top,html[data-diego-game=numeri] footer{background:#12354E;color:#FFF9EC;border-color:#B4CDC2}
-html[data-diego-page=pregrafismo] .top{background:#FFF9EC;color:#12354E;border-color:#B4CDC2}
+html[data-diego-page=pregrafismo] .top{background:#12354E;color:#FFF9EC;border-color:#B4CDC2}
 /* Navigation: retain canonical icon background images and existing sizing. */
 html[data-diego-edition] header button,html[data-diego-edition] header a,html[data-diego-edition] .top .toolbar button,html[data-diego-edition] .top a.back{box-shadow:none;text-shadow:none}
 html[data-diego-edition=flip] .diego-direct .diego-menu-card{color:#12354E}
@@ -46,3 +46,20 @@ html[data-diego-game=acqua] .mode,html[data-diego-game=acqua] .mode:nth-child(n)
 html[data-diego-game=acqua] .tapbtn{box-shadow:none}
 /* Intentional exceptions: habitat photos, color swatches, chess squares,
    drawing strokes, water scene and reward animations stay unchanged. */
+
+/* Segni e Scrivi: sabbia opaca per il gesto, cornice oceanica come gli altri giochi.
+   Flat color, no decorative overlay, no changes to touch coordinates or strokes. */
+html[data-diego-page=pregrafismo] body,
+html[data-diego-page=pregrafismo] #app,
+html[data-diego-page=pregrafismo] #menu,
+html[data-diego-page=pregrafismo] #play{background:#12354E!important;color:#FFF9EC}
+html[data-diego-page=pregrafismo] .top .pregra-brand,
+html[data-diego-page=pregrafismo] .intro,
+html[data-diego-page=pregrafismo] .intro h1,
+html[data-diego-page=pregrafismo] .hud h1,
+html[data-diego-page=pregrafismo] .hud p,
+html[data-diego-page=pregrafismo] .pg-visual-instruction,
+html[data-diego-page=pregrafismo] .board-tools .bottom-hint{color:#FFF9EC}
+html[data-diego-page=pregrafismo] #play .board-wrap{background:#F2E3C5!important;border-color:#B4CDC2;box-shadow:none}
+html[data-diego-page=pregrafismo] #board,
+html[data-diego-page=pregrafismo] #ink-canvas{background:transparent!important}

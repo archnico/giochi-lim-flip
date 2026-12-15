@@ -36,7 +36,7 @@ try:
             ('conta-flip-v4','.number','rgb(255, 239, 174)'),
             ('colori-animali','.choice','rgb(255, 249, 236)'),
             ('parole','#app','rgb(18, 53, 78)'),
-            ('pregrafismo','.top','rgb(255, 249, 236)'),
+            ('pregrafismo','.top','rgb(18, 53, 78)'),
             ('scacchi-stelle','.sq.light','rgb(255, 249, 236)'),
             ('trova-il-numero','body','rgb(18, 53, 78)'),
             ('unisci-quantita','.pair-tile','rgb(255, 249, 236)'),
@@ -48,6 +48,11 @@ try:
                 # Menu family colors deliberately differ.
                 check(r['color'] in ['rgb(255, 249, 236)','rgb(255, 239, 174)','rgb(210, 227, 222)','rgb(180, 205, 194)','rgb(242, 214, 189)'],str(r))
             else: check(r['color']==expected,str((page,r,expected)))
+            if page=='pregrafismo':
+                for kind in ['pc','scrivi']:
+                    r=js("var P=PregrafismoTest,c=P.chapters.findIndex(function(x){return x.kind==="+json.dumps(kind)+"});if(c<0)c=0;P.openLevel(c,0);var b=document.querySelector('.board-wrap'),m=document.querySelector('.model-path'),i=document.querySelector('.progress-path');return {bg:getComputedStyle(b).backgroundColor,gradient:getComputedStyle(b).backgroundImage,outer:getComputedStyle(document.getElementById('play')).backgroundColor,model:m.getAttribute('stroke'),ink:i.getAttribute('stroke'),size:[b.clientWidth,b.clientHeight],kind:P.state.deck}")
+                    check(r['bg']=='rgb(242, 227, 197)' and r['gradient']=='none' and r['outer']=='rgb(18, 53, 78)' and r['model']=='#0093A5' and r['ink']=='#B4CDC2' and min(r['size'])>100,str(r))
+                    print('PASS tracing surface',kind,r,flush=True)
             if page=='conta-flip-v4':
                 r=js("return [...document.querySelectorAll('.number')].map(e=>{let b=e.getBoundingClientRect();return [b.height,b.bottom]})")
                 check(len(r)==3 and all(a[0]>=100 and a[1]<=h+1 for a in r),str(r))
