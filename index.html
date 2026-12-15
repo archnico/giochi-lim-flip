@@ -134,6 +134,16 @@ html[data-diego-edition=flip] .habitat-wide .habitat-zone{background:#12354E;bor
 html[data-diego-edition=flip] .habitat-wide .habitat-zone.good{border-color:#77d68b}
 html[data-diego-edition=flip] .habitat-wide .habitat-zone.wrong{border-color:#ff8b7a}
 html[data-diego-edition=flip] .habitat-wide #nextBtn{line-height:1!important;z-index:2}
+</style><style>
+/* Memory e Diverso: geometria esplicita, senza aspect-ratio o flex sizing. */
+html .gamewrap.canonical-wide{position:relative!important;display:block!important;box-sizing:border-box!important;max-width:none!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0 auto!important;overflow:hidden!important}
+html .canonical-wide .gamehead{display:none!important}
+html .canonical-wide .stage,html .canonical-wide .canonical-cards,html .canonical-wide .canonical-cards button,html .canonical-wide #nextBtn{position:absolute!important;display:block!important;box-sizing:border-box!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
+html .canonical-wide .canonical-card-art{position:absolute;top:3%;left:3%;width:94%;height:94%;max-width:none;max-height:none;object-fit:contain;pointer-events:none}
+html .canonical-wide .mem.closed .canonical-card-art{visibility:hidden!important}
+html .canonical-wide .mem.closed::after{position:absolute;left:20%;top:20%;width:60%;height:60%;margin:0}
+html .canonical-wide .mem.done{opacity:.55;pointer-events:none}
+html .canonical-wide #nextBtn{line-height:1!important;z-index:2}
 </style></head>
 <body>
 <div id="app">
@@ -162,7 +172,6 @@ const games=[
   {id:'colori',icon:'🎨',title:'I colori degli animali',desc:'Scegli uno o due colori · disegni grandi'},
   {id:'acqua',icon:'🌊',title:'Splash! Il mondo dell’acqua',desc:'Schizzi e piscina'}
 ];
-const pairs=[['🐶','CANE'],['☀️','SOLE'],['🍎','MELA'],['🚂','TRENO'],['🏠','CASA'],['🌙','LUNA'],['🐱','GATTO'],['🌳','ALBERO']];
 // Le parole stampate in ABBINA provengono dallo stesso lessico di PAROLE.
 const matchItems=DiegoLessico.abbina();
 let matchDeck=[];
@@ -206,13 +215,6 @@ function nextHabitat(){
   lastHabitat=animal.file;
   return animal;
 }
-const oddsets=[
-  {items:['🍎','🍐','🍊','🚗'],answer:'🚗',label:'Quale non è un frutto?'},
-  {items:['🐶','🐱','🐰','🌳'],answer:'🌳',label:'Quale non è un animale?'},
-  {items:['🚗','🚌','🚲','🍎'],answer:'🍎',label:'Quale non è un mezzo?'},
-  {items:['☀️','🌙','⭐','🐶'],answer:'🐶',label:'Quale non sta nel cielo?'},
-  {items:['👟','🧢','🧤','🍐'],answer:'🍐',label:'Quale non si indossa?'}
-];
 const main=document.getElementById('main'),statusEl=document.getElementById('status'),notice=document.getElementById('notice');
 let current=null,stars=0,roundToken=0,habitatCorrect=0;
 const gameScope=DiegoRuntime.createScope();
@@ -515,12 +517,33 @@ function renderSequence(){
   const q=seqs[Math.floor(Math.random()*seqs.length)];shell('Sequenze','Quale figura viene dopo?',`<div style="width:100%"><div class="sequence">${q.s.join(' ')} <span class="blank">?</span></div><div style="height:36px"></div><div class="answers">${shuffle(q.opts).map(x=>`<button class="answer" data-a="${x}">${x}</button>`).join('')}</div></div>`);
   let answered=false;document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{if(answered)return;if(b.dataset.a===q.a){answered=true;point();later(renderSequence,750)}else{b.style.borderColor='var(--bad)';say('Guarda il ritmo')}})
 }
+// Memory e Diverso condividono le stesse illustrazioni approvate di Uguale.
+const canonicalAnimals=sameItems.slice(0,10);
+const canonicalObjects=sameItems.slice(10);
+function canonicalArt(item){return sameArt(item).replace('same-art','canonical-card-art')}
+function layoutCanonicalCards(){
+ if(current!=='memory'&&current!=='odd')return;
+ var wrap=main.querySelector('.canonical-wide');if(!wrap)return;
+ var stage=wrap.querySelector('.stage'),board=wrap.querySelector('.canonical-cards'),next=wrap.querySelector('#nextBtn'),cards=board.querySelectorAll('button'),m=main.getBoundingClientRect(),cs=getComputedStyle(main);
+ var W=Math.floor(Math.min(main.clientWidth,innerWidth-m.left)-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)),H=Math.floor(Math.min(main.clientHeight,innerHeight-m.top)-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0));
+ if(W<1||H<1)return;
+ var gap=H<400?6:Math.max(10,Math.floor(H*.022)),nav=Math.max(46,Math.min(76,Math.floor(H*.12))),playW=W-nav-gap,cols=cards.length===4?2:cards.length/2,rows=2;
+ var cw=Math.floor(Math.min((playW-(cols-1)*gap)/cols,(H-gap)/2*1.35)),ch=Math.floor((H-gap)/2),x=Math.floor((playW-cols*cw-(cols-1)*gap)/2);
+ function px(el,k,v){el.style.setProperty(k,Math.max(0,Math.floor(v))+'px','important')}
+ function rect(el,a,b,w,h){px(el,'left',a);px(el,'top',b);px(el,'width',w);px(el,'height',h)}
+ px(wrap,'width',W);px(wrap,'height',H);rect(stage,0,0,playW,H);rect(board,0,0,playW,H);
+ for(var i=0;i<cards.length;i++)rect(cards[i],x+(i%cols)*(cw+gap),Math.floor(i/cols)*(ch+gap),cw,ch);
+ rect(next,W-nav,Math.floor((H-nav)/2),nav,nav);
+}
+function prepareCanonicalCards(){main.querySelector('.gamewrap').classList.add('canonical-wide');layoutCanonicalCards();requestAnimationFrame(layoutCanonicalCards)}
+window.addEventListener('resize',layoutCanonicalCards);
+window.addEventListener('orientationchange',function(){setTimeout(layoutCanonicalCards,100)});
 let memoryRounds=0;
 function renderMemory(){
   const pairsNow=Math.min(4,2+Math.floor(memoryRounds/2));
-  const vals=shuffle(pairs).slice(0,pairsNow).map(x=>x[0]);const deck=shuffle([...vals,...vals]);let open=[],lock=false,done=0;
-  shell('MEMORY','',`<div class="memgrid">${deck.map((v,i)=>`<button class="mem closed" data-v="${v}" data-i="${i}">${v}</button>`).join('')}</div>`);
-  document.querySelectorAll('.mem').forEach(b=>b.onclick=()=>{if(lock||!b.classList.contains('closed'))return;b.classList.remove('closed');open.push(b);if(open.length===2){lock=true;if(open[0].dataset.v===open[1].dataset.v){later(()=>{open.forEach(x=>x.classList.add('done'));open=[];lock=false;done++;point();if(done===pairsNow){memoryRounds++;later(renderMemory,800)}},350)}else{later(()=>{open.forEach(x=>x.classList.add('closed'));open=[];lock=false},650)}}})
+  const vals=shuffle(canonicalAnimals).slice(0,pairsNow);const deck=shuffle([...vals,...vals]);let open=[],lock=false,done=0;
+  shell('MEMORY','','<div class="memgrid canonical-cards">'+deck.map((v,i)=>'<button type="button" class="mem closed" data-v="'+v.file+'" data-i="'+i+'" aria-label="Carta coperta">'+canonicalArt(v)+'</button>').join('')+'</div>');prepareCanonicalCards();
+  document.querySelectorAll('.mem').forEach(b=>b.onclick=()=>{if(lock||!b.classList.contains('closed'))return;b.classList.remove('closed');b.setAttribute('aria-label',canonicalAnimals.find(x=>x.file===b.dataset.v).name);open.push(b);if(open.length===2){lock=true;if(open[0].dataset.v===open[1].dataset.v){later(()=>{open.forEach(x=>x.classList.add('done'));open=[];lock=false;done++;point();if(done===pairsNow){memoryRounds++;later(renderMemory,800)}},350)}else{later(()=>{open.forEach(x=>{x.classList.add('closed');x.setAttribute('aria-label','Carta coperta')});open=[];lock=false},650)}}})
 }
 function layoutHabitat(){
  if(current!=='habitat1'&&current!=='habitat2')return;
@@ -634,9 +657,11 @@ function renderColori(){
  });
 }
 
-const oddArt={"🍎": "vettori/mela", "🍐": "pittogrammi/pera", "🍊": "pittogrammi/arancia", "🚗": "vettori/auto", "🐶": "vettori/cane", "🐱": "pittogrammi/gatto", "🐰": "pittogrammi/coniglio", "🌳": "pittogrammi/albero", "🚌": "pittogrammi/bus", "🚲": "vettori/bicicletta", "☀️": "pittogrammi/sole", "🌙": "pittogrammi/luna", "⭐": "vettori/stella-cielo", "👟": "pittogrammi/scarpa", "🧢": "vettori/cappellino", "🧤": "pittogrammi/guanto"};
 function renderOdd(){
-  const q=oddsets[Math.floor(Math.random()*oddsets.length)];shell('DIVERSO','',`<div class="sortarea">${shuffle(q.items).map(x=>`<button class="sortitem" data-v="${x}" aria-label="${x}"><img class="odd-figure" src="assets/diegoland/carta-v1/${oddArt[x]}.png" alt="" draggable="false"></button>`).join('')}</div>`);
+  // Tre soggetti della stessa categoria, un solo intruso: animali/oggetti.
+  const invert=Math.random()<.25,group=invert?canonicalObjects:canonicalAnimals.filter(x=>x.name!=='conchiglia'),outside=invert?canonicalAnimals.filter(x=>x.name!=='conchiglia'):canonicalObjects;
+  const target=shuffle(outside)[0],q={items:shuffle(group).slice(0,3).concat(target),answer:target.file};
+  shell('DIVERSO','','<div class="sortarea canonical-cards">'+shuffle(q.items).map(x=>'<button type="button" class="sortitem" data-v="'+x.file+'" aria-label="'+x.name+'">'+canonicalArt(x)+'</button>').join('')+'</div>');prepareCanonicalCards();
   let answered=false;document.querySelectorAll('.sortitem').forEach(b=>b.onclick=()=>{if(answered)return;if(b.dataset.v===q.answer){answered=true;b.classList.add('good');point();later(renderOdd,900)}else{b.classList.add('bad');say('Prova ancora');later(()=>b.classList.remove('bad'),550)}})
 }
 document.getElementById('testBtn').onclick=()=>{location.href='test-lim.html'};
