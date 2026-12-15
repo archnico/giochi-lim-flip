@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><title>Conta — Diego V4</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#F5EBDD;color:#12354E;font-family:Arial,sans-serif}
+#screen{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
+#head{position:absolute;left:2%;top:1%;width:96%;height:10%;white-space:nowrap}
+#home,#full{display:block;position:absolute;top:0;height:100%;border:2px solid #B4CDC2;background:#FFF9EC;border-radius:12px;color:#12354E;font:bold 3vh Arial;text-align:center;text-decoration:none;padding:0 12px}
+#home{left:0}#full{right:0}#title{position:absolute;left:23%;top:0;width:54%;text-align:center;font:bold 4vh Arial;margin:0}#version{position:absolute;left:23%;bottom:0;width:54%;text-align:center;font: bold 1.8vh Arial;color:#426B72}
+#art{position:absolute;left:2%;top:12%;width:96%;height:49%;overflow:hidden}
+.figure{position:absolute;display:block;padding:0;margin:0;border:2px solid #B4CDC2;border-radius:18px;background:#FFF9EC;overflow:hidden;touch-action:manipulation}
+.figure img{position:absolute;top:5%;left:5%;width:90%;height:90%;object-fit:contain;pointer-events:none}
+.figure span{display:none;position:absolute;right:4px;top:4px;min-width:32px;padding:4px 8px;border-radius:50%;background:#FFEFAE;font:bold 3vh Arial;color:#12354E}
+.figure.done{background:#E4EEDB;border-color:#08795E}.figure.done span{display:block}
+#question{position:absolute;left:2%;top:62%;width:96%;height:5%;text-align:center;font:bold 3.8vh Arial}
+#answers{position:absolute;left:2%;top:69%;width:96%;height:28%;overflow:visible}
+.number,#next{position:absolute;display:block;top:0;height:100%;min-height:0;margin:0;padding:0;border:5px solid #B4CDC2;border-radius:18px;background:#FFF9EC;color:#12354E;text-align:center;font:bold 15vh Arial;touch-action:manipulation}
+.number{width:26%}.number.good{background:#DCEEDC;border-color:#08795E}.number.bad{background:#FFE3DD;border-color:#B94030}
+#next{left:84%;width:16%;background:#FFEFAE;border-color:#F99D1B;font-size:7vh}
+@media(max-width:600px){#home,#full{font-size:2.5vh;padding:0 4px}#title{font-size:3.4vh}.number{font-size:12vw}#next{font-size:8vw}}
+</style></head>
+<body><div id="screen"><div id="head"><a id="home" href="./index.html?from=conta-v4">MENU</a><h1 id="title">CONTA <span id="stars"></span></h1><span id="version">FLIP · V4</span><button id="full" type="button">⛶</button></div><div id="art"></div><div id="question">QUANTI?</div><div id="answers"><button type="button" class="number" style="left:0%">2</button><button type="button" class="number" style="left:28%">3</button><button type="button" class="number" style="left:56%">4</button><button type="button" id="next" aria-label="Avanti">▶</button></div></div>
+<script>
+(function(){
+"use strict";
+var types=[
+ {name:'SUB',file:'assets/diegoland/menu-canonico-v2/acqua.png'},
+ {name:'SQUALO',file:'assets/diegoland/menu-canonico-v2/colori.png',alternate:'assets/diegoland/carta-v1/squalo-virata.png'},
+ {name:'PESCE',file:'assets/diegoland/menu-canonico-v2/same.png'},
+ {name:'POLPO',file:'assets/diegoland/menu-canonico-v2/unisci.png'},
+ {name:'STELLA',file:'assets/diegoland/menu-canonico-v2/numeri.png'},
+ {name:'CHITARRA',file:'assets/diegoland/menu-canonico-v2/odd.png'},
+ {name:'CUFFIA',file:'assets/diegoland/carta-v1/vettori/cuffia.png'},
+ {name:'CONCHIGLIA',file:'assets/diegoland/menu-canonico-v2/pregrafismo.png'},
+ {name:'PAGURO',file:'assets/diegoland/menu-canonico-v2/count.png'},
+ {name:'SALVAGENTE',file:'assets/diegoland/menu-canonico-v2/match.png'},
+ {name:'GRANCHIO',file:'assets/diegoland/carta-v1/vettori/granchio.png'},
+ {name:'MEDUSA',file:'assets/diegoland/carta-v1/vettori/medusa.png'},
+ {name:'CAVALLUCCIO',file:'assets/diegoland/carta-v1/vettori/cavalluccio.png'},
+ {name:'BATISCAFO',file:'assets/diegoland/carta-v1/vettori/batiscafo.png'},
+ {name:'BALENA',file:'assets/diegoland/carta-v1/vettori/balena.png'},
+ {name:'ORCA',file:'assets/diegoland/carta-v1/vettori/orca.png'},
+ {name:'DELFINO',file:'assets/diegoland/menu-canonico-v2/habitat1.png'},
+ {name:'NARVALO',file:'assets/diegoland/carta-v1/vettori/narvalo.png'},
+ {name:'FOCA',file:'assets/diegoland/carta-v1/vettori/foca.png'},
+ {name:'MURENA',file:'assets/diegoland/carta-v1/vettori/murena.png'},
+ {name:'RICCIO',file:'assets/diegoland/carta-v1/vettori/riccio.png'},
+ {name:'ANEMONE',file:'assets/diegoland/carta-v1/vettori/anemone.png'},
+ {name:'SPUGNA',file:'assets/diegoland/carta-v1/vettori/spugna.png'},
+ {name:'CALAMARO',file:'assets/diegoland/carta-v1/vettori/calamaro.png'},
+ {name:'PESCE LANTERNA',file:'assets/diegoland/carta-v1/vettori/pesce-lanterna.png'},
+ {name:'BINOCOLO',file:'assets/diegoland/carta-v1/vettori/binocolo.png'},
+ {name:'BUSSOLA',file:'assets/diegoland/carta-v1/vettori/bussola.png'},
+ {name:'TORCIA',file:'assets/diegoland/carta-v1/vettori/torcia.png'},
+ {name:'FOTOCAMERA',file:'assets/diegoland/carta-v1/vettori/fotocamera.png'},
+ {name:'PINNE',file:'assets/diegoland/carta-v1/vettori/pinne.png'},
+ {name:'SCAFANDRO',file:'assets/diegoland/carta-v1/vettori/scafandro.png'},
+ {name:'PERISCOPIO',file:'assets/diegoland/carta-v1/vettori/periscopio.png'},
+ {name:'ROBOT',file:'assets/diegoland/carta-v1/vettori/robot.png'},
+ {name:'BOA',file:'assets/diegoland/carta-v1/vettori/boa.png'},
+ {name:'TIMONE',file:'assets/diegoland/carta-v1/vettori/timone.png'},
+ {name:'FARO',file:'assets/diegoland/carta-v1/vettori/faro.png'},
+ {name:'VELA',file:'assets/diegoland/carta-v1/vettori/vela.png'},
+ {name:'TAZZA',file:'assets/diegoland/carta-v1/vettori/tazza.png'},
+ {name:'STIVALE',file:'assets/diegoland/carta-v1/vettori/stivale.png'},
+ {name:'VALIGIA',file:'assets/diegoland/carta-v1/vettori/valigia.png'},
+ {name:'ANCORA',file:'assets/diegoland/carta-v1/vettori/ancora.png'},
+ {name:'MANTA',file:'assets/diegoland/carta-v1/vettori/manta.png'},
+ {name:'CORALLO',file:'assets/diegoland/carta-v1/vettori/corallo.png'},
+ {name:'ALGHE',file:'assets/diegoland/carta-v1/vettori/alghe.png'}
+];
+var deck=[],last=0,round=0,n=0,solved=0,touched=0,locked=false,timer=0,voice=null;
+var art=document.getElementById('art'),answers=document.getElementById('answers'),buttons=answers.getElementsByClassName('number'),next=document.getElementById('next');
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=a[i];a[i]=a[j];a[j]=v;}return a;}
+function say(n){try{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){window.speechSynthesis.cancel();voice=new SpeechSynthesisUtterance(['','uno','due','tre','quattro','cinque','sei','sette','otto'][n]);voice.lang='it-IT';window.speechSynthesis.speak(voice);}}catch(e){}}
+function newRound(){
+ clearTimeout(timer);try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+ if(!deck.length){deck=shuffle([2,3,4,5,6,7,8]);if(deck[deck.length-1]===last)deck.reverse();}
+ n=deck.pop();last=n;locked=false;touched=0;
+ var type=types[round%types.length],src=type.alternate&&Math.floor(round/types.length)%2?type.alternate:type.file;round++;
+ var cols=n<=3?n:n<=6?3:4,rows=Math.ceil(n/cols),cw=100/cols,ch=100/rows;
+ art.innerHTML='';art.setAttribute('data-n',n);
+ for(var i=0;i<n;i++){
+  var row=Math.floor(i/cols),col=i%cols,rowN=Math.min(cols,n-row*cols),b=document.createElement('button'),img=document.createElement('img'),badge=document.createElement('span');
+  b.type='button';b.className='figure';b.style.left=((cols-rowN)*cw/2+col*cw+.5)+'%';b.style.top=(row*ch+.7)+'%';b.style.width=(cw-1)+'%';b.style.height=(ch-1.4)+'%';b.setAttribute('aria-label',type.name+' '+(i+1));
+  img.src=src;img.alt='';img.draggable=false;b.appendChild(img);b.appendChild(badge);
+  b.onclick=function(){if(locked||this.className.indexOf('done')>=0)return;this.className='figure done';touched++;this.lastChild.textContent=touched;say(touched);};art.appendChild(b);
+ }
+ var pool=[];for(var k=2;k<=8;k++)if(k!==n)pool.push(k);shuffle(pool);var options=shuffle([n,pool[0],pool[1]]);
+ for(var j=0;j<3;j++){buttons[j].className='number';buttons[j].textContent=options[j];buttons[j].setAttribute('data-n',options[j]);}
+}
+function answer(){if(locked)return;var b=this;if(Number(b.getAttribute('data-n'))===n){locked=true;b.className='number good';solved++;document.getElementById('stars').textContent=solved%5===0?'★★★★★':new Array(solved%5+1).join('★');try{var sound=new Audio('assets/suoni/bravo.wav');sound.play();}catch(e){}timer=setTimeout(newRound,780);}else{b.className='number bad';setTimeout(function(){if(b.className==='number bad')b.className='number';},450);}}
+for(var j=0;j<3;j++)buttons[j].onclick=answer;
+next.onclick=newRound;
+document.getElementById('full').onclick=function(){var el=document.documentElement,fn=el.requestFullscreen||el.webkitRequestFullscreen||el.webkitRequestFullScreen;if(fn)try{fn.call(el);}catch(e){}};
+newRound();
+})();
+</script></body></html>
