@@ -1,0 +1,39 @@
+/* Diego: one pictogram per action. Preserve page-specific geometry. */
+html body [data-diego-nav],html body button.diego-salta {
+ box-sizing:border-box; background-color:#FFEFAE!important; border:3px solid #F99D1B!important;
+ border-radius:14px!important; background-repeat:no-repeat!important; background-position:center!important;
+ background-size:36px 36px!important; font-size:0!important; line-height:0!important;
+ color:#12354E; text-shadow:none!important; box-shadow:none!important; touch-action:manipulation;
+}
+html body [data-diego-nav] img.diego-pitto,html body [data-diego-nav] .tool-label {display:none!important}
+html body [data-diego-nav=home]{background-image:url("assets/diegoland/ui/comando-home.png")!important}
+html body [data-diego-nav=back]{background-image:url("assets/diegoland/ui/comando-indietro.png")!important}
+html body [data-diego-nav=next],html body button.diego-salta{background-image:url("assets/diegoland/ui/comando-avanti.png")!important}
+html body [data-diego-nav=retry]{background-image:url("assets/diegoland/ui/comando-ripeti.png")!important}
+html body [data-diego-nav=undo]{background-image:url("assets/diegoland/ui/comando-annulla.png")!important}
+html body [data-diego-nav=full]{background-image:url("assets/diegoland/ui/comando-fullscreen.png")!important}
+html body [data-diego-nav=settings]{background-image:url("assets/diegoland/ui/comando-opzioni.png")!important}
+html body header a[data-diego-nav=home]{display:inline-block;vertical-align:middle;min-width:54px;min-height:48px}
+html body [data-diego-nav]:focus-visible,html body button.diego-salta:focus-visible{outline:3px solid #0093A5;outline-offset:2px}
+html body [data-diego-nav]:active,html body button.diego-salta:active{background-color:#F9DB86!important}
+@media(min-width:800px) and (min-height:500px){
+ html body [data-diego-nav],html body button.diego-salta{background-size:54px 54px!important}
+}
+@media(min-width:1500px) and (min-height:800px){
+ html body [data-diego-nav],html body button.diego-salta{background-size:64px 64px!important}
+}
+/* Explicit sizes where text formerly determined the hit area. */
+html[data-diego-game=colori] header .nav{display:flex;align-items:center}
+html[data-diego-game=colori] header .nav [data-diego-nav]{min-width:54px;min-height:48px;margin:0 3px}
+html[data-diego-audio-no-toggle] #head [data-diego-nav]{min-width:54px;min-height:48px}
+@media(max-height:499px){
+ html[data-diego-audio-no-toggle] #head [data-diego-nav]{min-height:44px;background-size:32px 32px!important}
+}
+@media(max-width:600px){
+ html[data-diego-game=colori] header{flex-wrap:wrap;justify-content:center;text-align:center}
+ html[data-diego-game=colori] header .nav{justify-content:center}
+}
+html body header #diego-audio-toggle,html body .top #diego-audio-toggle,html body header #sound,html body .top #sound{border-radius:14px!important;box-shadow:none!important;text-shadow:none!important}
+html body summary[data-diego-nav]{list-style:none;min-width:48px;min-height:44px}
+html body summary[data-diego-nav]::-webkit-details-marker{display:none}
+html body #stageBack[data-diego-nav],html body #stageNext[data-diego-nav]{min-height:44px;min-width:44px;background-size:32px 32px!important}

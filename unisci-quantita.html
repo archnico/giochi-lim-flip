@@ -57,12 +57,12 @@ h1{/*diego-fallback*/font-size:3.2vw;/*end-fallback*/font-size:clamp(28px,3.2vw,
 .top .back{font-size:0!important;min-width:60px}
 .top .back:after{content:"⌂";font-size:30px}
 .heading h1,.heading .instruction,.bottom #feedback{display:none!important}
-</style><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>@media(max-height:680px){#again,.back,.setting{min-height:48px}}</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"></head>
+</style><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>@media(max-height:680px){#again,.back,.setting{min-height:48px}}</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"></head>
 <body>
 <div class="page" id="page">
   <div class="top">
-    <a class="back" href="index.html" aria-label="Giochi" title="Giochi">← MATEMATICA</a>
-    <div class="top-actions"><details class="adult-options"><summary aria-label="Opzioni per adulto">⚙</summary>
+    <a class="back" href="index.html" data-diego-nav="home" title="Menu principale" aria-label="Menu principale">← MATEMATICA</a>
+    <div class="top-actions"><details class="adult-options"><summary data-diego-nav="settings" title="Opzioni insegnante" aria-label="Opzioni insegnante">⚙</summary>
       <div class="settings">
         <button class="setting active" data-level="3" type="button">1–3</button>
         <button class="setting" data-level="4" type="button">1–4</button>
@@ -86,7 +86,7 @@ h1{/*diego-fallback*/font-size:3.2vw;/*end-fallback*/font-size:clamp(28px,3.2vw,
   </div>
   <div class="bottom">
     <div class="feedback" id="feedback" role="status" aria-live="polite">Scegli un numero</div>
-    <button class="again" id="again" type="button">↻ RICOMINCIA</button>
+    <button class="again" id="again" type="button" data-diego-nav="retry" title="Riprova" aria-label="Riprova">↻ RICOMINCIA</button>
   </div>
 </div>
 <script src="diego-audio.js"></script><script src="diego-premio-carta-v1.js"></script><script>

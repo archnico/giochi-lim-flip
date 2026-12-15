@@ -144,7 +144,7 @@ html .canonical-wide .mem.closed .canonical-card-art{visibility:hidden!important
 html .canonical-wide .mem.closed::after{position:absolute;left:20%;top:20%;width:60%;height:60%;margin:0}
 html .canonical-wide .mem.done{opacity:.55;pointer-events:none}
 html .canonical-wide #nextBtn{line-height:1!important;z-index:2}
-</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css">
+</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css">
 <style id="diego-lesson-geometry">
 html[data-diego-edition=flip] .gamewrap.lesson-wide{position:relative!important;display:block!important;box-sizing:border-box!important;max-width:none!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0 auto!important;overflow:hidden!important}
 .lesson-wide .gamehead{display:none!important}
@@ -158,7 +158,7 @@ html[data-diego-edition=flip] .gamewrap.lesson-wide{position:relative!important;
 </head>
 <body>
 <div id="app">
-<header><div class="brand">DIEGO</div><div class="toolbar"><button class="iconbtn" id="homeBtn" title="Torna al menu" aria-label="Torna al menu">⌂ <span class="tool-label">MENU</span></button><button class="iconbtn" id="testBtn" title="Prova il touch" aria-label="Prova il touch">⊕ <span class="tool-label">TEST</span></button><button class="iconbtn" id="fullBtn" title="Schermo intero" aria-label="Schermo intero">⛶ <span class="tool-label">SCHERMO</span></button></div></header>
+<header><div class="brand">DIEGO</div><div class="toolbar"><button class="iconbtn" id="homeBtn" data-diego-nav="home" title="Menu principale" aria-label="Menu principale">⌂ <span class="tool-label">MENU</span></button><button class="iconbtn" id="testBtn" title="Prova il touch" aria-label="Prova il touch">⊕ <span class="tool-label">TEST</span></button><button class="iconbtn" id="fullBtn" data-diego-nav="full" title="Schermo intero" aria-label="Schermo intero">⛶ <span class="tool-label">SCHERMO</span></button></div></header>
 <main id="main"></main>
 <footer><span id="status">Scegli un gioco</span><span class="tiny">nessun account · <a href="crediti-foto.html" style="color:var(--muted)">foto e licenze</a></span></footer>
 </div>
@@ -234,7 +234,7 @@ function later(fn,ms){const token=roundToken;return gameScope.later(()=>{if(toke
 function shuffle(a){const result=a.slice();for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const v=result[i];result[i]=result[j];result[j]=v}return result}
 function say(t){notice.textContent='↻';notice.setAttribute('aria-label',t||'Riprova');notice.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>notice.classList.remove('show'),650)}
 function scoreHtml(){return `<div class="score" aria-label="Stelle ottenute su cinque">${[1,2,3,4,5].map(n=>`<span class="star ${n<=stars?'on':''}">★</span>`).join('')}</div>`}
-function shell(title,sub,body,next=false){clearRound();main.innerHTML=`<div class="gamewrap"><div class="gamehead"><div><h1>${title}</h1><div class="sub">${sub}</div></div><div id="scorebox">${scoreHtml()}</div></div><div class="stage">${body}</div><button type="button" class="nextbtn" id="nextBtn" title="Salta o vai avanti" aria-label="Esercizio successivo, salta senza penalità">▶</button></div>`;document.getElementById('nextBtn').onclick=render;}
+function shell(title,sub,body,next=false){clearRound();main.innerHTML=`<div class="gamewrap"><div class="gamehead"><div><h1>${title}</h1><div class="sub">${sub}</div></div><div id="scorebox">${scoreHtml()}</div></div><div class="stage">${body}</div><button type="button" class="nextbtn" id="nextBtn" data-diego-nav="next" title="Avanti, salta senza penalità" aria-label="Avanti, salta senza penalità">▶</button></div>`;document.getElementById('nextBtn').onclick=render;}
 function refreshScore(){const b=document.getElementById('scorebox');if(b)b.innerHTML=scoreHtml()}
 function miniCelebration(){
   // Un solo simbolo grande: niente testo, scintille multiple o animazioni permanenti.
@@ -318,7 +318,7 @@ function openTopic(id){
   const t=topics.find(function(x){return x.id===id});
   if(!t){home();return;}
   statusEl.textContent=t.title;
-  main.innerHTML='<div class="gamewrap flip-section"><div class="gamehead"><h1>'+t.title+'</h1><button type="button" class="flip-back" id="backTopic" title="Indietro" aria-label="Indietro">←</button></div><div class="flip-games">'+games.filter(function(g){return t.ids.indexOf(g.id)!==-1}).map(flipGameCard).join('')+'</div></div>';
+  main.innerHTML='<div class="gamewrap flip-section"><div class="gamehead"><h1>'+t.title+'</h1><button type="button" class="flip-back" id="backTopic" data-diego-nav="back" title="Indietro" aria-label="Indietro">←</button></div><div class="flip-games">'+games.filter(function(g){return t.ids.indexOf(g.id)!==-1}).map(flipGameCard).join('')+'</div></div>';
   main.querySelector('#backTopic').onclick=home;
   main.querySelectorAll('button[data-game]').forEach(function(b){b.onclick=function(){start(b.dataset.game)}});
 }

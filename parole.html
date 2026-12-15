@@ -82,7 +82,7 @@ button:focus-visible{outline:5px solid #fff07e;outline-offset:3px}
 <link rel="stylesheet" href="parole-layout.css">
 <link rel="stylesheet" href="diegoland.css">
 <link rel="stylesheet" href="diego-premio.css">
-<link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita-carta-v1.css"><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><style>
+<link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita-carta-v1.css"><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"><style>
 @media(min-width:800px) and (min-height:500px){
 #wordControls{display:flex!important;justify-content:space-between!important;gap:8px;grid-gap:8px}
 #wordControls .tool{min-height:64px!important;flex:1 1 0;max-width:none!important}
@@ -96,9 +96,9 @@ button:focus-visible{outline:5px solid #fff07e;outline-offset:3px}
 <header class="top">
   <div class="brand">DIEGO</div>
   <div class="toolbar">
-    <button type="button" class="tool" id="home" title="Home" aria-label="Torna ai giochi">⌂</button>
+    <button type="button" class="tool" id="home" data-diego-nav="home" title="Menu principale" aria-label="Menu principale">⌂</button>
     <button type="button" class="tool" id="sound" title="Audio" aria-label="Attiva o disattiva audio" aria-pressed="true">🔊</button>
-    <button type="button" class="tool" id="fullscreen" title="Schermo intero" aria-label="Schermo intero">⛶</button>
+    <button type="button" class="tool" id="fullscreen" data-diego-nav="full" title="Schermo intero" aria-label="Schermo intero">⛶</button>
   </div>
 </header>
 <main id="screen">
@@ -119,12 +119,12 @@ button:focus-visible{outline:5px solid #fff07e;outline-offset:3px}
     </div>
   </div>
   <div class="controls" id="wordControls">
-    <button type="button" class="tool" id="wordTools" aria-expanded="false" aria-label="Strumenti insegnante" title="Strumenti insegnante">⚙</button>
+    <button type="button" class="tool" id="wordTools" aria-expanded="false" data-diego-nav="settings" title="Opzioni insegnante" aria-label="Opzioni insegnante">⚙</button>
     <button type="button" class="tool light" id="listen" title="Ascolta" aria-label="Ascolta">🔊</button>
-    <button type="button" class="tool" id="undo" title="Annulla" aria-label="Annulla">↶</button>
-    <button type="button" class="tool" id="reset" title="Riprova" aria-label="Riprova">↻</button>
-    <button type="button" class="tool light" id="prev" title="Prima" aria-label="Prima">◀</button>
-    <button type="button" class="tool" id="next" title="Salta o vai avanti" aria-label="Esercizio successivo, salta senza penalità">▶</button>
+    <button type="button" class="tool" id="undo" data-diego-nav="undo" title="Annulla" aria-label="Annulla">↶</button>
+    <button type="button" class="tool" id="reset" data-diego-nav="retry" title="Riprova" aria-label="Riprova">↻</button>
+    <button type="button" class="tool light" id="prev" data-diego-nav="back" title="Esercizio precedente" aria-label="Esercizio precedente">◀</button>
+    <button type="button" class="tool" id="next" data-diego-nav="next" title="Avanti, salta senza penalità" aria-label="Avanti, salta senza penalità">▶</button>
   </div>
 </section>
 </main>

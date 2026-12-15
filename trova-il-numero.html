@@ -54,15 +54,15 @@ footer{display:flex;justify-content:space-between;align-items:center;/*diego-fal
 </style>
 <link rel="stylesheet" href="diego-runtime.css"><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-games.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diego-flusso.css"><link rel="stylesheet" href="diego-premio.css"><script src="diego-flusso.js"></script><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><!-- diego-focus-extra --><style>
 header h1,header .subtitle,#message{display:none!important}
-</style><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>@media(max-height:680px){#chapters,#mode,#reset{min-height:48px}}</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"></head>
+</style><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>@media(max-height:680px){#chapters,#mode,#reset{min-height:48px}}</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"></head>
 <body>
 <header>
 <div><h1 id="heading">🔎 TROVA IL NUMERO</h1><p class="subtitle" id="subtitle">Scegli un capitolo: ogni numero è un gioco!</p></div>
 <div class="controls">
-<button class="control" id="chapters" hidden>▦ CAPITOLI</button>
+<button class="control" id="chapters" hidden data-diego-nav="back" title="Torna ai capitoli" aria-label="Torna ai capitoli">▦ CAPITOLI</button>
 <button class="control" id="mode" aria-pressed="true" title="Attiva o disattiva i numeri colorati">🌈 FACILE</button>
 <button class="control" id="sound" title="Attiva o disattiva i suoni" aria-label="Disattiva suoni" aria-pressed="true">🔊</button>
-<button class="control" id="home" title="Torna ai giochi">⌂ GIOCHI</button>
+<button class="control" id="home" data-diego-nav="home" title="Menu principale" aria-label="Menu principale">⌂ GIOCHI</button>
 </div>
 </header>
 <main>
@@ -80,8 +80,8 @@ header h1,header .subtitle,#message{display:none!important}
 <footer id="footer" hidden>
 <div class="progressbox"><span id="progress" role="status" aria-live="polite">TROVATI: 0 / 9</span><div id="bar" aria-hidden="true"><div id="fill"></div></div></div>
 <div id="message" aria-live="polite">CERCA IL NUMERO!</div>
-<button class="control" id="reset">↻ RICOMINCIA</button>
-<button class="control" id="next" type="button" title="Avanti" aria-label="Salta senza penalità">▶</button>
+<button class="control" id="reset" data-diego-nav="retry" title="Riprova" aria-label="Riprova">↻ RICOMINCIA</button>
+<button class="control" id="next" type="button" data-diego-nav="next" title="Avanti, salta senza penalità" aria-label="Avanti, salta senza penalità">▶</button>
 </footer>
 <script src="diego-audio.js"></script><script src="diego-premio-carta-v1.js"></script><script>
 'use strict';
