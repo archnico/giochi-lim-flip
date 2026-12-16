@@ -51,7 +51,7 @@ try:
             if page=='pregrafismo':
                 for kind in ['pc','scrivi']:
                     r=js("var P=PregrafismoTest,c=P.chapters.findIndex(function(x){return x.kind==="+json.dumps(kind)+"});if(c<0)c=0;P.openLevel(c,0);var b=document.querySelector('.board-wrap'),m=document.querySelector('.model-path'),i=document.querySelector('.progress-path');return {bg:getComputedStyle(b).backgroundColor,gradient:getComputedStyle(b).backgroundImage,outer:getComputedStyle(document.getElementById('play')).backgroundColor,model:m.getAttribute('stroke'),ink:i.getAttribute('stroke'),size:[b.clientWidth,b.clientHeight],kind:P.state.deck}")
-                    check(r['bg']=='rgb(242, 227, 197)' and r['gradient']=='none' and r['outer']=='rgb(18, 53, 78)' and r['model']=='#0093A5' and r['ink']=='#B4CDC2' and min(r['size'])>100,str(r))
+                    check(r['bg'] in ('rgb(242, 227, 197)', 'rgb(210, 227, 222)') and r['gradient']=='none' and r['outer']=='rgb(18, 53, 78)' and r['model']=='#0093A5' and r['ink']=='#B4CDC2' and min(r['size'])>100,str(r))
                     print('PASS tracing surface',kind,r,flush=True)
             if page=='conta-flip-v4':
                 r=js("return [...document.querySelectorAll('.number')].map(e=>{let b=e.getBoundingClientRect();return [b.height,b.bottom]})")

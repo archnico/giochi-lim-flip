@@ -40,12 +40,14 @@ try:
             for w,h in [(1920,1080),(1280,720),(960,540),(873,393)]:
                 cmd('POST','/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':w,'height':h,'deviceScaleFactor':1,'mobile':False}})
                 visit(base/'index.html')
-                js("start('count')")
-                for i,n in enumerate([2,2,3,3,4,4,5,5,6,6,7,7,8,8,8]):
-                    r=js("""countSolved=%d;renderCount();var o=[...document.querySelectorAll('.count-option')],r=o.map(e=>{var b=e.getBoundingClientRect();return [Number(e.dataset.n),b.width,b.height,b.bottom,b.left,b.right]});var q=document.querySelector('.count-objects').getBoundingClientRect(),c=document.querySelector('.count-choices').getBoundingClientRect(),a=document.querySelector('#nextBtn').getBoundingClientRect();return {n:+document.querySelector('.count-objects').dataset.n,items:document.querySelectorAll('.count-item').length,r:r,objects:q.height,noOverlap:q.bottom<=c.top+1,visible:r.every(b=>b[3]<=innerHeight+1&&b[4]>=0&&b[5]<=innerWidth+1),nextClear:r.every(b=>b[5]<=a.left||b[3]<=a.top)}"""%i)
-                    check(r['n']==n and r['items']==n and len(r['r'])==3 and len(set(b[0] for b in r['r']))==3 and all(b[0]>=2 for b in r['r']) and n in [b[0] for b in r['r']],str(r))
-                    check(r['visible'] and r['noOverlap'] and r['nextClear'] and r['objects']>30 and min(b[2] for b in r['r'])>= (65 if h<=520 else 95),str((mode,w,h,r)))
-                print('PASS',mode,w,h,'Conta 15 esercizi', 'risposta px',r['r'][0][2],flush=True)
+                visit(base/'conta-flip-v4.html')
+                for i in range(12):
+                    r=js("""var n=+document.querySelector('#art').dataset.n,b=[...document.querySelectorAll('.number')];return {n:n,options:b.map(e=>+e.textContent),h:b[0].getBoundingClientRect().height,visible:b.every(e=>e.getBoundingClientRect().bottom<=innerHeight+1)}""")
+                    cap=3 if i<4 else 5 if i<10 else 8
+                    check(2<=r['n']<=cap and len(set(r['options']))==3 and min(r['options'])>=2 and r['n'] in r['options'] and r['visible'] and r['h']>=h*.27,str(r))
+                    js("document.querySelector('.number[data-n=\"'+document.querySelector('#art').dataset.n+'\"]').click();document.getElementById('next').click()")
+                print('PASS',mode,w,h,'Conta 12 successi',flush=True)
+                visit(base/'index.html')
                 if h>=540:
                     for game in ['match','same','memory','odd','habitat1','habitat2','colori']:
                         js("start("+json.dumps(game)+")");audit(mode+':'+str(w)+':'+game)

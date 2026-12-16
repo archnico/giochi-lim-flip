@@ -1,5 +1,5 @@
 // --- generato da scripts/rilascia.py ---
-var VERSION='15ce541c3387dfbd';
+var VERSION='75defd8fd5fcee42';
 var FILES={
  "./acqua.html": "376df81fb5e29429790b652ae7bb63a4354d50c60b9f3e08159ee6c0f88dc379",
  "./assets/associazioni/auto.webp": "35a9c50ee1b17f86b0bfa991c8a7bdb79279c14de617bbe4ffb3544f8d22c398",
@@ -319,7 +319,15 @@ function download(file){
  function fetchComplete(href){
   return fetch(href).then(function(response){
    if(!response.ok||response.status===206)throw new Error('Diego: copia incompleta '+file);
-   return response;
+   if(!self.crypto||!self.crypto.subtle)return response;
+   return response.clone().arrayBuffer().then(function(bytes){
+    return self.crypto.subtle.digest('SHA-256',bytes);
+   }).then(function(sum){
+    var bytes=new Uint8Array(sum),hex='';
+    for(var i=0;i<bytes.length;i++)hex+=('0'+bytes[i].toString(16)).slice(-2);
+    if(hex!==FILES[file])throw new Error('Diego: SHA-256 diverso per '+file);
+    return response;
+   });
   });
  }
  // Una risposta negativa del CDN non deve bloccare un secondo tentativo alla stessa release.

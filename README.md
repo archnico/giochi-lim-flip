@@ -46,3 +46,21 @@ Non creare spazio decorativo a scapito dei bersagli, dei pulsanti o del tracciat
   rimangono invariati finche' non si individua spazio effettivamente libero.
 - Verificare sempre resa su telefono (verticale e orizzontale) e Samsung Flip;
   ridurre la decorazione prima di ridurre il bersaglio didattico.
+
+## Sorgenti e rilascio
+
+Questo repository è la sorgente del sito principale. Le copie PC sono
+istantanee offline della release pubblica; il prototipo PC e i pacchetti Tizen
+storici non sono sorgenti per pubblicare il sito. Il Quaderno continua a
+risiedere nel progetto privato e usa una ricetta esportata dal catalogo.
+
+1. `python scripts/catalogo.py --check` verifica bestiario, impronte, atlante e JS.
+2. `python scripts/rilascia.py` genera il pacchetto offline e `versione.json`.
+3. Valida su un ramo separato: [laboratorio](tests/lab/README.md) e workflow
+   `Valida Diego`. Promuovi su `main` soltanto dopo esito positivo.
+4. `python scripts/verifica_pubblicazione.py --attendi 600` confronta il codice
+   effettivamente servito e il link breve. `--tutto` verifica anche gli asset.
+
+[Registro del consolidamento e baseline](docs/REGISTRO_CONSOLIDAMENTO.md) ·
+[Checklist per la Samsung Flip](docs/COMPATIBILITA_SAMSUNG_FLIP.md) ·
+[Diagnostica docente](diagnostica-flip.html) · [Atlante del bestiario](docs/bestiario.html).

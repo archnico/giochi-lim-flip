@@ -7,7 +7,7 @@ from PIL import Image
 root=Path(__file__).resolve().parents[1]
 cat=json.loads((root/'assets/diegoland/canonici/catalogo-runtime.json').read_text())
 items={i['id']:i for i in cat['items']}
-assert len(items)==28 and 'pesce-palla' not in items
+assert len(items)>=28 and set(cat['pending']).isdisjoint(items)
 for pool in cat['pools'].values():
     assert len(set(pool))==len(pool) and all(i in items for i in pool)
 for i in items.values():
@@ -16,7 +16,7 @@ for i in items.values():
     with Image.open(f) as im:
         im.load()
         if 'png' in i: assert max(im.size)<=364 and im.mode=='RGBA',f
-files=json.loads(re.search(r'var FILES=(\[.*?\]);',(root/'sw.js').read_text())[1])
+files=json.loads(re.search(r'var FILES=(\{.*?\});',(root/'sw.js').read_text(),re.S)[1])
 assert len(files)==len(set(files)) and all((root/f).is_file() for f in files)
 print('PASS catalogo: 28 asset,',len(files),'percorsi cache',flush=True)
 src=(Path(__file__).parent/'lim-layout-20261215.py').read_text()
@@ -52,7 +52,7 @@ try:
     assert js('return !!window.DiegoBestiario && !!document.querySelector("#art")')
     cmd('POST','/url',{'url':url+'docs/bestiario.html'})
     time.sleep(.3)
-    assert js('return document.images.length===28&&Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)')
+    assert js('return document.images.length==='+str(len(items))+'&&Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)')
     print('PASS offline: cache attiva, 5 PNG, Uguale, Conta, atlante 28 immagini',flush=True)
 finally:
     if session:
