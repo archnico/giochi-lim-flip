@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Trova il numero — Diego</title>
+<title>Bolle — Diego</title>
 <style>
 :root{color-scheme:light;--paper:#fffdf6;--ink:#1e293b;--good:#3b9965;--bad:#df694c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -54,15 +54,15 @@ footer{display:flex;justify-content:space-between;align-items:center;/*diego-fal
 </style>
 <link rel="stylesheet" href="diego-runtime.css"><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-games.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diego-flusso.css"><link rel="stylesheet" href="diego-premio.css"><script src="diego-flusso.js"></script><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><!-- diego-focus-extra --><style>
 header h1,header .subtitle,#message{display:none!important}
-</style><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>@media(max-height:680px){#chapters,#mode,#reset{min-height:48px}}</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"><style id="numeri-scena-marina-v2">
+</style><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>@media(max-height:680px){#chapters,#mode,#reset{min-height:48px}}</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"><style id="bolle-scena-marina-v3">
 html[data-diego-game=numeri] .board{background:#D2E3DE;border:3px solid #B4CDC2;box-shadow:none;border-radius:14px}
 #sheet{width:100%;height:100%;display:block}
 #sheet .modelback{fill:#FFF9EC;stroke:#12354E;stroke-width:2}
 #sheet .modelring{fill:#F2D6BD;stroke:#12354E;stroke-width:2}
 #sheet .model{fill:#12354E;font-family:Arial,Helvetica,sans-serif;font-weight:800}
-#sheet .number circle{fill:#FFF9EC;stroke:#275A62;stroke-width:2}
+#sheet .number circle{fill:#FFF9EC;stroke:#12354E;stroke-width:2.6}
 #sheet .number .bubble-glint{fill:none;stroke:#FFF9EC;stroke-linecap:round;pointer-events:none}
-#sheet .number .bubble-rim{fill:none!important;stroke:#FFF9EC;pointer-events:none}
+#sheet .number .bubble-rim{fill:none!important;stroke:#FFF9EC;stroke-opacity:.9;pointer-events:none}
 #sheet .number.found .bubble-rim,#sheet .number.wrong .bubble-rim{stroke:none!important}
 #sheet .number.found .bubble-glint,#sheet .number.wrong .bubble-glint{display:none}
 #sheet .number text{fill:#12354E;font-family:Arial,Helvetica,sans-serif;font-weight:800}
@@ -85,7 +85,7 @@ html[data-diego-game=numeri] .chapter{min-height:100px;font-size:50px}
 </style></head>
 <body>
 <header>
-<div><h1 id="heading">🔎 TROVA IL NUMERO</h1><p class="subtitle" id="subtitle">Scegli un capitolo: ogni numero è un gioco!</p></div>
+<div><h1 id="heading">BOLLE</h1><p class="subtitle" id="subtitle">Scegli un capitolo: ogni numero è un gioco!</p></div>
 <div class="controls">
 <button class="control" id="chapters" hidden data-diego-nav="back" title="Torna ai capitoli" aria-label="Torna ai capitoli">▦ CAPITOLI</button>
 <button class="control" id="mode" aria-pressed="true" title="Attiva o disattiva i numeri colorati">🌈 FACILE</button>
@@ -96,12 +96,12 @@ html[data-diego-game=numeri] .chapter{min-height:100px;font-size:50px}
 <main>
 <section class="chooser" id="chooser" aria-label="Scegli il capitolo"></section>
 <div class="board" id="board" hidden>
-<svg id="sheet" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Trova tutti i numeri uguali al modello">
+<svg id="sheet" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Bolle: trova tutti i numeri uguali al modello">
 <g id="marine-landscape" aria-hidden="true" pointer-events="none">
 <rect width="1000" height="1000" fill="#BFDAD8"/>
 <path d="M0 0H1000V140C820 82 740 192 560 150S180 80 0 165Z" fill="#DFEAE0"/>
-<path d="M0 465C200 390 315 530 515 475S790 390 1000 480V1000H0Z" fill="#9AC3C2"/>
-<path d="M0 720C180 650 280 780 500 735S800 660 1000 740V1000H0Z" fill="#709D9D"/>
+<path d="M0 465C200 390 315 530 515 475S790 390 1000 480V1000H0Z" fill="#A0C7C6"/>
+<path d="M0 720C180 650 280 780 500 735S800 660 1000 740V1000H0Z" fill="#80AAA9"/>
 <path d="M0 875C170 810 350 930 510 886S810 840 1000 910V1000H0Z" fill="#E8D3AD"/>
 <path d="M0 940C230 872 410 976 590 944S825 910 1000 962V1000H0Z" fill="#F2E3C5"/>
 </g>
@@ -137,8 +137,8 @@ const cells=[
 [120,635,9],[305,635,7],[490,635,4],[665,635,2],[840,635,8],[1015,635,1],[1190,635,5]
 ];
 let total=3,completedSheets=0;
-const digitColors=['#E6B9A5','#F2D6BD','#F5E4AC','#CFDCB5','#B4CDC2','#BBD6DF','#BFC6D9','#D6C6D9','#E9C9C3','#E3D7B5'];
-const digitRims=['#B4614E','#B47C4E','#A48135','#75884D','#448276','#4E849B','#67789E','#877294','#AA6B77','#90794D'];
+const digitColors=['#F29A85','#F7BB72','#FFE58F','#B2D177','#8ACCA9','#82CEE2','#9DB6EC','#B59AD7','#F39AC4','#E7E1D2'];
+const digitRims=['#B34D3C','#B46B22','#A98424','#64823A','#36816A','#297C94','#4D64A2','#77519F','#AE4D83','#857A65'];
 let colorMode=true,numberZoom=1,layoutW=1440,layoutH=720;
 function panNumber(dx,dy){
  if(numberZoom<=1)return;
@@ -331,7 +331,7 @@ function layoutNumbers(){
  for(let i=0;i<size;i++){
   const x=pts[i].x,y=pts[i].y,r=pts[i].r;
   const g=groups[i],circle=g.querySelector('circle'),label=g.querySelector('.digit'),rim=g.querySelector('.bubble-rim'),glint=g.querySelector('.bubble-glint');
-  setAttrs(circle,{cx:x,cy:y,r:r});
+  setAttrs(circle,{cx:x,cy:y,r:r,'stroke-width':Math.max(2.6,Math.min(4,r*.035))});
   setAttrs(rim,{cx:x,cy:y,r:r*.91,'stroke-width':Math.max(1.2,r*.035)});
   const gr=r*.79;
   setAttrs(glint,{d:'M '+(x-gr*.83)+' '+(y-gr*.55)+' Q '+(x-gr*.62)+' '+(y-gr*.94)+' '+(x-gr*.20)+' '+(y-gr*.98),'stroke-width':Math.max(1.7,r*.045)});
@@ -359,7 +359,7 @@ function draw(){
  digits.forEach(function(v){
   const g=node('g',{class:'number',role:'button',tabindex:0,'data-number':v,'aria-label':'Numero '+v,'aria-pressed':'false'},layer);
   const circle=node('circle',{cx:0,cy:0,r:1},g);
-  if(colorMode){circle.style.fill=digitColors[v];circle.style.stroke=digitRims[v];}
+  if(colorMode)circle.style.fill=digitColors[v];
   node('circle',{class:'bubble-rim',cx:0,cy:0,r:1,'aria-hidden':'true'},g);
   node('path',{class:'bubble-glint','aria-hidden':'true'},g);
   node('text',{class:'digit',x:0,y:0},g).textContent=v;
@@ -377,7 +377,7 @@ function selectChapter(n){
  document.getElementById('board').hidden=false;
  document.getElementById('footer').hidden=false;
  document.getElementById('chapters').hidden=false;
- document.getElementById('heading').textContent='🔎 TROVA '+n;
+ document.getElementById('heading').textContent='BOLLE · '+n;
  document.getElementById('subtitle').textContent='CAPITOLO '+(chapterOrder.indexOf(n)+1)+' DI 10 · Tocca i numeri '+n+' nei cerchi';
  document.getElementById('sheet').setAttribute('aria-label','Trova tutti i numeri '+n);
  history.replaceState(null,'',location.pathname+'?numero='+n);
@@ -390,7 +390,7 @@ function showChapters(){
  document.getElementById('board').hidden=true;
  document.getElementById('footer').hidden=true;
  document.getElementById('chapters').hidden=true;
- document.getElementById('heading').textContent='🔎 TROVA IL NUMERO';
+ document.getElementById('heading').textContent='BOLLE';
  document.getElementById('subtitle').textContent='SCEGLI UN CAPITOLO · DAL NUMERO 1 ALLO 0';
  history.replaceState(null,'',location.pathname);
 }

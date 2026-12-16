@@ -175,7 +175,7 @@ const games=[
   {id:'match',icon:'🧩',title:'Abbina',desc:'Una parola grande · scegli fra due foto'},
   {id:'count',icon:'🔢',title:'Conta',desc:'Conta gli oggetti del mare'},
   {id:'unisci',icon:'🔗',title:'Unisci numeri e quantità',desc:'Collega i numeri ai pallini · 1–5'},
-  {id:'numeri',icon:'🔎',title:'Trova il numero',desc:'10 capitoli · Cerca i numeri da 0 a 9'},
+  {id:'numeri',icon:'🔎',title:'Bolle',desc:'10 capitoli · Tocca le bolle con il numero uguale'},
   {id:'same',icon:'👀',title:'Trova uguale',desc:'Tocca la figura identica'},
   {id:'memory',icon:'🧠',title:'Memory',desc:'Trova le coppie'},
   {id:'odd',icon:'🔎',title:'L’intruso',desc:'Trova quello diverso'},
@@ -295,7 +295,7 @@ function home(){
   // Habitat 2 arriva automaticamente dopo habitat 1; non e' un gioco separato.
   const visibleGames=games.filter(function(g){return g.id!=='habitat2'});
   const shortNames={pregrafismo:'Segni',scrivi:'Lettere e numeri',parole:'Parole',scacchi:'Scacchi',
-    match:'Abbina',count:'Conta',unisci:'Unisci',numeri:'Numeri',same:'Uguale',
+    match:'Abbina',count:'Conta',unisci:'Unisci',numeri:'Bolle',same:'Uguale',
     memory:'Memory',odd:'Diverso',habitat1:'Animali',colori:'Colori',acqua:'Acqua'};
   const cards=visibleGames.map(function(g){
     var picture=flipVisual[g.id]||flipVisual.attenzione;
