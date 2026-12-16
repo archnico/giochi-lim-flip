@@ -472,10 +472,10 @@ function paintBubble(p){
   inkCtx.save();saved=true;
   // Fine glass rim plus one curved light reflection. Two arcs, as before.
   var x=p[0],y=p[1],r=p[2];
-  inkCtx.lineWidth=Math.max(.65,r*.115);inkCtx.strokeStyle='#659D9F';
-  inkCtx.fillStyle='rgba(219,244,235,0.82)';
+  inkCtx.lineWidth=Math.max(.8,r*.125);inkCtx.strokeStyle='#4D9298';
+  inkCtx.fillStyle='rgba(177,225,222,0.82)';
   inkCtx.beginPath();inkCtx.arc(x,y,r,0,Math.PI*2);inkCtx.fill();inkCtx.stroke();
-  inkCtx.lineWidth=Math.max(.8,r*.16);inkCtx.strokeStyle='#FFF9EC';
+  inkCtx.lineWidth=Math.max(1,r*.20);inkCtx.strokeStyle='#FFF9EC';
   inkCtx.beginPath();inkCtx.arc(x,y,r*.68,Math.PI*1.03,Math.PI*1.58);inkCtx.stroke();
  }catch(ignore){marineFailed=true}
  finally{if(saved){try{inkCtx.restore()}catch(ignore){marineFailed=true}}}
