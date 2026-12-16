@@ -6,11 +6,10 @@ from pathlib import Path
 import statistics
 from urllib.parse import urlsplit
 
-from common import Browser, ROOT, Target, engine_binary
+from common import Browser, NO_WORKER, ROOT, Target, engine_binary
 
 PAGES = ('index.html', 'index.html?game=memory', 'pregrafismo.html', 'scacchi-stelle.html',
          'parole.html', 'trova-il-numero.html', 'unisci-quantita.html', 'acqua.html')
-NO_WORKER = "if(navigator.serviceWorker)navigator.serviceWorker.register=function(){return new Promise(function(){})}"
 TRACE_METER = '''(function(){
  var output={latency:[],frame:[]}, pending=-1;
  function capture(e){

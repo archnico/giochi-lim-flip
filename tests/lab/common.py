@@ -11,6 +11,8 @@ _spec.loader.exec_module(site_module)
 from cdp import Browser, engine_binary  # noqa: E402
 from catalog import SCREENS, VIEWPORTS  # noqa: E402
 
+NO_WORKER = "if(navigator.serviceWorker)navigator.serviceWorker.register=function(){return new Promise(function(){})}"
+
 AUDIT_JS = (LAB / "audit.js").read_text(encoding="utf-8")
 # Same decks on every engine, so that two engines can be compared pixel by pixel.
 SEED_JS = ("(function(){var s=%d;Math.random=function(){s=(s*1664525+1013904223)%%4294967296;return s/4294967296}})()")

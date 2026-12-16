@@ -342,7 +342,9 @@ def play_menu(b, t, rounds):
     check(len(ids) == 15, "menu: %d tessere" % len(ids))
     for game in ids:
         check(b.wait("!!document.querySelector('.diego-menu-card')", 5), "menu non tornato prima di " + game)
-        tap(b, q('.diego-menu-card[data-game="%s"]' % game))
+        card = q('.diego-menu-card[data-game="%s"]' % game)
+        b.js(card + '.scrollIntoView({block:"nearest"})')
+        tap(b, card)
         check(b.wait("!document.querySelector('.diego-menu-card') && document.readyState==='complete' && !!document.querySelector('[data-diego-nav=home]')", 8), "menu: %s non si apre o non ha HOME" % game)
         b.settle(200)
         tap(b, q("[data-diego-nav=home]"))
@@ -436,6 +438,7 @@ def main():
                 if args.rounds != 1:
                     rounds = max(12 if name == "animali" else 4, int(rounds * args.rounds))
                 browser = Browser(engine, *VIEWPORTS[viewport])
+                browser.on_new_document(NO_WORKER)
                 started, result = time.time(), {"engine": engine, "viewport": viewport, "game": name, "rounds": rounds, "errors": []}
                 try:
                     outcome = function(browser, target, rounds)

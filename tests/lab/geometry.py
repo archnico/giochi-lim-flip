@@ -29,6 +29,7 @@ def options_for(name, width, height):
 def run(engine, viewports, screens, out, shots, root):
     target = Target(engine, root)
     browser = Browser(engine, 1920, 1080)
+    browser.on_new_document(NO_WORKER)
     browser.on_new_document(SEED_JS % 20261216)
     results = []
     try:

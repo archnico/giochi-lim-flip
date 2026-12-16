@@ -91,17 +91,18 @@ class WebSocket:
 
 
 class Browser:
-    def __new__(cls, engine="modern", width=1920, height=1080):
+    def __new__(cls, engine="modern", width=1920, height=1080, profile=None):
         if cls is Browser and engine == "modern":
             return super().__new__(ModernBrowser)
         return super().__new__(cls)
 
-    def __init__(self, engine="modern", width=1920, height=1080):
+    def __init__(self, engine="modern", width=1920, height=1080, profile=None):
         binary, extra_env = engine_binary(engine)
         if not binary:
             raise FileNotFoundError("engine %r not available" % engine)
         self.engine, self.ids, self.events, self.errors = engine, 0, [], []
-        self.profile = tempfile.mkdtemp(prefix="diego-lab-")
+        self.own_profile = profile is None
+        self.profile = str(profile) if profile else tempfile.mkdtemp(prefix="diego-lab-")
         port = free_port()
         self.process = subprocess.Popen(
             [binary, "--headless", "--no-proxy-server", "--disable-background-networking", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "--mute-audio",
@@ -233,25 +234,30 @@ class Browser:
             self.process.wait(timeout=8)
         except Exception:
             self.process.kill()
-        shutil.rmtree(self.profile, ignore_errors=True)
+        if self.own_profile:
+            shutil.rmtree(self.profile, ignore_errors=True)
 
 
 class ModernBrowser(Browser):
     """Use Playwright's browser transport for recent Chromium on localhost."""
 
-    def __init__(self, engine="modern", width=1920, height=1080):
+    def __init__(self, engine="modern", width=1920, height=1080, profile=None):
         from playwright.sync_api import Error, sync_playwright
         self.engine, self.events, self.errors = engine, [], []
         self.error_type = Error
         self.playwright = sync_playwright().start()
         try:
-            self.browser = self.playwright.chromium.launch(
-                executable_path=engine_binary(engine)[0],
-                args=["--disable-dev-shm-usage", "--mute-audio", "--enable-precise-memory-info",
-                      "--autoplay-policy=no-user-gesture-required"],
-            )
-            self.context = self.browser.new_context(viewport={"width": width, "height": height}, has_touch=True)
-            self.page = self.context.new_page()
+            launch = {"executable_path": engine_binary(engine)[0],
+                      "args": ["--disable-dev-shm-usage", "--mute-audio", "--enable-precise-memory-info",
+                               "--autoplay-policy=no-user-gesture-required"]}
+            context = {"viewport": {"width": width, "height": height}, "has_touch": True}
+            self.browser = None
+            if profile:
+                self.context = self.playwright.chromium.launch_persistent_context(str(profile), **launch, **context)
+            else:
+                self.browser = self.playwright.chromium.launch(**launch)
+                self.context = self.browser.new_context(**context)
+            self.page = self.context.pages[0] if self.context.pages else self.context.new_page()
             self.session = self.context.new_cdp_session(self.page)
             for domain, events in {"Runtime": ("exceptionThrown", "consoleAPICalled"), "Log": ("entryAdded",)}.items():
                 for event in events:
@@ -269,6 +275,9 @@ class ModernBrowser(Browser):
         except self.error_type as error:
             raise RuntimeError(str(error)) from error
 
+    def on_new_document(self, source):
+        self.context.add_init_script(script=source)
+
     def go(self, url, ms=200):
         self.events = []
         self.page.goto(url, wait_until="load", timeout=30000)
@@ -277,6 +286,9 @@ class ModernBrowser(Browser):
 
     def close(self):
         try:
-            self.browser.close()
+            if self.browser:
+                self.browser.close()
+            else:
+                self.context.close()
         finally:
             self.playwright.stop()

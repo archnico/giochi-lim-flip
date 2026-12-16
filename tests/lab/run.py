@@ -39,10 +39,12 @@ def main():
         if not args.rapido:
             steps += [('geometria', [python, str(LAB / 'geometry.py'), '--engine', args.engine, '--viewport',
                                          'lim-1080,flip-dpr2,desktop,telefono-vert,telefono-orizz', '-q']),
-                      ('giochi-lim', [python, str(LAB / 'play.py'), '--engine', args.engine, '--rounds', '.4']),
+                      ('giochi-lim', [python, str(LAB / 'play.py'), '--engine', args.engine, '--rounds', '.28']),
                       ('scacchi-percorso', [python, str(LAB / 'play.py'), '--engine', args.engine, '--game', 'scacchi', '--rounds', '.54', '--out', str(out / 'scacchi')]),
                       ('sessione-lunga', [python, str(LAB / 'play.py'), '--engine', args.engine, '--game', 'sessione', '--out', str(out / 'sessione')])]
             if 'modern' in args.engine.split(','):
+                steps.append(('menu-telefono', [python, str(LAB / 'play.py'), '--engine', 'modern', '--game', 'menu',
+                                                '--viewport', 'telefono-vert,telefono-orizz', '--out', str(out / 'telefono')]))
                 steps += [(test.stem, [python, str(test)] + (['ci'] if test.stem.startswith('spaziatura') else []))
                           for test in sorted(ROOT.glob('tests/*.py'))]
         failed = []

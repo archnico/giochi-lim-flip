@@ -2,7 +2,7 @@
 """Regressioni mirate: diagnosi opt-in, interruzione audio, premi e salti ripetuti."""
 import argparse
 import json
-from common import Browser, Target, engine_binary
+from common import Browser, NO_WORKER, Target, engine_binary
 from play import q, tap, trace_level
 
 
@@ -83,6 +83,7 @@ def main():
         target = Target(engine)
         for test in (diagnostic, audio, skip_and_prizes):
             browser = Browser(engine)
+            browser.on_new_document(NO_WORKER)
             try:
                 test(browser, target)
                 errors = [e for e in browser.errors if 'exception:' in e]

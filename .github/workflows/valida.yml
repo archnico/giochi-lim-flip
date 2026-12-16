@@ -4,6 +4,9 @@ on:
   push:
     branches: [main, 'consolidamento/**']
   workflow_dispatch:
+concurrency:
+  group: diego-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

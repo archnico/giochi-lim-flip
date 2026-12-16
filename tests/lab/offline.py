@@ -53,7 +53,8 @@ def test(engine, root, previous):
         copy(previous or root, tree)
         server, handler, base = site_module.serve(tree)
         handler.max_age = 2  # simula il termine dell’attesa della cache HTTP di Pages
-        browser = Browser(engine, 1280, 720)
+        profile = Path(tmp) / 'profile'
+        browser = Browser(engine, 1280, 720, profile=profile)
         try:
             browser.go(base)
             wait_install(browser)
@@ -88,19 +89,23 @@ def test(engine, root, previous):
             browser.go(base)
             assert browser.js("!!document.querySelector('[name=fitness-release]') && getComputedStyle(document.body).getPropertyValue('--fitness-release').trim()==='nuova'")
             assert not versioned_downloads(handler).difference({'/index.html', '/diego-spaziatura.css'}), handler.requests[before:]
-            # Server spento: la navigazione e le immagini arrivano dal pacchetto del worker.
-            browser.call('Network.setCacheDisabled', cacheDisabled=True)
+            # Server spento e browser riavviato sullo stesso profilo: la cache deve sopravvivere.
             server.shutdown()
             server.server_close()
+            browser.close()
+            browser = None
+            browser = Browser(engine, 1280, 720, profile=profile)
+            browser.call('Network.setCacheDisabled', cacheDisabled=True)
             for page in PAGES:
                 browser.go(base + page, 20)
                 assert browser.js("!!document.querySelector('button,img') && Array.prototype.every.call(document.images,function(i){return !i.getBoundingClientRect().width || i.naturalWidth>0})"), page
                 assert browser.js("!document.querySelector('.diego-image-fallback')"), page
             result = browser.js("fetch('/assets/suoni/bravo.wav',{headers:{Range:'bytes=0-63'}}).then(function(r){return r.arrayBuffer().then(function(b){return [r.status,b.byteLength]})})")
             assert result == [206, 64], result
-            print(f'PASS {engine}: {cached-1} risorse, aggiornamento interrotto e ripreso, 2 file riscaricati, {len(PAGES)} ingressi offline e audio Range')
+            print(f'PASS {engine}: {cached-1} risorse, aggiornamento interrotto e ripreso, 2 file riscaricati, {len(PAGES)} ingressi offline dopo riavvio e audio Range')
         finally:
-            browser.close()
+            if browser:
+                browser.close()
             server.shutdown()
             server.server_close()
 
