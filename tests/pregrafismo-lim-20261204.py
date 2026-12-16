@@ -318,6 +318,64 @@ try:
       return S.done&&P.fxStats().disabled&&!P.fxStats().active&&!P.fxStats().timer&&F.width===1;
     }finally{F.getContext=original}
     """),"Guasto del Canvas premio: esercizio completato e fallback permanente per la sessione")
+    # Static scenery is fitted against *all* sampled model strokes, not the current stroke.
+    result=js("""
+    var P=PregrafismoTest,B=document.getElementById('board'),L=document.getElementById('marine-scenery');
+    var fail=[],visible=0,variants={},dense=0,count=0;
+    for(var ci=0;ci<P.chapters.length;ci++)for(var li=0;li<P.chapters[ci].levels.length;li++){
+      if(P.chapters[ci].id==='diego')continue;
+      P.openLevel(ci,li);count++;
+      variants[document.getElementById('play').getAttribute('data-seascape')]=true;
+      var m=B.getScreenCTM(),pad=Math.max(32,42*Math.max(Math.abs(m.a),Math.abs(m.d)));
+      var pics=L.getElementsByTagName('img'),n=0;
+      for(var i=0;i<pics.length;i++){
+        var c=getComputedStyle(pics[i]),r=pics[i].getBoundingClientRect();
+        if(c.visibility!=='visible'||c.display==='none')continue;
+        n++;visible++;
+        if(c.pointerEvents!=='none'||!r.width||!r.height)fail.push([ci,li,'paint']);
+        P.state.parts.forEach(function(part){part.samples.forEach(function(p){
+          var x=m.a*p.x+m.c*p.y+m.e,y=m.b*p.x+m.d*p.y+m.f;
+          if(x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad)
+            fail.push([ci,li,'overlap',pics[i].className]);
+        })});
+      }
+      if(n<5)dense++;
+    }
+    return {count:count,fail:fail,visible:visible,dense:dense,variants:Object.keys(variants)};
+    """)
+    check(result['count']==132 and result['fail']==[] and result['visible']>132 and result['dense']>0 and len(result['variants'])==3,
+          "Tre fondali: nessuna illustrazione nella zona del tracciato: "+str(result))
+    check(js("""
+    var P=PregrafismoTest,L=document.getElementById('marine-scenery');
+    P.openLevel(0,0);P.zoomBoard(.2);
+    var pics=L.getElementsByTagName('img');
+    for(var i=0;i<pics.length;i++)if(getComputedStyle(pics[i]).visibility==='visible')return false;
+    P.zoomBoard(-.2);
+    var visible=0;for(var i=0;i<pics.length;i++)if(getComputedStyle(pics[i]).visibility==='visible')visible++;
+    if(!visible)return false;
+    var n=0;while(P.chapters[n].id!=='diego')n++;P.openLevel(n,0);
+    for(var i=0;i<pics.length;i++)if(pics[i].style.visibility!=='')return false;
+    return document.getElementById('play').classList.contains('diego-name');
+    """),"Zoom libera il gesto; tornando al nome non restano illustrazioni nascoste")
+    wd("POST",f"/session/{session}/window/rect",{"width":470,"height":850})
+    time.sleep(.2)
+    result=js("""
+    var P=PregrafismoTest,L=document.getElementById('marine-scenery'),B=document.getElementById('board');
+    P.openLevel(0,0);
+    var m=B.getScreenCTM(),pad=Math.max(32,42*Math.max(Math.abs(m.a),Math.abs(m.d)));
+    var pics=L.getElementsByTagName('img'),n=0,fail=0;
+    for(var i=0;i<pics.length;i++){
+      var c=getComputedStyle(pics[i]),r=pics[i].getBoundingClientRect();
+      if(c.visibility!=='visible'||c.display==='none')continue;
+      n++;
+      P.state.parts.forEach(function(part){part.samples.forEach(function(p){
+        var x=m.a*p.x+m.c*p.y+m.e,y=m.b*p.x+m.d*p.y+m.f;
+        if(x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad)fail++;
+      })});
+    }
+    return {visible:n,fail:fail,portrait:innerHeight>innerWidth};
+    """)
+    check(result['visible']>0 and result['fail']==0 and result['portrait'],"Fondale in verticale: "+str(result))
     print("OK: regressioni Tizen touch superate",flush=True)
 finally:
     if session:
