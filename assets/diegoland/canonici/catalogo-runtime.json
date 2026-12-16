@@ -1,0 +1,477 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "pesce",
+      "nome": "Pesce",
+      "nome_en": "Fish",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/same.png",
+      "sha256": "59def3966ff46cefb05ed71b85c169488009b5f6d08d2464629e4f1a4e85ddb0",
+      "bytes": 56732,
+      "pool": [
+        "cards",
+        "count",
+        "reward",
+        "catch"
+      ]
+    },
+    {
+      "id": "polpo",
+      "nome": "Polpo",
+      "nome_en": "Octopus",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/unisci.png",
+      "sha256": "5b85477e8d18d87759b3ea9291c600e34fd98ff62c2d71542989d57fabce4805",
+      "bytes": 91452,
+      "pool": [
+        "cards",
+        "count",
+        "reward",
+        "catch"
+      ]
+    },
+    {
+      "id": "stella",
+      "nome": "Stella marina",
+      "nome_en": "Starfish",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/numeri.png",
+      "sha256": "45fc82b9a340d66bb603df9d4e44598e3137db4bc410d350c92643b26734a85b",
+      "bytes": 71289,
+      "pool": [
+        "cards",
+        "count",
+        "reward",
+        "goals"
+      ]
+    },
+    {
+      "id": "squalo",
+      "nome": "Squalo giaguaro",
+      "nome_en": "Jaguar shark",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/colori.png",
+      "sha256": "3fbf82cd0f1c691fa9b486d487737e65ee1dd2c3a90a6adc840b956cd0ccd464",
+      "bytes": 43089,
+      "pool": [
+        "cards",
+        "count",
+        "reward",
+        "goals"
+      ]
+    },
+    {
+      "id": "belafonte",
+      "nome": "Belafonte",
+      "nome_en": "Belafonte",
+      "categoria": "oggetto",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/memory.png",
+      "sha256": "ccd9992012b997b3dd94b1619fb3d072786e84dcf6b5db26e4df775e6b046c17",
+      "bytes": 65260,
+      "pool": [
+        "cards"
+      ]
+    },
+    {
+      "id": "chitarra",
+      "nome": "Chitarra",
+      "nome_en": "Guitar",
+      "categoria": "oggetto",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/odd.png",
+      "sha256": "c13d4de732bdb429d6ed3c5e7da6e79fcfb07dfd809e7393babc33e53c95d701",
+      "bytes": 65970,
+      "pool": [
+        "count",
+        "reward",
+        "catch"
+      ]
+    },
+    {
+      "id": "esploratore",
+      "nome": "Esploratore",
+      "nome_en": "Explorer",
+      "categoria": "personaggio",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/parole.png",
+      "sha256": "d8d7c6a979a33f6a0566458419575d2248bbf0581be25c5ed169c21610fb48c4",
+      "bytes": 62325,
+      "pool": []
+    },
+    {
+      "id": "salvagente",
+      "nome": "Salvagente",
+      "nome_en": "Lifebuoy",
+      "categoria": "oggetto",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/match.png",
+      "sha256": "a74ce16a00aae5a358e50b09fe8f045dfabb727290912ff6937808f42f5af299",
+      "bytes": 79449,
+      "pool": [
+        "cards",
+        "count",
+        "reward"
+      ]
+    },
+    {
+      "id": "scacchi",
+      "nome": "Scacchi",
+      "nome_en": "Chess",
+      "categoria": "oggetto",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/scacchi.png",
+      "sha256": "5108e2c964aebeebb15d527aabe2a0a7fe00d70e83a60ce4ee81606e17efe34e",
+      "bytes": 73923,
+      "pool": []
+    },
+    {
+      "id": "sottomarino",
+      "nome": "Sottomarino",
+      "nome_en": "Submarine",
+      "categoria": "oggetto",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/acqua.png",
+      "sha256": "6b0fe6895e8ccce76034eecae586f48a6597e97d56742f96af5c171b87e757fe",
+      "bytes": 65446,
+      "pool": [
+        "cards",
+        "count",
+        "reward",
+        "catch",
+        "goals"
+      ]
+    },
+    {
+      "id": "delfino-01",
+      "nome": "Delfino",
+      "nome_en": "Dolphin",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/habitat1.png",
+      "sha256": "ced883bae4f6eaed81365ece057cff86301bc54f13ebf80619ad6c6a57eacf95",
+      "bytes": 46686,
+      "pool": [
+        "cards",
+        "count",
+        "reward",
+        "catch"
+      ]
+    },
+    {
+      "id": "conchiglia-01",
+      "nome": "Conchiglia",
+      "nome_en": "Shell",
+      "categoria": "elemento marino",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/pregrafismo.png",
+      "sha256": "2b77faeafeabb868853b4af32ede35a82c614511c93f6caab67ec2124243ef4b",
+      "bytes": 109108,
+      "pool": [
+        "cards",
+        "count",
+        "reward",
+        "catch"
+      ]
+    },
+    {
+      "id": "conchiglia-02-paguro",
+      "nome": "Paguro",
+      "nome_en": "Hermit crab",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-04",
+      "png": "assets/diegoland/menu-canonico-v2/count.png",
+      "sha256": "f0167a53e963f2a0cd755186d30b9201b09a356f3241da0d691020a9180e6db8",
+      "bytes": 104142,
+      "pool": [
+        "cards",
+        "count",
+        "reward",
+        "catch"
+      ]
+    },
+    {
+      "id": "gabbiano",
+      "nome": "Gabbiano",
+      "nome_en": "Seagull",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-09",
+      "png": "assets/diegoland/menu-canonico-v2/gabbiano-01.png",
+      "sha256": "cf74c452329fd44d445bc94ac313c9d5fe43a6fa584865653f3e73d15d04076b",
+      "bytes": 91916,
+      "pool": [
+        "cards",
+        "reward"
+      ]
+    },
+    {
+      "id": "balena",
+      "nome": "Balena",
+      "nome_en": "Whale",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-09",
+      "png": "assets/diegoland/menu-canonico-v2/balena-01.png",
+      "sha256": "9e1401f19edc1fbc8fd3976aa76139efdb13de43a9b7f7062e25520a6fbc86bc",
+      "bytes": 95223,
+      "pool": [
+        "cards",
+        "count",
+        "reward",
+        "catch"
+      ]
+    },
+    {
+      "id": "pesce-luna",
+      "nome": "Pesce luna",
+      "nome_en": "Ocean sunfish",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-09",
+      "png": "assets/diegoland/menu-canonico-v2/pesce-luna-01.png",
+      "sha256": "fa09f9d14fe31452ec7cc6cd124bbb7938cba50a562859207c61d4c4d3b5b76f",
+      "bytes": 101709,
+      "pool": [
+        "cards",
+        "count",
+        "reward",
+        "catch"
+      ]
+    },
+    {
+      "id": "cavalluccio",
+      "nome": "Cavalluccio marino",
+      "nome_en": "Crayon Ponyfish",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-16",
+      "png": "assets/diegoland/menu-canonico-v2/cavalluccio.png",
+      "sha256": "e624c92ad23addd354d84fde4b0769e83f5e7144f09d69d69258e55412b8bb91",
+      "bytes": 83874,
+      "pool": [
+        "cards",
+        "count",
+        "reward"
+      ]
+    },
+    {
+      "id": "granchio",
+      "nome": "Sugar Crab",
+      "nome_en": "Sugar Crab",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-16",
+      "png": "assets/diegoland/menu-canonico-v2/granchio.png",
+      "sha256": "69b43891da16aaa54c55961f59ea1a269e839a5d346e19866d9b0753a4d47421",
+      "bytes": 101637,
+      "pool": [
+        "cards",
+        "count",
+        "reward",
+        "catch",
+        "goals"
+      ]
+    },
+    {
+      "id": "barracuda",
+      "nome": "Barracuda dorato",
+      "nome_en": "Golden barracuda",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-16",
+      "png": "assets/diegoland/menu-canonico-v2/barracuda.png",
+      "sha256": "2b52bb5d4fe87a5edafa8d2fc1b7185ab279baf0a3f88e4603f3a2f5b4cee92e",
+      "bytes": 38158,
+      "pool": [
+        "cards",
+        "reward",
+        "catch"
+      ]
+    },
+    {
+      "id": "constellation-ray",
+      "nome": "Razza delle costellazioni",
+      "nome_en": "Constellation Ray",
+      "categoria": "animale marino",
+      "approvazione": "2026-12-16",
+      "png": "assets/diegoland/menu-canonico-v2/constellation-ray.png",
+      "sha256": "8aa3aa4a4e6ec2b57b5f47b9a33e547fdf364b71d07784c9045f5f2fcac418b4",
+      "bytes": 57171,
+      "pool": [
+        "cards",
+        "count",
+        "reward",
+        "catch",
+        "goals"
+      ]
+    },
+    {
+      "id": "ape",
+      "nome": "Ape",
+      "nome_en": "Bee",
+      "categoria": "animale Parole",
+      "approvazione": "2026-12-09",
+      "webp": "assets/diegoland/canonici/parole/ape-01.webp",
+      "sha256": "f133911a3e245579c7087b8682212ae8ac8dd83352732d389441ca3f76f4a9c7",
+      "pool": []
+    },
+    {
+      "id": "rana",
+      "nome": "Rana",
+      "nome_en": "Frog",
+      "categoria": "animale Parole",
+      "approvazione": "2026-12-09",
+      "webp": "assets/diegoland/canonici/parole/rana-01.webp",
+      "sha256": "ef06a22bcf88803aac4bd720865499e8478151a919a00559aab0ad9f31aa50bf",
+      "pool": [
+        "colori"
+      ],
+      "webp_sha256": "9d05f302697b2ae8c581c9c8abbf8c6ecfcf3d8168428b5558796bf9c108e5a4",
+      "png": "assets/diegoland/menu-canonico-v2/rana-01.png"
+    },
+    {
+      "id": "topo",
+      "nome": "Topo",
+      "nome_en": "Mouse",
+      "categoria": "animale Parole",
+      "approvazione": "2026-12-09",
+      "webp": "assets/diegoland/canonici/parole/topo-01.webp",
+      "sha256": "d1e553e17e4811e8e452d0250fa88f1621f7c23ddce3f14bbd6de7cc628067e6",
+      "pool": []
+    },
+    {
+      "id": "cane",
+      "nome": "Cane",
+      "nome_en": "Dog",
+      "categoria": "animale Parole",
+      "approvazione": "2026-12-09",
+      "webp": "assets/diegoland/canonici/parole/cane-01.webp",
+      "sha256": "f3808f4bf8bade513a01803023af649e4c0633598098084c5d25a2ab4d940b35",
+      "pool": []
+    },
+    {
+      "id": "gatto",
+      "nome": "Gatto",
+      "nome_en": "Cat",
+      "categoria": "animale Parole",
+      "approvazione": "2026-12-09",
+      "webp": "assets/diegoland/canonici/parole/gatto-01.webp",
+      "sha256": "080fd43bd278e4a74d1a84ec9a0f3a8ae0f0b22f572772e2606319df59cc2805",
+      "pool": []
+    },
+    {
+      "id": "gufo",
+      "nome": "Gufo",
+      "nome_en": "Owl",
+      "categoria": "animale Parole",
+      "approvazione": "2026-12-09",
+      "webp": "assets/diegoland/canonici/parole/gufo-01.webp",
+      "sha256": "97d1988d7ccd79c7bfc7411b21dadbd29af803fdb623fb97c7cd0a5b1d8dad16",
+      "pool": []
+    },
+    {
+      "id": "uva",
+      "nome": "Uva",
+      "nome_en": "Grapes",
+      "categoria": "oggetto Parole",
+      "approvazione": "2026-12-09",
+      "webp": "assets/diegoland/canonici/parole/uva-01.webp",
+      "sha256": "70fb035faa28c15e4e324f3d4d0e8d65d7805a6321fa3ee9273758852964ba31",
+      "pool": []
+    },
+    {
+      "id": "mare",
+      "nome": "Mare",
+      "nome_en": "Sea",
+      "categoria": "ambientazione",
+      "approvazione": "2026-12-09",
+      "webp": "assets/diegoland/canonici/parole/mare-01.webp",
+      "sha256": "1e89d35024050df2c62b7a1492cf605b28cc3f1a85d4d4727a2724e1e1e67b9d",
+      "pool": []
+    }
+  ],
+  "pools": {
+    "cards": [
+      "pesce",
+      "polpo",
+      "stella",
+      "delfino-01",
+      "squalo",
+      "conchiglia-01",
+      "conchiglia-02-paguro",
+      "balena",
+      "gabbiano",
+      "pesce-luna",
+      "cavalluccio",
+      "granchio",
+      "constellation-ray",
+      "barracuda",
+      "belafonte",
+      "sottomarino",
+      "salvagente"
+    ],
+    "count": [
+      "sottomarino",
+      "squalo",
+      "pesce",
+      "polpo",
+      "stella",
+      "chitarra",
+      "conchiglia-01",
+      "conchiglia-02-paguro",
+      "salvagente",
+      "granchio",
+      "cavalluccio",
+      "balena",
+      "delfino-01",
+      "constellation-ray",
+      "pesce-luna"
+    ],
+    "reward": [
+      "sottomarino",
+      "squalo",
+      "pesce",
+      "chitarra",
+      "polpo",
+      "stella",
+      "delfino-01",
+      "conchiglia-02-paguro",
+      "conchiglia-01",
+      "salvagente",
+      "gabbiano",
+      "balena",
+      "pesce-luna",
+      "cavalluccio",
+      "granchio",
+      "constellation-ray",
+      "barracuda"
+    ],
+    "catch": [
+      "pesce",
+      "polpo",
+      "conchiglia-01",
+      "conchiglia-02-paguro",
+      "delfino-01",
+      "sottomarino",
+      "chitarra",
+      "balena",
+      "pesce-luna",
+      "granchio",
+      "constellation-ray",
+      "barracuda"
+    ],
+    "goals": [
+      "sottomarino",
+      "squalo",
+      "constellation-ray",
+      "stella",
+      "granchio"
+    ],
+    "colori": [
+      "rana"
+    ]
+  },
+  "pending": [
+    "pesce-palla"
+  ]
+}

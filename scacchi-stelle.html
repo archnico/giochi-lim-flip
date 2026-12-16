@@ -98,7 +98,7 @@ html[data-diego-game=scacchi] body > .star-celebrate{
 <button class="again" id="again" data-diego-nav="retry" aria-label="Riprova">↻</button>
 </section></main>
 <div class="star-celebrate" id="starCelebrate" aria-hidden="true">★</div>
-<script src="diego-audio.js"></script><script src="diego-premio-carta-v1.js"></script><script>
+<script src="diego-audio.js"></script><script src="diego-bestiario.js"></script><script src="diego-premio-carta-v1.js"></script><script>
 'use strict';
 const plans={
  king:{name:'RE',glyph:'♔',asset:'assets/scacchi/cburnett/wK.png',start:[6,4],
@@ -117,14 +117,8 @@ const plans={
 // Ogni episodio cambia una sola variabile per volta: quantita, contemporaneita, gesto.
 // Il gioco resta sulla stessa scacchiera: niente capitoli o conferme tra un episodio e l'altro.
 const flowSteps=[{"piece":"rook","start":[0,0],"stars":[[1,0]],"parallel":true,"oneTap":true,"route":1},{"piece":"bishop","start":[5,3],"stars":[[4,2],[2,0]],"parallel":true,"oneTap":true,"route":1},{"piece":"pawn","start":[7,6],"stars":[[6,5],[5,4]],"parallel":true,"oneTap":true,"route":1},{"piece":"pawn","start":[7,2],"stars":[[6,3],[5,4],[4,5]],"parallel":true,"oneTap":true,"route":1},{"piece":"rook","start":[5,2],"stars":[[5,0],[5,7],[5,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"king","start":[1,0],"stars":[[1,1],[2,2],[3,2]],"parallel":true,"oneTap":true,"route":1},{"piece":"queen","start":[4,1],"stars":[[4,0],[6,2],[6,6],[3,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"pawn","start":[7,6],"stars":[[6,7],[5,6],[4,7],[3,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"knight","start":[7,3],"stars":[[6,5],[7,7],[5,6],[6,4]],"parallel":true,"oneTap":true,"route":1},{"piece":"rook","start":[6,5],"stars":[[5,5],[2,5],[2,1],[6,1]],"parallel":true,"oneTap":true,"route":1},{"piece":"king","start":[3,6],"stars":[[4,5],[3,4],[4,3],[5,3]],"parallel":true,"oneTap":true,"route":1},{"piece":"bishop","start":[0,4],"stars":[[4,0],[7,3],[4,6],[2,4]],"parallel":true,"oneTap":true,"route":1},{"piece":"pawn","start":[7,7],"stars":[[6,6],[5,5],[4,6],[3,7],[2,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"knight","start":[2,7],"stars":[[4,6],[6,5],[5,7],[4,5],[3,7]],"parallel":true,"oneTap":true,"route":1},{"piece":"rook","start":[2,2],"stars":[[7,2],[5,2],[1,2],[1,6],[4,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"king","start":[3,6],"stars":[[2,6],[1,5],[1,6],[1,7],[0,7]],"parallel":true,"oneTap":true,"route":1},{"piece":"bishop","start":[1,0],"stars":[[3,2],[4,3],[3,4],[4,5],[6,7]],"parallel":true,"oneTap":true,"route":1},{"piece":"queen","start":[0,0],"stars":[[3,3],[1,3],[1,5],[0,5],[0,4]],"parallel":true,"oneTap":true,"route":1},{"piece":"knight","start":[1,5],"stars":[[3,6],[1,7],[0,5],[2,4],[4,5],[6,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"rook","start":[3,4],"stars":[[3,2],[2,2],[1,2],[1,5],[5,5],[6,5]],"parallel":true,"oneTap":true,"route":1},{"piece":"king","start":[2,3],"stars":[[2,2],[3,3],[2,4],[2,5],[3,6],[4,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"bishop","start":[2,2],"stars":[[4,4],[3,3],[5,1],[6,0],[7,1],[6,2]],"parallel":true,"oneTap":true,"route":1},{"piece":"queen","start":[5,5],"stars":[[7,5],[5,7],[5,6],[0,1],[3,1],[1,1]],"parallel":true,"oneTap":true,"route":1},{"piece":"pawn","start":[7,6],"stars":[[6,5],[5,6],[4,7],[3,6],[2,5],[1,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"queen","start":[6,7],"stars":[[1,1]],"parallel":true,"oneTap":true,"route":2},{"piece":"rook","start":[4,3],"stars":[[2,4]],"parallel":true,"oneTap":true,"route":2},{"piece":"bishop","start":[4,7],"stars":[[0,1]],"parallel":true,"oneTap":true,"route":2},{"piece":"king","start":[4,1],"stars":[[5,3]],"parallel":true,"oneTap":true,"route":2},{"piece":"pawn","start":[6,6],"stars":[[4,7]],"parallel":true,"oneTap":true,"route":2},{"piece":"knight","start":[1,3],"stars":[[0,4]],"parallel":true,"oneTap":true,"route":2},{"piece":"queen","start":[0,3],"stars":[[5,2]],"parallel":true,"oneTap":true,"route":2},{"piece":"knight","start":[3,3],"stars":[[3,6]],"parallel":true,"oneTap":true,"route":3},{"piece":"king","start":[2,5],"stars":[[3,2]],"parallel":true,"oneTap":true,"route":3},{"piece":"knight","start":[1,6],"stars":[[0,7]],"parallel":true,"oneTap":true,"route":4},{"piece":"knight","start":[7,5],"stars":[[0,7]],"parallel":true,"oneTap":true,"route":5}];
-// Due pose dello squalo; berretto ridotto a 1 obiettivo ogni 5.
-const goalImages=[
- 'assets/diegoland/menu-canonico-v2/acqua.png',
- 'assets/diegoland/menu-canonico-v2/colori.png',
- 'assets/diegoland/carta-v1/squalo-virata.png',
- 'assets/diegoland/menu-canonico-v2/acqua.png',
- 'assets/diegoland/carta-v1/berretto.png'
-];
+// Obiettivi marini approvati, identici nella meccanica.
+const goalImages=DiegoBestiario.goals();
 const chessScope=DiegoRuntime.createScope();
 // Tre stelle subito, ma resta disponibile il livello Facile.
 // Query-string compatibile con il browser Samsung Tizen 5 (senza URLSearchParams).

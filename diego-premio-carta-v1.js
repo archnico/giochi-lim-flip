@@ -2,21 +2,7 @@
 (function (w, d) {
   'use strict';
   // Solo soggetti approvati individualmente: niente prototipi nel premio.
-  var assets = [
-    ['menu-canonico-v2/acqua.png', 'Sottomarino'],
-    ['menu-canonico-v2/colori.png', 'Squalo'],
-    ['menu-canonico-v2/same.png', 'Pesce'],
-    ['menu-canonico-v2/odd.png', 'Chitarra'],
-    ['menu-canonico-v2/unisci.png', 'Polpo'],
-    ['menu-canonico-v2/numeri.png', 'Stella'],
-    ['menu-canonico-v2/habitat1.png', 'Delfino'],
-    ['menu-canonico-v2/count.png', 'Paguro'],
-    ['menu-canonico-v2/pregrafismo.png', 'Conchiglia'],
-    ['menu-canonico-v2/match.png', 'Salvagente'],
-    ['menu-canonico-v2/gabbiano-01.png', 'Gabbiano'],
-    ['menu-canonico-v2/balena-01.png', 'Balena'],
-    ['menu-canonico-v2/pesce-luna-01.png', 'Pesce luna']
-  ];
+  var assets = w.DiegoBestiario.reward();
   var round = 0, activeHost = null;
   function fit(host, surface) {
     var W = d.documentElement.clientWidth || w.innerWidth, H = d.documentElement.clientHeight || w.innerHeight;

@@ -19,7 +19,7 @@ main{position:relative;min-height:0;overflow:hidden}.view{display:none;width:100
 <button class="mode" data-go="splash"><span class="art">💦</span>TOCCA L'ACQUA</button><button class="mode" data-go="pool"><span class="art">🏊</span>LA PISCINA</button></div></section>
 <section id="splash" class="view"><canvas id="sea" aria-label="Tocca o trascina il dito sull'acqua per creare onde; in pesca segui la linea con il dito"></canvas><div class="overlay" id="splashInstruction" aria-label="Tocca il mare"></div><button id="fishBtn" type="button" aria-pressed="false" aria-label="Gioca a pescare"><img src="assets/diegoland/menu-canonico-v2/same.png" alt=""><span class="sr-only">PESCA</span></button><div id="fishNotice" aria-live="polite"></div></section>
 <section id="pool" class="view"><div class="pooltitle" id="pooltitle">TIENI PREMUTO PER RIEMPIRE LA PISCINA!</div><div class="poolscene"><div class="poolwater" id="water"></div><div class="tapjet" id="jet"></div><div class="pooltoy" id="toy">🛟</div></div><button class="tapbtn" id="tapwater">🚰 APRI L'ACQUA</button></section>
-</main></div><script src="diego-audio.js"></script><script src="diego-premio-carta-v1.js"></script><script src="diego-acqua-sorprese-carta-v1.js"></script><script>
+</main></div><script src="diego-audio.js"></script><script src="diego-bestiario.js"></script><script src="diego-premio-carta-v1.js"></script><script src="diego-acqua-sorprese-carta-v1.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),waterScope=DiegoRuntime.createScope();
 let view='menu',soundOn=DiegoAudio.isEnabled(),ac=null,noise=null,poolLevel=0,hold=false,holdFrame=0,seaFrame=0,lastHold=0;

@@ -8,17 +8,7 @@
   function ease(t){t=clamp(t,0,1);return t*t*(3-2*t);}
   var PI=Math.PI;
   // Solo soggetti del bestiario approvato; nessun prototipo.
-  var catches=[
-    {name:'PESCE',src:'assets/diegoland/menu-canonico-v2/same.png'},
-    {name:'POLPO',src:'assets/diegoland/menu-canonico-v2/unisci.png'},
-    {name:'CONCHIGLIA',src:'assets/diegoland/menu-canonico-v2/pregrafismo.png'},
-    {name:'PAGURO',src:'assets/diegoland/menu-canonico-v2/count.png'},
-    {name:'DELFINO',src:'assets/diegoland/menu-canonico-v2/habitat1.png'},
-    {name:'SOTTOMARINO',src:'assets/diegoland/menu-canonico-v2/acqua.png'},
-    {name:'CHITARRA',src:'assets/diegoland/menu-canonico-v2/odd.png'},
-    {name:'BALENA',src:'assets/diegoland/menu-canonico-v2/balena-01.png'},
-    {name:'PESCE LUNA',src:'assets/diegoland/menu-canonico-v2/pesce-luna-01.png'}
-  ];
+  var catches=w.DiegoBestiario.catches();
   function create(opts){
     var button=d.getElementById('fishBtn');
     var hint=d.getElementById('splashInstruction');

@@ -1,0 +1,17 @@
+/* Generated from the canonical approved library; ES5, no runtime fetch. */
+(function(w){
+'use strict';
+var data={"pesce":{"name":"Pesce","file":"same","kind":"animal"},"polpo":{"name":"Polpo","file":"unisci","kind":"animal"},"stella":{"name":"Stella marina","file":"numeri","kind":"animal"},"squalo":{"name":"Squalo giaguaro","file":"colori","kind":"animal"},"belafonte":{"name":"Belafonte","file":"memory","kind":"object"},"chitarra":{"name":"Chitarra","file":"odd","kind":"object"},"esploratore":{"name":"Esploratore","file":"parole","kind":"object"},"salvagente":{"name":"Salvagente","file":"match","kind":"object"},"scacchi":{"name":"Scacchi","file":"scacchi","kind":"object"},"sottomarino":{"name":"Sottomarino","file":"acqua","kind":"object"},"delfino-01":{"name":"Delfino","file":"habitat1","kind":"animal"},"conchiglia-01":{"name":"Conchiglia","file":"pregrafismo","kind":"animal"},"conchiglia-02-paguro":{"name":"Paguro","file":"count","kind":"animal"},"gabbiano":{"name":"Gabbiano","file":"gabbiano-01","kind":"animal"},"balena":{"name":"Balena","file":"balena-01","kind":"animal"},"pesce-luna":{"name":"Pesce luna","file":"pesce-luna-01","kind":"animal"},"cavalluccio":{"name":"Cavalluccio marino","file":"cavalluccio","kind":"animal"},"granchio":{"name":"Sugar Crab","file":"granchio","kind":"animal"},"barracuda":{"name":"Barracuda dorato","file":"barracuda","kind":"animal"},"constellation-ray":{"name":"Razza delle costellazioni","file":"constellation-ray","kind":"animal"},"rana":{"name":"Rana","file":"rana-01","kind":"animal"}};
+var pools={"cards":["pesce","polpo","stella","delfino-01","squalo","conchiglia-01","conchiglia-02-paguro","balena","gabbiano","pesce-luna","cavalluccio","granchio","constellation-ray","barracuda","belafonte","sottomarino","salvagente"],"count":["sottomarino","squalo","pesce","polpo","stella","chitarra","conchiglia-01","conchiglia-02-paguro","salvagente","granchio","cavalluccio","balena","delfino-01","constellation-ray","pesce-luna"],"reward":["sottomarino","squalo","pesce","chitarra","polpo","stella","delfino-01","conchiglia-02-paguro","conchiglia-01","salvagente","gabbiano","balena","pesce-luna","cavalluccio","granchio","constellation-ray","barracuda"],"catch":["pesce","polpo","conchiglia-01","conchiglia-02-paguro","delfino-01","sottomarino","chitarra","balena","pesce-luna","granchio","constellation-ray","barracuda"],"goals":["sottomarino","squalo","constellation-ray","stella","granchio"]};
+var root='assets/diegoland/menu-canonico-v2/';
+function get(id){return data[id];}
+function path(id){return root+get(id).file+'.png';}
+var labels={'sottomarino':'SUB','squalo':'SQUALO','stella':'STELLA','constellation-ray':'RAZZA','granchio':'GRANCHIO','conchiglia-02-paguro':'PAGURO','conchiglia-01':'CONCHIGLIA'};
+function upper(id){return labels[id]||get(id).name.toUpperCase();}
+function cards(){return pools.cards.map(function(id){var v=get(id);return {id:id,name:v.name.toLowerCase(),file:v.file,kind:v.kind};});}
+function count(){return pools.count.map(function(id){var v={name:upper(id),file:path(id)};if(id==='squalo')v.alternate='assets/diegoland/carta-v1/squalo-virata.png';return v;});}
+function reward(){return pools.reward.map(function(id){return ['menu-canonico-v2/'+get(id).file+'.png',get(id).name];});}
+function catches(){return pools.catch.map(function(id){return {name:upper(id),src:path(id)};});}
+function goals(){return pools.goals.map(path);}
+w.DiegoBestiario={cards:cards,count:count,reward:reward,catches:catches,goals:goals,path:path};
+})(window);

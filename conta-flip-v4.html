@@ -20,55 +20,10 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#F5EBDD;col
 @media(max-width:600px){#home,#full{font-size:2.5vh;padding:0 4px}#title{font-size:3.4vh}.number{font-size:12vw}#next{font-size:8vw}}
 </style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"></head>
 <body><div id="screen"><div id="head"><a id="home" href="./index.html?from=conta-v4" data-diego-nav="home" title="Menu principale" aria-label="Menu principale">MENU</a><h1 id="title">CONTA <span id="stars"></span></h1><span id="version">FLIP · V4</span><button id="full" type="button" data-diego-nav="full" title="Schermo intero" aria-label="Schermo intero">⛶</button></div><div id="art"></div><div id="question">QUANTI?</div><div id="answers"><button type="button" class="number" style="left:0%">2</button><button type="button" class="number" style="left:28%">3</button><button type="button" class="number" style="left:56%">4</button><button type="button" id="next" data-diego-nav="next" title="Avanti, salta senza penalità" aria-label="Avanti, salta senza penalità">▶</button></div></div>
-<script src="diego-audio.js"></script><script>
+<script src="diego-bestiario.js"></script><script src="diego-audio.js"></script><script>
 (function(){
 "use strict";
-var types=[
- {name:'SUB',file:'assets/diegoland/menu-canonico-v2/acqua.png'},
- {name:'SQUALO',file:'assets/diegoland/menu-canonico-v2/colori.png',alternate:'assets/diegoland/carta-v1/squalo-virata.png'},
- {name:'PESCE',file:'assets/diegoland/menu-canonico-v2/same.png'},
- {name:'POLPO',file:'assets/diegoland/menu-canonico-v2/unisci.png'},
- {name:'STELLA',file:'assets/diegoland/menu-canonico-v2/numeri.png'},
- {name:'CHITARRA',file:'assets/diegoland/menu-canonico-v2/odd.png'},
- {name:'CUFFIA',file:'assets/diegoland/carta-v1/vettori/cuffia.png'},
- {name:'CONCHIGLIA',file:'assets/diegoland/menu-canonico-v2/pregrafismo.png'},
- {name:'PAGURO',file:'assets/diegoland/menu-canonico-v2/count.png'},
- {name:'SALVAGENTE',file:'assets/diegoland/menu-canonico-v2/match.png'},
- {name:'GRANCHIO',file:'assets/diegoland/carta-v1/vettori/granchio.png'},
- {name:'MEDUSA',file:'assets/diegoland/carta-v1/vettori/medusa.png'},
- {name:'CAVALLUCCIO',file:'assets/diegoland/carta-v1/vettori/cavalluccio.png'},
- {name:'BATISCAFO',file:'assets/diegoland/carta-v1/vettori/batiscafo.png'},
- {name:'BALENA',file:'assets/diegoland/carta-v1/vettori/balena.png'},
- {name:'ORCA',file:'assets/diegoland/carta-v1/vettori/orca.png'},
- {name:'DELFINO',file:'assets/diegoland/menu-canonico-v2/habitat1.png'},
- {name:'NARVALO',file:'assets/diegoland/carta-v1/vettori/narvalo.png'},
- {name:'FOCA',file:'assets/diegoland/carta-v1/vettori/foca.png'},
- {name:'MURENA',file:'assets/diegoland/carta-v1/vettori/murena.png'},
- {name:'RICCIO',file:'assets/diegoland/carta-v1/vettori/riccio.png'},
- {name:'ANEMONE',file:'assets/diegoland/carta-v1/vettori/anemone.png'},
- {name:'SPUGNA',file:'assets/diegoland/carta-v1/vettori/spugna.png'},
- {name:'CALAMARO',file:'assets/diegoland/carta-v1/vettori/calamaro.png'},
- {name:'PESCE LANTERNA',file:'assets/diegoland/carta-v1/vettori/pesce-lanterna.png'},
- {name:'BINOCOLO',file:'assets/diegoland/carta-v1/vettori/binocolo.png'},
- {name:'BUSSOLA',file:'assets/diegoland/carta-v1/vettori/bussola.png'},
- {name:'TORCIA',file:'assets/diegoland/carta-v1/vettori/torcia.png'},
- {name:'FOTOCAMERA',file:'assets/diegoland/carta-v1/vettori/fotocamera.png'},
- {name:'PINNE',file:'assets/diegoland/carta-v1/vettori/pinne.png'},
- {name:'SCAFANDRO',file:'assets/diegoland/carta-v1/vettori/scafandro.png'},
- {name:'PERISCOPIO',file:'assets/diegoland/carta-v1/vettori/periscopio.png'},
- {name:'ROBOT',file:'assets/diegoland/carta-v1/vettori/robot.png'},
- {name:'BOA',file:'assets/diegoland/carta-v1/vettori/boa.png'},
- {name:'TIMONE',file:'assets/diegoland/carta-v1/vettori/timone.png'},
- {name:'FARO',file:'assets/diegoland/carta-v1/vettori/faro.png'},
- {name:'VELA',file:'assets/diegoland/carta-v1/vettori/vela.png'},
- {name:'TAZZA',file:'assets/diegoland/carta-v1/vettori/tazza.png'},
- {name:'STIVALE',file:'assets/diegoland/carta-v1/vettori/stivale.png'},
- {name:'VALIGIA',file:'assets/diegoland/carta-v1/vettori/valigia.png'},
- {name:'ANCORA',file:'assets/diegoland/carta-v1/vettori/ancora.png'},
- {name:'MANTA',file:'assets/diegoland/carta-v1/vettori/manta.png'},
- {name:'CORALLO',file:'assets/diegoland/carta-v1/vettori/corallo.png'},
- {name:'ALGHE',file:'assets/diegoland/carta-v1/vettori/alghe.png'}
-];
+var types=DiegoBestiario.count();
 var deck=[],last=0,round=0,n=0,solved=0,stage=0,touched=0,locked=false,timer=0,voice=null;
 var art=document.getElementById('art'),answers=document.getElementById('answers'),buttons=answers.getElementsByClassName('number'),next=document.getElementById('next');
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=a[i];a[i]=a[j];a[j]=v;}return a;}

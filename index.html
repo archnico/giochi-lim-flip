@@ -164,7 +164,7 @@ html[data-diego-edition=flip] .gamewrap.lesson-wide{position:relative!important;
 </div>
 <div class="notice" id="notice"></div>
 <script src="diego-audio.js"></script>
-<script src="diego-lessico-carta-v1.js"></script>
+<script src="diego-bestiario.js"></script><script src="diego-lessico-carta-v1.js"></script>
 <script>
 const games=[
   {id:'pregrafismo',icon:'✏️',title:'Pregrafismo',desc:'96 percorsi motori'},
@@ -187,7 +187,7 @@ const games=[
 // Le parole stampate in ABBINA provengono dallo stesso lessico di PAROLE.
 const matchItems=DiegoLessico.abbina();
 let matchDeck=[];
-const sameItems=[{"name":"pesce","file":"same"},{"name":"polpo","file":"unisci"},{"name":"stella marina","file":"numeri"},{"name":"delfino","file":"habitat1"},{"name":"squalo","file":"colori"},{"name":"conchiglia","file":"pregrafismo"},{"name":"paguro","file":"count"},{"name":"balena","file":"balena-01"},{"name":"gabbiano","file":"gabbiano-01"},{"name":"pesce luna","file":"pesce-luna-01"},{"name":"Belafonte","file":"memory"},{"name":"sottomarino","file":"acqua"},{"name":"salvagente","file":"match"}];
+const sameItems=DiegoBestiario.cards();
 function sameArt(item){return '<img class="same-art" src="assets/diegoland/menu-canonico-v2/'+item.file+'.png" alt="" draggable="false">';}
 // Sequenze remain in source for future activities; excluded from Diego home.
 const seqs=[
@@ -388,52 +388,7 @@ function renderMatch(){
 
 // Inventario marino: un solo soggetto per esercizio; nessun menu intermedio.
 // Oggetti a contorni puliti, senza sfondi o ritagli; cambiano senza aprire menu.
-const countTypes=[
- {name:'SUB',file:'assets/diegoland/menu-canonico-v2/acqua.png'},
- {name:'SQUALO',file:'assets/diegoland/menu-canonico-v2/colori.png',alternate:'assets/diegoland/carta-v1/squalo-virata.png'},
- {name:'PESCE',file:'assets/diegoland/menu-canonico-v2/same.png'},
- {name:'POLPO',file:'assets/diegoland/menu-canonico-v2/unisci.png'},
- {name:'STELLA',file:'assets/diegoland/menu-canonico-v2/numeri.png'},
- {name:'CHITARRA',file:'assets/diegoland/menu-canonico-v2/odd.png'},
- {name:'CUFFIA',file:'assets/diegoland/carta-v1/vettori/cuffia.png'},
- {name:'CONCHIGLIA',file:'assets/diegoland/menu-canonico-v2/pregrafismo.png'},
- {name:'PAGURO',file:'assets/diegoland/menu-canonico-v2/count.png'},
- {name:'SALVAGENTE',file:'assets/diegoland/menu-canonico-v2/match.png'},
- {name:'GRANCHIO',file:'assets/diegoland/carta-v1/vettori/granchio.png'},
- {name:'MEDUSA',file:'assets/diegoland/carta-v1/vettori/medusa.png'},
- {name:'CAVALLUCCIO',file:'assets/diegoland/carta-v1/vettori/cavalluccio.png'},
- {name:'BATISCAFO',file:'assets/diegoland/carta-v1/vettori/batiscafo.png'},
- {name:'BALENA',file:'assets/diegoland/carta-v1/vettori/balena.png'},
- {name:'ORCA',file:'assets/diegoland/carta-v1/vettori/orca.png'},
- {name:'DELFINO',file:'assets/diegoland/menu-canonico-v2/habitat1.png'},
- {name:'NARVALO',file:'assets/diegoland/carta-v1/vettori/narvalo.png'},
- {name:'FOCA',file:'assets/diegoland/carta-v1/vettori/foca.png'},
- {name:'MURENA',file:'assets/diegoland/carta-v1/vettori/murena.png'},
- {name:'RICCIO',file:'assets/diegoland/carta-v1/vettori/riccio.png'},
- {name:'ANEMONE',file:'assets/diegoland/carta-v1/vettori/anemone.png'},
- {name:'SPUGNA',file:'assets/diegoland/carta-v1/vettori/spugna.png'},
- {name:'CALAMARO',file:'assets/diegoland/carta-v1/vettori/calamaro.png'},
- {name:'PESCE LANTERNA',file:'assets/diegoland/carta-v1/vettori/pesce-lanterna.png'},
- {name:'BINOCOLO',file:'assets/diegoland/carta-v1/vettori/binocolo.png'},
- {name:'BUSSOLA',file:'assets/diegoland/carta-v1/vettori/bussola.png'},
- {name:'TORCIA',file:'assets/diegoland/carta-v1/vettori/torcia.png'},
- {name:'FOTOCAMERA',file:'assets/diegoland/carta-v1/vettori/fotocamera.png'},
- {name:'PINNE',file:'assets/diegoland/carta-v1/vettori/pinne.png'},
- {name:'SCAFANDRO',file:'assets/diegoland/carta-v1/vettori/scafandro.png'},
- {name:'PERISCOPIO',file:'assets/diegoland/carta-v1/vettori/periscopio.png'},
- {name:'ROBOT',file:'assets/diegoland/carta-v1/vettori/robot.png'},
- {name:'BOA',file:'assets/diegoland/carta-v1/vettori/boa.png'},
- {name:'TIMONE',file:'assets/diegoland/carta-v1/vettori/timone.png'},
- {name:'FARO',file:'assets/diegoland/carta-v1/vettori/faro.png'},
- {name:'VELA',file:'assets/diegoland/carta-v1/vettori/vela.png'},
- {name:'TAZZA',file:'assets/diegoland/carta-v1/vettori/tazza.png'},
- {name:'STIVALE',file:'assets/diegoland/carta-v1/vettori/stivale.png'},
- {name:'VALIGIA',file:'assets/diegoland/carta-v1/vettori/valigia.png'},
- {name:'ANCORA',file:'assets/diegoland/carta-v1/vettori/ancora.png'},
- {name:'MANTA',file:'assets/diegoland/carta-v1/vettori/manta.png'},
- {name:'CORALLO',file:'assets/diegoland/carta-v1/vettori/corallo.png'},
- {name:'ALGHE',file:'assets/diegoland/carta-v1/vettori/alghe.png'}
-];
+const countTypes=DiegoBestiario.count();
 let countDeck=[],countLast=0,countRounds=0,countSolved=0,countTouchedAudio=null;
 function nextCountQuantity(){
  if(!countDeck.length){
@@ -561,8 +516,8 @@ function renderSequence(){
   let answered=false;document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{if(answered)return;if(b.dataset.a===q.a){answered=true;point();later(renderSequence,750)}else{b.style.borderColor='var(--bad)';say('Guarda il ritmo')}})
 }
 // Memory e Diverso condividono le stesse illustrazioni approvate di Uguale.
-const canonicalAnimals=sameItems.slice(0,10);
-const canonicalObjects=sameItems.slice(10);
+const canonicalAnimals=sameItems.filter(x=>x.kind==='animal');
+const canonicalObjects=sameItems.filter(x=>x.kind==='object');
 function canonicalArt(item){return sameArt(item).replace('same-art','canonical-card-art')}
 function layoutCanonicalCards(){
  if(current!=='memory'&&current!=='odd')return;
@@ -686,7 +641,7 @@ function renderColori(){
  const choices=shuffle([{colors:a.answer,right:true},...a.wrong.map(colors=>({colors,right:false}))]);
  shell('COLORI','',
  `<div class="colori-board">
-   <div class="colori-figure"><img src="assets/diegoland/carta-v1/colori/${a.file}.png" alt="${a.name}" draggable="false">${DiegoLessico.incluso(a.name)?'<strong>'+a.name+'</strong>':''}</div>
+   <div class="colori-figure"><img src="${a.file==='rana'?DiegoBestiario.path('rana'):'assets/diegoland/carta-v1/colori/'+a.file+'.png'}" alt="${a.name}" draggable="false">${DiegoLessico.incluso(a.name)?'<strong>'+a.name+'</strong>':''}</div>
    <div class="colori-choices">${choices.map((v,i)=>`<button class="colori-choice" data-choice="${i}" aria-label="${v.colors.join(' e ')}">${v.colors.map(c=>`<span class="colori-dot" style="background:${coloriPalette[c]}"></span>`).join('')}</button>`).join('')}</div>
  </div>`);
  main.querySelector('.gamewrap').classList.add('colori-wide');
