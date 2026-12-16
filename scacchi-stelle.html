@@ -95,26 +95,7 @@ html[data-diego-game=scacchi] body > .star-celebrate{
 <div class="instruction" id="instruction" role="status">Tocca la stella!</div>
 <div class="progress" id="progress" aria-live="polite">★ 0 / 3</div>
 <div class="flow-strip" id="flowStrip" aria-label="Percorso progressivo"><span id="flowTitle">TORRE</span><span id="flowDots">● ○ ○</span></div>
-<details class="teacher-tools" id="teacherTools"><summary data-diego-nav="settings" title="Opzioni insegnante" aria-label="Opzioni insegnante">⚙</summary>
-<div class="teacher-panel">
-<button class="auto-resume" id="autoResume" type="button">▶ PERCORSO</button>
-<div class="teacher-steps"><button type="button" id="stageBack" data-diego-nav="back" title="Tappa precedente" aria-label="Tappa precedente">←</button><button type="button" id="stageNext" data-diego-nav="next" title="Tappa successiva" aria-label="Tappa successiva">→</button></div>
-<div class="pick" aria-label="Scegli il pezzo">
-<button data-piece="king"><img class="pick-piece" src="assets/scacchi/cburnett/wK.png" alt="" aria-hidden="true" draggable="false"> RE</button>
-<button data-piece="rook"><img class="pick-piece" src="assets/scacchi/cburnett/wR.png" alt="" aria-hidden="true" draggable="false"> TORRE</button>
-<button data-piece="queen"><img class="pick-piece" src="assets/scacchi/cburnett/wQ.png" alt="" aria-hidden="true" draggable="false"> REGINA</button>
-<button data-piece="bishop"><img class="pick-piece" src="assets/scacchi/cburnett/wB.png" alt="" aria-hidden="true" draggable="false"> ALFIERE</button>
-<button data-piece="knight"><img class="pick-piece" src="assets/scacchi/cburnett/wN.png" alt="" aria-hidden="true" draggable="false"> CAVALLO</button>
-<button data-piece="pawn"><img class="pick-piece" src="assets/scacchi/cburnett/wP.png" alt="" aria-hidden="true" draggable="false"> PEDONE</button>
-</div>
-<div class="modes" aria-label="Difficoltà">
-<button data-mode="easy">1 · FACILE</button>
-<button data-mode="two">2 · 3 STELLE</button>
-<button data-mode="challenge">3 · 5 STELLE</button>
-</div>
-<button class="again" id="again" data-diego-nav="retry" title="Riprova" aria-label="Riprova">↻ RICOMINCIA</button>
-<div class="hint">Il gioco passa da solo alla prova successiva.</div>
-</div></details>
+<button class="again" id="again" data-diego-nav="retry" aria-label="Riprova">↻</button>
 </section></main>
 <div class="star-celebrate" id="starCelebrate" aria-hidden="true">★</div>
 <script src="diego-audio.js"></script><script src="diego-premio-carta-v1.js"></script><script>
@@ -135,51 +116,7 @@ const plans={
 };
 // Ogni episodio cambia una sola variabile per volta: quantita, contemporaneita, gesto.
 // Il gioco resta sulla stessa scacchiera: niente capitoli o conferme tra un episodio e l'altro.
-const flowSteps=[
- {piece:'rook',stars:[[6,1]],parallel:false,oneTap:true},
- {piece:'rook',stars:[[6,2],[3,2]],parallel:false,oneTap:true},
- {piece:'rook',stars:[[6,2],[3,2]],parallel:true,oneTap:true},
- {piece:'rook',stars:[[6,2],[3,2],[3,5]],parallel:true,oneTap:true},
- {piece:'rook',stars:[[6,2],[3,2],[3,5],[1,5]],parallel:true,oneTap:true},
- {piece:'rook',stars:[[6,2],[3,2],[3,5],[1,5],[1,1]],parallel:true,oneTap:true},
- {piece:'king',stars:[[5,4]],parallel:false,oneTap:true},
- {piece:'king',stars:[[5,4],[4,4]],parallel:false,oneTap:true},
- {piece:'king',stars:[[5,4],[4,4]],parallel:true,oneTap:true},
- {piece:'king',stars:[[5,4],[4,4],[3,4]],parallel:true,oneTap:true},
- {piece:'king',stars:[[5,4],[4,4],[3,4],[2,4]],parallel:true,oneTap:true},
- {piece:'king',stars:[[5,4],[5,5],[4,5],[3,4],[2,5]],parallel:true,oneTap:true},
- {piece:'queen',stars:[[5,1]],parallel:false,oneTap:true},
- {piece:'queen',stars:[[5,1],[3,3]],parallel:false,oneTap:true},
- {piece:'queen',stars:[[5,1],[3,3]],parallel:true,oneTap:true},
- {piece:'queen',stars:[[5,1],[3,3],[3,6]],parallel:true,oneTap:true},
- {piece:'queen',stars:[[5,1],[3,3],[3,6],[6,6]],parallel:true,oneTap:true},
- {piece:'queen',stars:[[5,1],[3,3],[3,6],[6,6],[2,2]],parallel:true,oneTap:true},
- // ALFIERE: diagonali prima semplici, poi piu stelle visibili.
- {piece:'bishop',stars:[[5,1]],parallel:false,oneTap:true},
- {piece:'bishop',stars:[[5,1],[3,3]],parallel:false,oneTap:true},
- {piece:'bishop',stars:[[5,1],[3,3]],parallel:true,oneTap:true},
- {piece:'bishop',stars:[[5,1],[3,3],[1,5]],parallel:true,oneTap:true},
- {piece:'bishop',stars:[[5,1],[3,3],[1,5],[4,2]],parallel:true,oneTap:true},
- {piece:'bishop',stars:[[5,1],[4,2],[3,3],[2,4],[1,5]],parallel:true,oneTap:true},
- // CAVALLO e PEDONE: esclusivamente catture dirette, mai mosse nel vuoto.
- {piece:'knight',stars:[[4,2]],parallel:false,oneTap:true},
- {piece:'pawn',stars:[[5,2]],parallel:false,oneTap:true},
- {piece:'knight',stars:[[4,2],[2,3]],parallel:false,oneTap:true},
- {piece:'pawn',stars:[[5,2],[4,3]],parallel:false,oneTap:true},
- // Due mosse autentiche: prima una casella vuota, poi la stella.
- {piece:'rook',stars:[[3,4]],parallel:false,oneTap:true,route:2},
- {piece:'king',stars:[[4,4]],parallel:false,oneTap:true,route:2},
- {piece:'bishop',stars:[[4,4]],parallel:false,oneTap:true,route:2},
- {piece:'queen',stars:[[3,4]],parallel:false,oneTap:true,route:2},
- {piece:'knight',stars:[[4,2],[2,3],[0,4]],parallel:false,oneTap:true},
- {piece:'pawn',stars:[[5,2],[4,3],[3,2]],parallel:false,oneTap:true},
- {piece:'rook',stars:[[1,5]],parallel:false,oneTap:true,route:2},
- {piece:'bishop',stars:[[2,6]],parallel:false,oneTap:true,route:2},
- {piece:'king',stars:[[4,5]],parallel:false,oneTap:true,route:2},
- {piece:'queen',stars:[[2,5]],parallel:false,oneTap:true,route:2},
- {piece:'knight',stars:[[4,2],[2,3],[0,4],[1,6],[3,7]],parallel:false,oneTap:true},
- {piece:'pawn',stars:[[5,2],[4,3],[3,2],[2,3],[1,2]],parallel:false,oneTap:true}
-];
+const flowSteps=[{"piece":"rook","start":[0,0],"stars":[[1,0]],"parallel":true,"oneTap":true,"route":1},{"piece":"king","start":[5,7],"stars":[[4,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"bishop","start":[3,4],"stars":[[4,5]],"parallel":true,"oneTap":true,"route":1},{"piece":"queen","start":[6,0],"stars":[[6,4]],"parallel":true,"oneTap":true,"route":1},{"piece":"pawn","start":[7,7],"stars":[[6,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"knight","start":[5,3],"stars":[[4,5]],"parallel":true,"oneTap":true,"route":1},{"piece":"king","start":[7,3],"stars":[[7,4],[7,5]],"parallel":true,"oneTap":true,"route":1},{"piece":"bishop","start":[5,3],"stars":[[4,2],[2,0]],"parallel":true,"oneTap":true,"route":1},{"piece":"queen","start":[3,5],"stars":[[1,5],[0,5]],"parallel":true,"oneTap":true,"route":1},{"piece":"pawn","start":[7,6],"stars":[[6,5],[5,4]],"parallel":true,"oneTap":true,"route":1},{"piece":"knight","start":[3,2],"stars":[[4,0],[6,1]],"parallel":true,"oneTap":true,"route":1},{"piece":"rook","start":[0,6],"stars":[[0,4],[0,5]],"parallel":true,"oneTap":true,"route":1},{"piece":"bishop","start":[7,4],"stars":[[5,6],[4,7],[2,5]],"parallel":true,"oneTap":true,"route":1},{"piece":"queen","start":[1,7],"stars":[[5,7],[5,0],[5,5]],"parallel":true,"oneTap":true,"route":1},{"piece":"pawn","start":[7,2],"stars":[[6,3],[5,4],[4,5]],"parallel":true,"oneTap":true,"route":1},{"piece":"knight","start":[3,1],"stars":[[2,3],[3,5],[4,3]],"parallel":true,"oneTap":true,"route":1},{"piece":"rook","start":[5,2],"stars":[[5,0],[5,7],[5,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"king","start":[1,0],"stars":[[1,1],[2,2],[3,2]],"parallel":true,"oneTap":true,"route":1},{"piece":"queen","start":[4,1],"stars":[[4,0],[6,2],[6,6],[3,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"pawn","start":[7,6],"stars":[[6,7],[5,6],[4,7],[3,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"knight","start":[7,3],"stars":[[6,5],[7,7],[5,6],[6,4]],"parallel":true,"oneTap":true,"route":1},{"piece":"rook","start":[6,5],"stars":[[5,5],[2,5],[2,1],[6,1]],"parallel":true,"oneTap":true,"route":1},{"piece":"king","start":[3,6],"stars":[[4,5],[3,4],[4,3],[5,3]],"parallel":true,"oneTap":true,"route":1},{"piece":"bishop","start":[0,4],"stars":[[4,0],[7,3],[4,6],[2,4]],"parallel":true,"oneTap":true,"route":1},{"piece":"pawn","start":[7,7],"stars":[[6,6],[5,5],[4,6],[3,7],[2,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"knight","start":[2,7],"stars":[[4,6],[6,5],[5,7],[4,5],[3,7]],"parallel":true,"oneTap":true,"route":1},{"piece":"rook","start":[2,2],"stars":[[7,2],[5,2],[1,2],[1,6],[4,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"king","start":[3,6],"stars":[[2,6],[1,5],[1,6],[1,7],[0,7]],"parallel":true,"oneTap":true,"route":1},{"piece":"bishop","start":[1,0],"stars":[[3,2],[4,3],[3,4],[4,5],[6,7]],"parallel":true,"oneTap":true,"route":1},{"piece":"queen","start":[0,0],"stars":[[3,3],[1,3],[1,5],[0,5],[0,4]],"parallel":true,"oneTap":true,"route":1},{"piece":"knight","start":[1,5],"stars":[[3,6],[1,7],[0,5],[2,4],[4,5],[6,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"rook","start":[3,4],"stars":[[3,2],[2,2],[1,2],[1,5],[5,5],[6,5]],"parallel":true,"oneTap":true,"route":1},{"piece":"king","start":[2,3],"stars":[[2,2],[3,3],[2,4],[2,5],[3,6],[4,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"bishop","start":[2,2],"stars":[[4,4],[3,3],[5,1],[6,0],[7,1],[6,2]],"parallel":true,"oneTap":true,"route":1},{"piece":"queen","start":[5,5],"stars":[[7,5],[5,7],[5,6],[0,1],[3,1],[1,1]],"parallel":true,"oneTap":true,"route":1},{"piece":"pawn","start":[7,6],"stars":[[6,5],[5,6],[4,7],[3,6],[2,5],[1,6]],"parallel":true,"oneTap":true,"route":1},{"piece":"queen","start":[6,7],"stars":[[1,1]],"parallel":true,"oneTap":true,"route":2},{"piece":"rook","start":[4,3],"stars":[[2,4]],"parallel":true,"oneTap":true,"route":2},{"piece":"bishop","start":[4,7],"stars":[[0,1]],"parallel":true,"oneTap":true,"route":2},{"piece":"king","start":[4,1],"stars":[[5,3]],"parallel":true,"oneTap":true,"route":2},{"piece":"pawn","start":[6,6],"stars":[[4,7]],"parallel":true,"oneTap":true,"route":2},{"piece":"knight","start":[1,3],"stars":[[0,4]],"parallel":true,"oneTap":true,"route":2},{"piece":"queen","start":[0,3],"stars":[[5,2]],"parallel":true,"oneTap":true,"route":2},{"piece":"knight","start":[3,3],"stars":[[3,6]],"parallel":true,"oneTap":true,"route":3},{"piece":"king","start":[2,5],"stars":[[3,2]],"parallel":true,"oneTap":true,"route":3},{"piece":"knight","start":[1,6],"stars":[[0,7]],"parallel":true,"oneTap":true,"route":4},{"piece":"knight","start":[7,5],"stars":[[0,7]],"parallel":true,"oneTap":true,"route":5}];
 // Due pose dello squalo; berretto ridotto a 1 obiettivo ogni 5.
 const goalImages=[
  'assets/diegoland/menu-canonico-v2/acqua.png',
@@ -203,16 +140,16 @@ const requestedMode=chessParam('mode');
 const requestedPiece=chessParam('piece');
 function rememberedStage(){
  try{
-  const value=Number(localStorage.getItem('diego-scacchi-stage-v1'));
+  const value=Number(localStorage.getItem('diego-scacchi-stage-v2'));
   if(Number.isInteger(value)&&value>=0&&value<flowSteps.length)return Math.max(0,value-1);
  }catch(ignore){}
  return 0;
 }
 function saveStage(){
- try{localStorage.setItem('diego-scacchi-stage-v1',String(flowIndex))}
+ try{localStorage.setItem('diego-scacchi-stage-v2',String(flowIndex))}
  catch(ignore){}
 }
-let autoFlow=!requestedMode||chessParam('flow')==='1',
+let autoFlow=true,
  flowIndex=Math.max(0,Math.min(flowSteps.length-1,
             chessParam('stage')!==''?Number(chessParam('stage'))||0:rememberedStage())),
  repeatCount=0,stallCount=0,mistakes=0,transit=0,assist=false,
@@ -237,27 +174,12 @@ function fitChessboard(){
 window.addEventListener('resize',fitChessboard);
 const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 function specialPiece(){return piece==='knight'||piece==='pawn'}
-function allowed(a,b){
- if(b[0]<0||b[0]>7||b[1]<0||b[1]>7)return false;
- const dr=Math.abs(a[0]-b[0]),dc=Math.abs(a[1]-b[1]);
- if(!dr&&!dc)return false;
- if(piece==='pawn')return b[0]===a[0]-1&&dc===1;
- if(piece==='knight')return (dr===2&&dc===1)||(dr===1&&dc===2);
- if(piece==='king')return Math.max(dr,dc)===1;
- const straight=dr===0||dc===0,diagonal=dr===dc;
- if(!(piece==='rook'?straight:piece==='bishop'?diagonal:straight||diagonal))return false;
- // Le stelle sono occupanti: torre, alfiere e regina non le attraversano.
- const sr=Math.sign(b[0]-a[0]),sc=Math.sign(b[1]-a[1]);
- const stars=availableStars();
- for(let r=a[0]+sr,c=a[1]+sc;r!==b[0]||c!==b[1];r+=sr,c+=sc){
-  if(stars.some(p=>same(p,[r,c])))return false;
- }
- return true;
-}
+function legal(p,a,b,stars){let dr=Math.abs(a[0]-b[0]),dc=Math.abs(a[1]-b[1]);if(!dr&&!dc)return false;if(p==='pawn')return b[0]===a[0]-1&&dc===(stars.some(t=>same(t,b))?1:0);if(p==='knight')return dr*dc===2;if(p==='king')return Math.max(dr,dc)===1;if(!(p==='rook'?dr===0||dc===0:p==='bishop'?dr===dc:dr===0||dc===0||dr===dc))return false;let sr=Math.sign(b[0]-a[0]),sc=Math.sign(b[1]-a[1]);for(let r=a[0]+sr,c=a[1]+sc;r!==b[0]||c!==b[1];r+=sr,c+=sc)if(stars.some(t=>same(t,[r,c])))return false;return true}
+function allowed(a,b){return legal(piece,a,b,availableStars())}
 function activeFlow(){return flowSteps[flowIndex]}
 function oneTouch(){return true} // Tocco unico anche nelle prove avanzate.
 function promptText(){
- return autoFlow&&activeFlow().route===2&&transit===0?'VAI ★':'TOCCA ★';
+ return autoFlow&&activeFlow().route>1?'VAI ★':'TOCCA ★';
 }
 function totalStars(){return autoFlow?activeFlow().stars.length:
   mode==='challenge'?plans[piece].challenge.length:plans[piece].targets.length}
@@ -269,14 +191,7 @@ function availableStars(){
  }
  return remaining;
 }
-function showFlow(){
- document.body.classList.toggle('flow-mode',autoFlow);
- document.querySelector('.teacher-tools').open=!autoFlow&&document.querySelector('.teacher-tools').open;
- const title=document.getElementById('flowTitle'),dots=document.getElementById('flowDots');
- title.textContent=plans[piece].name;
- dots.textContent=autoFlow?'★ '+(flowIndex+1)+' / '+flowSteps.length:'★ '+(mode==='easy'?1:mode==='two'?2:3);
- document.getElementById('autoResume').textContent=autoFlow?'★ IN CORSO':'▶ PERCORSO';
-}
+function showFlow(){document.body.classList.add('flow-mode');document.getElementById('flowTitle').textContent=plans[piece].name;document.getElementById('flowDots').textContent=(flowIndex+1)+' / '+flowSteps.length;}
 function reset(){
  if(window.chessFlow)chessFlow.begin();
  chessScope.reset();DiegoAudio.stop();
@@ -285,26 +200,14 @@ function reset(){
   piece=current.piece;
   mode=current.parallel?'two':'easy';
  }
- position=plans[piece].start.slice();step=0;assist=false;mistakes=0;transit=0;dragFrom=null;
+ position=activeFlow().start.slice();step=0;assist=false;mistakes=0;transit=0;dragFrom=null;
  selected=oneTouch();locked=false;
  remaining=(autoFlow?activeFlow().stars:mode==='challenge'?plans[piece].challenge:plans[piece].targets).map(p=>p.slice());
  document.getElementById('starCelebrate').classList.remove('show');
  instruction.textContent=promptText();
  showFlow();draw();
 }
-function moveCloser(){
- const stars=availableStars();
- if(!stars.length)return null;
- for(const star of stars)if(allowed(position,star))return star;
- if(specialPiece())return null;
- // Cerca un primo passo legale che consenta una cattura immediata al secondo.
- for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-  const dest=[r,c];
-  if(stars.some(p=>same(p,dest)))continue;
-  if(allowed(position,dest)&&stars.some(star=>allowed(dest,star)))return dest;
- }
- return null;
-}
+function moveCloser(){var stars=availableStars();var q=[{a:position,first:null}],seen={};for(var i=0;i<q.length;i++){var n=q[i],key=n.a.join(',');if(seen[key])continue;seen[key]=1;for(var r=0;r<8;r++)for(var c=0;c<8;c++){var b=[r,c];if(!legal(piece,n.a,b,stars))continue;var first=n.first||b;if(stars.some(function(t){return same(t,b)}))return first;if(activeFlow().route>1)q.push({a:b,first:first});}}return null;}
 function wrongMove(){
  mistakes++;
  if(autoFlow&&mistakes>=2){assist=true;selected=true;draw();}
@@ -322,7 +225,7 @@ function advanceFlow(){
  const repeats=activeFlow().route===2?2:activeFlow().stars.length>=3?2:1;
  repeatCount++;
  if(repeatCount>=repeats){
-  repeatCount=0;flowIndex=(flowIndex+1)%flowSteps.length;
+  repeatCount=0;flowIndex=Math.min(flowIndex+1,flowSteps.length-1);
   saveStage();
  }
  reset();
@@ -331,8 +234,8 @@ function draw(){
  progress.textContent='★ '+step+' / '+totalStars();
  for(const b of document.querySelectorAll('[data-piece]'))b.classList.toggle('on',b.dataset.piece===piece);
  for(const b of document.querySelectorAll('[data-mode]'))b.classList.toggle('on',b.dataset.mode===mode);
- const stars=availableStars();
- board.replaceChildren();
+ const stars=availableStars(),toward=assist?moveCloser():null;
+ while(board.firstChild)board.removeChild(board.firstChild);
  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
   const cell=document.createElement('button');
   cell.type='button';cell.className='sq '+((r+c)%2?'dark':'light');
@@ -350,7 +253,6 @@ function draw(){
    cell.append(icon);
   }
   if(autoFlow&&assist){
-   const toward=moveCloser();
    if(toward&&same(toward,[r,c]))cell.classList.add('hint-square');
   }
   cell.addEventListener('click',()=>{if(Date.now()>=ignoreClickUntil)tap(r,c)});
@@ -371,17 +273,8 @@ function tap(r,c){
  if(!allowed(position,dest)){wrongMove();return;}
  const stars=availableStars(),index=stars.findIndex(p=>same(p,dest));
  if(index<0){
-  // Il cavallo e il pedone non si spostano mai senza catturare una stella.
-  if(specialPiece()){wrongMove();return;}
-  const staged=autoFlow&&activeFlow().route===2;
-  if(staged){
-   // Il bambino trova da solo UNA casella intermedia per la cattura.
-   if(transit!==0||stars.length!==1||!allowed(dest,stars[0])){
-    wrongMove();return;
-   }
-  }else if(autoFlow?!activeFlow().parallel:mode==='easy'){
-   wrongMove();return;
-  }
+  if(activeFlow().route===1){wrongMove();return;}
+  if(piece==='pawn'&&stars.some(function(t){return t[0]>=dest[0]})){wrongMove();return;}
   position=dest;selected=true;transit++;
   if(autoFlow&&transit>4){assist=true;}
   instruction.textContent=promptText();
@@ -423,16 +316,6 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
  autoFlow=false;mode=b.dataset.mode;reset();
 }));
 document.getElementById('again').addEventListener('click',reset);
-document.getElementById('autoResume').addEventListener('click',()=>{
- autoFlow=true;repeatCount=0;reset();
- document.getElementById('teacherTools').open=false;
-});
-document.getElementById('stageBack').addEventListener('click',()=>{
- autoFlow=true;flowIndex=Math.max(0,flowIndex-1);repeatCount=0;reset();
-});
-document.getElementById('stageNext').addEventListener('click',()=>{
- autoFlow=true;flowIndex=Math.min(flowSteps.length-1,flowIndex+1);repeatCount=0;reset();
-});
 /* TASTI DIEGO: J/K cambia esercizio, R ricomincia. */
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
@@ -452,7 +335,7 @@ document.addEventListener('keydown',e=>{
 });
 const chessFlow=DiegoFlusso.create('scacchi',function(){
  autoFlow=true;repeatCount=0;stallCount=0;
- flowIndex=(flowIndex+1)%flowSteps.length;
+ flowIndex=Math.min(flowIndex+1,flowSteps.length-1);
  reset(); // Salta senza registrare un livello come conquistato.
 });
 window.chessFlow=chessFlow;
