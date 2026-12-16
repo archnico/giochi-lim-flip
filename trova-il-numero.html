@@ -54,16 +54,20 @@ footer{display:flex;justify-content:space-between;align-items:center;/*diego-fal
 </style>
 <link rel="stylesheet" href="diego-runtime.css"><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-games.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diego-flusso.css"><link rel="stylesheet" href="diego-premio.css"><script src="diego-flusso.js"></script><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><!-- diego-focus-extra --><style>
 header h1,header .subtitle,#message{display:none!important}
-</style><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>@media(max-height:680px){#chapters,#mode,#reset{min-height:48px}}</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"><style id="numeri-marino-20261216">
-html[data-diego-game=numeri] .board{background:#F2E3C5;border:3px solid #B4CDC2;box-shadow:none;border-radius:14px}
+</style><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>@media(max-height:680px){#chapters,#mode,#reset{min-height:48px}}</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"><style id="numeri-scena-marina-v2">
+html[data-diego-game=numeri] .board{background:#D2E3DE;border:3px solid #B4CDC2;box-shadow:none;border-radius:14px}
 #sheet{width:100%;height:100%;display:block}
-#sheet .modelback{fill:#FFF9EC;stroke:#12354E;stroke-width:3}
-#sheet .modelring{fill:#B4CDC2;stroke:#12354E;stroke-width:2}
+#sheet .modelback{fill:#FFF9EC;stroke:#12354E;stroke-width:2}
+#sheet .modelring{fill:#F2D6BD;stroke:#12354E;stroke-width:2}
 #sheet .model{fill:#12354E;font-family:Arial,Helvetica,sans-serif;font-weight:800}
-#sheet .number circle{fill:#FFF9EC;stroke:#12354E;stroke-width:2.5}
+#sheet .number circle{fill:#FFF9EC;stroke:#275A62;stroke-width:2}
+#sheet .number .bubble-glint{fill:none;stroke:#FFF9EC;stroke-linecap:round;pointer-events:none}
+#sheet .number .bubble-rim{fill:none!important;stroke:#FFF9EC;pointer-events:none}
+#sheet .number.found .bubble-rim,#sheet .number.wrong .bubble-rim{stroke:none!important}
+#sheet .number.found .bubble-glint,#sheet .number.wrong .bubble-glint{display:none}
 #sheet .number text{fill:#12354E;font-family:Arial,Helvetica,sans-serif;font-weight:800}
-#sheet .number.found circle{fill:#D2E3DE!important;stroke:#08795E!important;stroke-width:4}
-#sheet .number.wrong circle{fill:#F2D6BD!important;stroke:#B94030!important}
+#sheet .number.found circle:first-child{fill:#D2E3DE!important;stroke:#08795E!important;stroke-width:4}
+#sheet .number.wrong circle:first-child{fill:#F2D6BD!important;stroke:#B94030!important}
 #sheet .check{fill:#08795E;stroke:none}
 html[data-diego-game=numeri] .chooser{background:#F2E3C5;border:3px solid #B4CDC2;border-radius:14px}
 html[data-diego-game=numeri] .chapter{border-radius:14px;box-shadow:none}
@@ -93,8 +97,19 @@ html[data-diego-game=numeri] .chapter{min-height:100px;font-size:50px}
 <section class="chooser" id="chooser" aria-label="Scegli il capitolo"></section>
 <div class="board" id="board" hidden>
 <svg id="sheet" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Trova tutti i numeri uguali al modello">
-<rect id="sand" width="1440" height="720" fill="#F2E3C5"/>
-<rect id="modelpanel" rx="14" fill="#FFF9EC" stroke="#B4CDC2" stroke-width="2"/>
+<g id="marine-landscape" aria-hidden="true" pointer-events="none">
+<rect width="1000" height="1000" fill="#BFDAD8"/>
+<path d="M0 0H1000V140C820 82 740 192 560 150S180 80 0 165Z" fill="#DFEAE0"/>
+<path d="M0 465C200 390 315 530 515 475S790 390 1000 480V1000H0Z" fill="#9AC3C2"/>
+<path d="M0 720C180 650 280 780 500 735S800 660 1000 740V1000H0Z" fill="#709D9D"/>
+<path d="M0 875C170 810 350 930 510 886S810 840 1000 910V1000H0Z" fill="#E8D3AD"/>
+<path d="M0 940C230 872 410 976 590 944S825 910 1000 962V1000H0Z" fill="#F2E3C5"/>
+</g>
+<image id="scene-dolphin" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="assets/diegoland/canonici/delfino-01.webp" preserveAspectRatio="xMidYMid meet" pointer-events="none" aria-hidden="true"/>
+<image id="scene-hermit" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="assets/diegoland/canonici/conchiglia-02-paguro.webp" preserveAspectRatio="xMidYMid meet" pointer-events="none" aria-hidden="true"/>
+<image id="scene-fish" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="assets/diegoland/canonici/armonizzati-v2/pesce.webp" preserveAspectRatio="xMidYMid meet" pointer-events="none" aria-hidden="true"/>
+<image id="scene-octopus" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="assets/diegoland/canonici/armonizzati-v2/polpo.webp" preserveAspectRatio="xMidYMid meet" pointer-events="none" aria-hidden="true"/>
+<image id="scene-starfish" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="assets/diegoland/canonici/armonizzati-v2/stella.webp" preserveAspectRatio="xMidYMid meet" pointer-events="none" aria-hidden="true"/>
 <image id="shell" href="assets/diegoland/canonici/conchiglia-01.webp" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="assets/diegoland/canonici/conchiglia-01.webp" preserveAspectRatio="xMidYMid meet" pointer-events="none" aria-hidden="true"/>
 <circle class="modelring" cx="736" cy="363" r="225"/>
 <circle class="modelback" cx="736" cy="363" r="207"/>
@@ -122,7 +137,8 @@ const cells=[
 [120,635,9],[305,635,7],[490,635,4],[665,635,2],[840,635,8],[1015,635,1],[1190,635,5]
 ];
 let total=3,completedSheets=0;
-const digitColors=['#f7bec0','#f7c89d','#f6df8e','#bbe9a5','#a0e1d0','#a5d5f7','#b7baf4','#e3bbf6','#eec2d9','#e3d6aa'];
+const digitColors=['#E6B9A5','#F2D6BD','#F5E4AC','#CFDCB5','#B4CDC2','#BBD6DF','#BFC6D9','#D6C6D9','#E9C9C3','#E3D7B5'];
+const digitRims=['#B4614E','#B47C4E','#A48135','#75884D','#448276','#4E849B','#67789E','#877294','#AA6B77','#90794D'];
 let colorMode=true,numberZoom=1,layoutW=1440,layoutH=720;
 function panNumber(dx,dy){
  if(numberZoom<=1)return;
@@ -222,43 +238,110 @@ function positionCheck(g){
  const x=+c.getAttribute('cx'),y=+c.getAttribute('cy'),r=+c.getAttribute('r');
  setAttrs(mark,{x:x+r*.67,y:y-r*.64});mark.style.fontSize=Math.max(11,r*.55)+'px';
 }
+// A seed belongs to the current sheet, not the digit: positions never encode a solution.
+let scatterSeed=1;
+function seedRand(seed){return function(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
+function placeArt(id,x,y,w,h){setAttrs(document.getElementById(id),{x:x,y:y,width:w,height:h});}
 function layoutNumbers(){
  const board=document.getElementById('board'),sheet=document.getElementById('sheet');
  if(board.hidden||!board.clientWidth||!board.clientHeight)return;
  const W=board.clientWidth,H=board.clientHeight,portrait=W<H*.94,margin=Math.max(7,Math.min(W,H)*.025);
  layoutW=W;layoutH=H;numberZoom=1;
  sheet.setAttribute('viewBox','0 0 '+W+' '+H);
- setAttrs(document.getElementById('sand'),{width:W,height:H});
+ document.getElementById('marine-landscape').setAttribute('transform','scale('+(W/1000)+' '+(H/1000)+')');
  const groups=layer.querySelectorAll('.number'),size=groups.length;
- const pw=portrait?W-2*margin:Math.min(W*.32,H*.74),ph=portrait?Math.min(H*.25,W*.42):H-2*margin;
+ const pw=portrait?W-2*margin:Math.min(W*.30,H*.73),ph=portrait?Math.min(H*.25,W*.42):H-2*margin;
  const px=margin,py=margin;
- setAttrs(document.getElementById('modelpanel'),{x:px,y:py,width:pw,height:ph});
- const mr=Math.min(pw*.37,ph*(portrait ? .42 : .31)),mx=px+pw/2,my=py+ph*(portrait ? .5 : .43);
+ const mr=Math.min(pw*(portrait ? .26 : .40),ph*(portrait ? .37 : .27)),mx=px+pw*(portrait ? .50 : .51),my=py+ph*(portrait ? .43 : .42);
  const back=document.querySelector('.modelback'),ring=document.querySelector('.modelring'),model=document.getElementById('model');
- setAttrs(ring,{cx:mx,cy:my,r:mr*1.08});
+ setAttrs(ring,{cx:mx,cy:my,r:mr*1.10});
  setAttrs(back,{cx:mx,cy:my,r:mr});
  const fs=mr*1.65;
  setAttrs(model,{x:mx,y:my+fs*.35});model.style.fontSize=fs+'px';
- const shell=document.getElementById('shell');
- const sw=Math.min(pw*.30,ph*.22),sh=sw*.66;
- if(portrait){setAttrs(shell,{x:px+pw-sw-margin,y:py+ph-sh-margin/2,width:sw,height:sh});}
- else{setAttrs(shell,{x:px+pw/2-sw/2,y:py+ph-sh-margin,width:sw,height:sh});}
+ // The approved fan shell cradles the model. The two other approved animals
+ // stay within the model's area, never among the selectable digits.
+ const sw=Math.min(pw*.92,ph*(portrait ? .72 : .70)),sh=sw*.66;
+ placeArt('shell',mx-sw/2,my+mr*.38,sw,sh);
+ if(portrait){
+  const fw=Math.min(pw*.23,ph*.56),fh=fw*.68;
+  placeArt('scene-fish',px+margin*.4,py+ph*.13,fw,fh);
+  const tw=Math.min(pw*.18,ph*.43);
+  placeArt('scene-starfish',px+pw-tw-margin*.25,py+ph*.54,tw,tw);
+  placeArt('scene-octopus',0,0,0,0);
+ }else{
+  const fw=Math.min(pw*.60,ph*.20),fh=fw*.70;
+  placeArt('scene-fish',px+pw*.05,py+ph*.015,fw,fh);
+  const tw=Math.min(pw*.36,ph*.16);
+  placeArt('scene-starfish',px+pw*.80-tw/2,py+ph*.85,tw,tw);
+  const ow=Math.min(pw*.29,ph*.18);
+  placeArt('scene-octopus',px+pw*.04,py+ph*.81,ow,ow);
+ }
  const ax=portrait?margin:px+pw+margin,ay=portrait?py+ph+margin:margin;
  const aw=W-ax-margin,ah=H-ay-margin;
- const cols=portrait?(size===6?3:4):(size<=6?3:size<=16?4:7),rows=Math.ceil(size/cols);
- const cw=aw/cols,ch=ah/rows,r=Math.min(cw,ch)*.42;
- for(let i=0;i<size;i++){
+ // A loose, staggered arrangement. The grid is a collision constraint only,
+ // not a visible alignment. Per-sheet stable jitter also survives rotation.
+ const cols=portrait?(size===6?2:4):(size<=6?3:size<=16?4:7),rows=Math.ceil(size/cols);
+ const cw=aw/cols,ch=ah/rows,rng=seedRand(scatterSeed);
+ const minCell=Math.min(cw,ch);
+ const baseR=Math.min(cw,ch)*(size<=6 ? .32 : size<=9 ? .35 : size<=16 ? .375 : .39);
+ const minimum=Math.min(22.5,minCell*.425);
+ const pts=[];
+ // At the entry level the bubbles follow an intentionally irregular drift.
+ // A generous gap between their bounding boxes is retained at every size.
+ const drift=portrait?[[.26,.15],[.77,.25],[.26,.47],[.75,.56],[.22,.83],[.72,.87]]:[[.14,.20],[.50,.16],[.83,.34],[.24,.73],[.55,.62],[.84,.85]];
+ const tryDrift=size===6;
+ if(tryDrift){
+  const rr=Math.max(minimum,Math.min(baseR,aw*(portrait ? .15 : .10),ah*(portrait ? .115 : .145)));
+  for(let i=0;i<6;i++){
+   let x=ax+aw*(drift[i][0]+(rng()-.5)*.045),y=ay+ah*(drift[i][1]+(rng()-.5)*.055),r=rr*(.94+rng()*.10);
+   r=Math.max(minimum,r);x=Math.max(ax+r+1,Math.min(ax+aw-r-1,x));y=Math.max(ay+r+1,Math.min(ay+ah-r-1,y));
+   pts.push({x:x,y:y,r:r});
+  }
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+   const a=pts[i],b=pts[j];if(Math.abs(a.x-b.x)<a.r+b.r+3&&Math.abs(a.y-b.y)<a.r+b.r+3){pts.length=0;break;}
+  }
+ }
+ if(!pts.length)for(let i=0;i<size;i++){
   const row=Math.floor(i/cols),count=Math.min(cols,size-row*cols);
-  const x=ax+(aw-count*cw)/2+(i%cols+.5)*cw,y=ay+(row+.5)*ch;
-  const g=groups[i],circle=g.querySelector('circle'),label=g.querySelector('.digit');
+  const cx=ax+(aw-count*cw)/2+(i%cols+.5)*cw,cy=ay+(row+.5)*ch;
+  // Radius may vary slightly, never with the identity of the digit.
+  const r=Math.max(minimum,baseR*(.91+rng()*.16));
+  const pad=2,dx=Math.max(0,cw/2-r-pad),dy=Math.max(0,ch/2-r-pad);
+  const x=cx+(rng()*2-1)*dx*.94,y=cy+(rng()*2-1)*dy*.94;
+  pts.push({x:x,y:y,r:r});
+ }
+ // In the less crowded levels, an approved animal may occupy genuinely
+ // free water or seabed space. Never overlap a selectable bubble.
+ function fitDecor(id,candidates,maxW){
+  placeArt(id,0,0,0,0);
+  if(size>9||W<700||portrait)return;
+  for(let scale=1;scale>=.64;scale-=.12){
+   const dw=maxW*scale,dh=dw*.67,pad=8;
+   if(dw<65)return;
+   for(let j=0;j<candidates.length;j++){
+    const cx=ax+aw*candidates[j][0],cy=ay+ah*candidates[j][1],x=cx-dw/2,y=cy-dh/2;
+    if(x<ax+pad||x+dw>W-margin||y<margin||y+dh>H-margin)continue;
+    if(pts.some(function(p){return x<p.x+p.r+pad&&x+dw>p.x-p.r-pad&&y<p.y+p.r+pad&&y+dh>p.y-p.r-pad;}))continue;
+    placeArt(id,x,y,dw,dh);return;
+   }
+  }
+ }
+ fitDecor('scene-dolphin',[[.33,.40],[.66,.08],[.64,.38],[.34,.08]],Math.min(aw*.14,ah*.21));
+ fitDecor('scene-hermit',[[.51,.91],[.07,.91],[.39,.90],[.68,.92]],Math.min(aw*.12,ah*.19));
+ for(let i=0;i<size;i++){
+  const x=pts[i].x,y=pts[i].y,r=pts[i].r;
+  const g=groups[i],circle=g.querySelector('circle'),label=g.querySelector('.digit'),rim=g.querySelector('.bubble-rim'),glint=g.querySelector('.bubble-glint');
   setAttrs(circle,{cx:x,cy:y,r:r});
-  setAttrs(label,{x:x,y:y+r*.045});label.style.fontSize=r*1.33+'px';
+  setAttrs(rim,{cx:x,cy:y,r:r*.91,'stroke-width':Math.max(1.2,r*.035)});
+  const gr=r*.79;
+  setAttrs(glint,{d:'M '+(x-gr*.83)+' '+(y-gr*.55)+' Q '+(x-gr*.62)+' '+(y-gr*.94)+' '+(x-gr*.20)+' '+(y-gr*.98),'stroke-width':Math.max(1.7,r*.045)});
+  setAttrs(label,{x:x,y:y+r*.045});label.style.fontSize=r*1.34+'px';
   positionCheck(g);
  }
 }
 function draw(){
  numberScope.reset();DiegoAudio.stop();
- layer.replaceChildren();found=0;
+ layer.replaceChildren();found=0;scatterSeed=(Math.random()*4294967296)>>>0;
  const size=[6,9,12,16,28][Math.min(4,Math.floor(completedSheets/2))];
  const model=document.getElementById('model'),back=document.querySelector('.modelback');
  let digits=[];
@@ -271,11 +354,14 @@ function draw(){
  document.getElementById('celebration').classList.remove('show');
  model.textContent=target;
  back.style.fill=colorMode?digitColors[target]:'';
+ document.querySelector('.modelring').style.fill=colorMode?digitRims[target]:'#F2D6BD';
  document.getElementById('celebration').setAttribute('aria-label','Esercizio completato');
  digits.forEach(function(v){
   const g=node('g',{class:'number',role:'button',tabindex:0,'data-number':v,'aria-label':'Numero '+v,'aria-pressed':'false'},layer);
   const circle=node('circle',{cx:0,cy:0,r:1},g);
-  if(colorMode)circle.style.fill=digitColors[v];
+  if(colorMode){circle.style.fill=digitColors[v];circle.style.stroke=digitRims[v];}
+  node('circle',{class:'bubble-rim',cx:0,cy:0,r:1,'aria-hidden':'true'},g);
+  node('path',{class:'bubble-glint','aria-hidden':'true'},g);
   node('text',{class:'digit',x:0,y:0},g).textContent=v;
   g.addEventListener('click',()=>choose(g,v,0,0));
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(g,v,0,0)}});
