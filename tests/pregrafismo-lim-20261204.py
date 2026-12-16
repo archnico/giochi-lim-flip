@@ -226,6 +226,42 @@ try:
     var P=PregrafismoTest,S=P.state;
     P.openLevel(0,0);return P.marineStats().count===0&&P.marineStats().entries===0;
     """),"Cambio scheda: registro del pennello azzerato")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),C=document.getElementById('ink-canvas');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);P.openLevel(0,0);
+    var points=S.samples.slice(),id=6013,ctx=C.getContext('2d'),original=ctx.arc;
+    ctx.arc=function(){throw new Error('simulated bubble failure')};
+    try{
+      P.startGesture(pt(points[0]),id,'manual');
+      for(var i=1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+      P.endGesture(id);
+      return S.done&&P.marineStats().failed;
+    }finally{ctx.arc=original}
+    """),"Errore iniettato nel pennello: la validazione resta attiva")
+    result=js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),fail=[],count=0;
+    function pt(p){var q=B.createSVGPoint();q.x=p.x+20;q.y=p.y+18;
+      var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);
+    for(var ci=0;ci<P.chapters.length;ci++){
+      for(var li=0;li<P.chapters[ci].levels.length;li++){
+        P.openLevel(ci,li);count++;
+        for(var j=0;j<S.parts.length&&!S.done;j++){
+          var points=S.samples.slice(),id=8000+j;
+          if(!P.startGesture(pt(points[0]),id,'manual'))break;
+          for(var k=1;k<points.length&&S.down;k+=3)P.moveGesture(pt(points[k]),id);
+          if(S.down)P.moveGesture(pt(points[points.length-1]),id);
+          P.endGesture(id);
+          if(S.stroke!==j+1)break;
+        }
+        var stats=P.marineStats();
+        if(!S.done||stats.failed||stats.count>stats.limit)fail.push([ci,li,P.chapters[ci].levels[li][0]]);
+      }
+    }
+    return {count:count,fail:fail};
+    """)
+    check(result['fail']==[], "Tutti i %d esercizi in verso diretto con pennello marino: %s"%(result['count'],result['fail']))
     print("OK: regressioni Tizen touch superate",flush=True)
 finally:
     if session:
