@@ -190,6 +190,217 @@ try:
     P.endGesture(id);
     return !S.done&&S.parts[0].coveredCount<S.samples.length*.5;
     """),"Uno scarabocchio locale non completa il tracciato")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),C=document.getElementById('ink-canvas');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);P.openLevel(0,0);
+    var points=S.samples.slice(),id=6009,ctx=C.getContext('2d'),original=ctx.arc,stamps=[];
+    ctx.arc=function(x,y,r,b,e){if(b===0&&e===Math.PI*2)stamps.push([x,y,r]);return original.apply(this,arguments)};
+    try{
+      P.startGesture(pt(points[0]),id,'manual');
+      for(var i=1;i<Math.floor(points.length*.7)&&S.down;i++)P.moveGesture(pt(points[i]),id);
+      P.endGesture(id);
+    }finally{ctx.arc=original}
+    var above=0,below=0,radii={},gaps={},line=points[0].y;
+    for(var i=0;i<stamps.length;i++){
+      var p=stamps[i];if(Math.abs(p[1]-line)<p[2]+7)return false;
+      if(p[1]<line)above++;else below++;
+      radii[p[2].toFixed(2)]=true;
+      if(i)gaps[(p[0]-stamps[i-1][0]).toFixed(1)]=true;
+    }
+    return !S.done&&stamps.length>=5&&stamps.length===P.marineStats().count&&above>0&&below>0&&Object.keys(radii).length>=3&&Object.keys(gaps).length>=3;
+    """),"Bolle intere ai lati del gesto, dimensioni e intervalli vari; non coperte dall'inchiostro")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),C=document.getElementById('ink-canvas');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);P.openLevel(0,0);
+    var points=S.samples.slice(),id=6010;
+    P.startGesture(pt(points[0]),id,'manual');
+    for(var i=1;i<Math.floor(points.length*.5)&&S.down;i++)P.moveGesture(pt(points[i]),id);
+    P.endGesture(id);
+    var a=P.marineStats(),before=C.toDataURL();
+    P.redrawInk();var after=C.toDataURL();
+    return a.count>0&&a.count<=160&&a.entries>0&&!a.failed&&before===after&&!S.done;
+    """),"Pennello statico: bolle visibili e replay Canvas identico")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(false);P.openLevel(0,0);
+    var points=S.samples.slice().reverse(),id=6011;
+    P.startGesture(pt(points[0]),id,'manual');
+    for(var i=1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+    P.endGesture(id);
+    return S.done&&P.marineStats().count===0&&!P.marineStats().enabled;
+    """),"Fallback semplice: ricalco inverso senza bolle")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),C=document.getElementById('ink-canvas');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);P.openLevel(0,0);var a=S.samples[0],id=6012;
+    P.startGesture(pt(a),id,'manual');
+    for(var i=0;i<1000;i++)P.moveGesture(pt({x:a.x+(i%2)*30,y:a.y}),id);
+    P.endGesture(id);
+    var stats=P.marineStats(),before=C.toDataURL();P.redrawInk();
+    return stats.count<=160&&stats.entries>360&&!stats.failed&&!S.done&&before===C.toDataURL();
+    """),"Gesto lungo: replay oltre 360 punti, budget limitato, nessun falso successo")
+    check(js("""
+    var P=PregrafismoTest,S=P.state;
+    P.openLevel(0,0);return P.marineStats().count===0&&P.marineStats().entries===0;
+    """),"Cambio scheda: registro del pennello azzerato")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),C=document.getElementById('ink-canvas');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);P.openLevel(0,0);
+    var points=S.samples.slice(),id=6013,ctx=C.getContext('2d'),original=ctx.arc;
+    ctx.arc=function(){throw new Error('simulated bubble failure')};
+    try{
+      P.startGesture(pt(points[0]),id,'manual');
+      for(var i=1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+      P.endGesture(id);
+      return S.done&&P.marineStats().failed;
+    }finally{ctx.arc=original}
+    """),"Errore iniettato nel pennello: la validazione resta attiva")
+    result=js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),fail=[],count=0;
+    function pt(p){var q=B.createSVGPoint();q.x=p.x+20;q.y=p.y+18;
+      var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);
+    for(var ci=0;ci<P.chapters.length;ci++){
+      for(var li=0;li<P.chapters[ci].levels.length;li++){
+        P.openLevel(ci,li);count++;
+        for(var j=0;j<S.parts.length&&!S.done;j++){
+          var points=S.samples.slice(),id=8000+j;
+          if(!P.startGesture(pt(points[0]),id,'manual'))break;
+          for(var k=1;k<points.length&&S.down;k+=3)P.moveGesture(pt(points[k]),id);
+          if(S.down)P.moveGesture(pt(points[points.length-1]),id);
+          P.endGesture(id);
+          if(S.stroke!==j+1)break;
+        }
+        var stats=P.marineStats();
+        if(!S.done||stats.failed||stats.count>stats.limit)fail.push([ci,li,P.chapters[ci].levels[li][0]]);
+      }
+    }
+    return {count:count,fail:fail};
+    """)
+    check(result['fail']==[], "Tutti i %d esercizi in verso diretto con pennello marino: %s"%(result['count'],result['fail']))
+    result=js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),F=document.getElementById('trace-fx');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);P.openLevel(0,0);
+    var points=S.samples.slice(),id=9100,starts=P.fxStats().starts;
+    P.startGesture(pt(points[0]),id,'manual');
+    for(var i=1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+    P.endGesture(id);
+    var a=P.fxStats();
+    return {done:S.done,started:a.starts===starts+1,active:a.active,timer:a.timer,count:a.count,
+      width:F.width,height:F.height,overlay:document.getElementById('celebrate').hidden,pointer:getComputedStyle(F).pointerEvents};
+    """)
+    check(result['done'] and result['started'] and result['active'] and result['timer'] and 0<result['count']<=16 and 0<result['width']<=480 and 0<result['height']<=320 and result['overlay'] and result['pointer']=='none',"Premio locale, un ciclo, budget e nessuna sovrapposizione: "+str(result))
+    time.sleep(1.05)
+    check(js("""
+    var P=PregrafismoTest,F=document.getElementById('trace-fx'),a=P.fxStats();
+    return P.state.done&&!a.active&&!a.timer&&F.width===1&&F.height===1&&F.style.display==='none'&&a.frames<=24;
+    """),"Fine premio entro il budget, canvas rilasciato, scheda ancora visibile")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    function finish(id){
+      P.openLevel(0,0);var points=S.samples.slice();
+      P.startGesture(pt(points[0]),id,'manual');
+      for(var i=1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+      P.endGesture(id);return P.fxStats().active;
+    }
+    if(!finish(9101))return false;
+    P.openLevel(0,0);if(P.fxStats().active||P.fxStats().timer)return false;
+    if(!finish(9102))return false;
+    window.dispatchEvent(new Event('resize'));if(P.fxStats().active||P.fxStats().timer)return false;
+    if(!finish(9103))return false;
+    P.chapterMenu();if(P.fxStats().active||P.fxStats().timer)return false;
+    return document.getElementById('trace-fx').style.display==='none';
+    """),"Riprova, resize e menu cancellano gli effetti senza timer orfani")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(false);P.openLevel(0,0);var points=S.samples.slice(),id=9104,starts=P.fxStats().starts;
+    P.startGesture(pt(points[0]),id,'manual');
+    for(var i=1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+    P.endGesture(id);
+    return S.done&&!P.fxStats().active&&P.fxStats().starts===starts;
+    """),"Modalità semplice: successo senza animazione")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),F=document.getElementById('trace-fx');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);P.openLevel(0,0);var points=S.samples.slice(),id=9105,original=F.getContext;
+    F.getContext=function(){throw new Error('simulated FX failure')};
+    try{
+      P.startGesture(pt(points[0]),id,'manual');
+      for(var i=1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+      P.endGesture(id);
+      return S.done&&P.fxStats().disabled&&!P.fxStats().active&&!P.fxStats().timer&&F.width===1;
+    }finally{F.getContext=original}
+    """),"Guasto del Canvas premio: esercizio completato e fallback permanente per la sessione")
+    # Static scenery is fitted against *all* sampled model strokes, not the current stroke.
+    result=js("""
+    var P=PregrafismoTest,B=document.getElementById('board'),L=document.getElementById('marine-scenery');
+    var fail=[],visible=0,variants={},dense=0,count=0;
+    for(var ci=0;ci<P.chapters.length;ci++)for(var li=0;li<P.chapters[ci].levels.length;li++){
+      if(P.chapters[ci].id==='diego')continue;
+      P.openLevel(ci,li);count++;
+      variants[document.getElementById('play').getAttribute('data-seascape')]=true;
+      var m=B.getScreenCTM(),pad=Math.max(32,42*Math.max(Math.abs(m.a),Math.abs(m.d)));
+      var pics=L.getElementsByTagName('img'),n=0;
+      for(var i=0;i<pics.length;i++){
+        var c=getComputedStyle(pics[i]),r=pics[i].getBoundingClientRect();
+        if(c.visibility!=='visible'||c.display==='none')continue;
+        n++;visible++;
+        if(c.pointerEvents!=='none'||!r.width||!r.height)fail.push([ci,li,'paint']);
+        P.state.parts.forEach(function(part){part.samples.forEach(function(p){
+          var x=m.a*p.x+m.c*p.y+m.e,y=m.b*p.x+m.d*p.y+m.f;
+          if(x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad)
+            fail.push([ci,li,'overlap',pics[i].className]);
+        })});
+      }
+      if(n<5)dense++;
+    }
+    return {count:count,fail:fail,visible:visible,dense:dense,variants:Object.keys(variants)};
+    """)
+    check(result['count']==132 and result['fail']==[] and result['visible']>132 and result['dense']>0 and len(result['variants'])==3,
+          "Tre fondali: nessuna illustrazione nella zona del tracciato: "+str(result))
+    check(js("""
+    var P=PregrafismoTest,L=document.getElementById('marine-scenery');
+    P.openLevel(0,0);
+    var zoom=document.getElementById('zoom-readout'),meter=document.querySelector('.meter');
+    if(getComputedStyle(zoom).display!=='none'||meter.getBoundingClientRect().width<80)return false;
+    P.zoomBoard(.2);
+    if(getComputedStyle(zoom).display==='none')return false;
+    var pics=L.getElementsByTagName('img');
+    for(var i=0;i<pics.length;i++)if(getComputedStyle(pics[i]).visibility==='visible')return false;
+    P.zoomBoard(-.2);
+    if(getComputedStyle(zoom).display!=='none')return false;
+    var visible=0;for(var i=0;i<pics.length;i++)if(getComputedStyle(pics[i]).visibility==='visible')visible++;
+    if(!visible)return false;
+    var n=0;while(P.chapters[n].id!=='diego')n++;P.openLevel(n,0);
+    for(var i=0;i<pics.length;i++)if(pics[i].style.visibility!=='')return false;
+    return document.getElementById('play').classList.contains('diego-name');
+    """),"Zoom libera il gesto; tornando al nome non restano illustrazioni nascoste")
+    wd("POST",f"/session/{session}/window/rect",{"width":470,"height":850})
+    time.sleep(.2)
+    result=js("""
+    var P=PregrafismoTest,L=document.getElementById('marine-scenery'),B=document.getElementById('board');
+    P.openLevel(0,0);
+    var m=B.getScreenCTM(),pad=Math.max(32,42*Math.max(Math.abs(m.a),Math.abs(m.d)));
+    var pics=L.getElementsByTagName('img'),n=0,fail=0;
+    for(var i=0;i<pics.length;i++){
+      var c=getComputedStyle(pics[i]),r=pics[i].getBoundingClientRect();
+      if(c.visibility!=='visible'||c.display==='none')continue;
+      n++;
+      P.state.parts.forEach(function(part){part.samples.forEach(function(p){
+        var x=m.a*p.x+m.c*p.y+m.e,y=m.b*p.x+m.d*p.y+m.f;
+        if(x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad)fail++;
+      })});
+    }
+    return {visible:n,fail:fail,portrait:innerHeight>innerWidth};
+    """)
+    check(result['visible']>0 and result['fail']==0 and result['portrait'],"Fondale in verticale: "+str(result))
     print("OK: regressioni Tizen touch superate",flush=True)
 finally:
     if session:
