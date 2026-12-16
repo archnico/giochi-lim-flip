@@ -72,14 +72,27 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #play .board-wrap{box-shadow:none!important}
 }
 /* Capitolo Diego: carta marina e tratti centrali. */
-html[data-diego-page=pregrafismo] #play.diego-name .board-wrap{background-color:#D7E8DE!important;background-image:url('assets/diegoland/menu-canonico-v2/acqua.png'),url('assets/diegoland/menu-canonico-v2/same.png'),radial-gradient(circle at 50% 45%,#FFF9EC 0%,#E5F0E7 54%,#B4CDC2 100%)!important;background-position:left 2% bottom 3%,right 2% top 3%,center!important;background-size:12% auto,10% auto,cover!important;background-repeat:no-repeat!important}
+/* Fondale di carta ritagliata: composizione statica, solo nel capitolo Diego. */
+html[data-diego-page=pregrafismo] #play.diego-name .board-wrap{background:#D2E3DE!important;border-color:#86B9B7;border-radius:22px}
+#play.diego-name .name-seascape{display:block;position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:0}
+.name-seascape{display:none}
+.name-seascape .sea-landscape{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.name-seascape img{position:absolute;display:block;width:auto;height:16%;max-width:22%;object-fit:contain;pointer-events:none}
+.name-seascape .sea-sub{top:1%;left:5%;height:17%}
+.name-seascape .sea-fish{top:2%;right:5%;height:15%}
+.name-seascape .sea-kelp{bottom:0;left:1%;height:19%}
+.name-seascape .sea-octopus{bottom:0;left:14%;height:15%}
+.name-seascape .sea-shell{bottom:1%;right:16%;height:11%}
+.name-seascape .sea-coral{bottom:0;right:1%;height:19%}
+#play.diego-name .board-wrap:before{display:none!important}
+@media(max-width:720px) and (orientation:portrait){.name-seascape img{height:13%;max-width:28%}.name-seascape .sea-sub,.name-seascape .sea-fish{top:5%;height:16%}.name-seascape .sea-kelp,.name-seascape .sea-coral{height:18%}.name-seascape .sea-octopus{height:13%;left:20%}.name-seascape .sea-shell{right:21%;height:10%}}
 html[data-diego-page=pregrafismo] #play.diego-name #board{background:transparent!important}
 #play.diego-name #tracks .track-bed{opacity:0!important}
 #play.diego-name #tracks .model-path{stroke:#12354E;stroke-width:11;stroke-dasharray:10 17}
 #play.diego-name #tracks .progress-path{stroke:#0093A5;stroke-width:13}
 #play.diego-name .illustration-wing{display:none!important}
 #play.diego-name #message{top:5px}
-@media(max-width:720px){html[data-diego-page=pregrafismo] #play.diego-name .board-wrap{background-size:17% auto,15% auto,cover!important}}
+
 </style></head>
 <body>
 <div id="app">
@@ -106,6 +119,30 @@ html[data-diego-page=pregrafismo] #play.diego-name #board{background:transparent
   <div id="play" hidden>
     <div class="hud"><div><h1 id="ex-title"></h1><p id="ex-subtitle" aria-label="Parti dalla freccia e raggiungi il cerchio"><span class="pg-visual-instruction pg-small-cue"><img src="assets/diegoland/ui/tocco.png" alt="" draggable="false"><span aria-hidden="true">→</span><span class="pg-arrival-circle" aria-hidden="true"></span></span></p></div><div class="hud-right"><span class="counter" id="ex-counter"></span><span id="mastery-stars" hidden aria-label="Allenamento cinque stelle"></span><div class="meter" aria-label="Avanzamento del disegno"><span id="trace-progress"></span></div></div></div>
     <div class="board-wrap">
+      <div class="name-seascape" aria-hidden="true">
+        <svg class="sea-landscape" viewBox="0 0 1000 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="name-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83C9CE"/><stop offset=".23" stop-color="#D2E3DE"/><stop offset=".48" stop-color="#EDF2DF"/><stop offset=".72" stop-color="#D2E3DE"/><stop offset="1" stop-color="#73B9B7"/></linearGradient>
+            <radialGradient id="name-light"><stop offset="0" stop-color="#FFF9EC" stop-opacity=".85"/><stop offset="1" stop-color="#FFF9EC" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="1000" height="500" fill="url(#name-water)"/>
+          <ellipse cx="500" cy="248" rx="480" ry="180" fill="url(#name-light)"/>
+          <path d="M0 0H1000V36Q900 53 790 29T580 32T370 29T160 37T0 28Z" fill="#489EA7" opacity=".65"/>
+          <path d="M0 17Q100 43 210 18T430 21T650 18T850 24T1000 15V0H0Z" fill="#D9F0E7" opacity=".85"/>
+          <g fill="#FFF9EC" opacity=".2"><path d="M240 0H295L460 400H365Z"/><path d="M400 0H427L533 392H477Z"/><path d="M625 0H650L615 392H567Z"/></g>
+          <path d="M0 449Q145 424 300 455T610 450T1000 440V500H0Z" fill="#B4CDC2"/>
+          <path d="M0 470Q160 443 310 469T620 465T1000 460V500H0Z" fill="#F2E3C5"/>
+          <path d="M0 488Q155 469 320 487T635 480T1000 480V500H0Z" fill="#E8CA99" opacity=".65"/>
+          <g fill="none" stroke="#FFF9EC" stroke-width="2.5" opacity=".75"><circle cx="203" cy="42" r="8"/><circle cx="220" cy="25" r="4"/><circle cx="805" cy="57" r="9"/><circle cx="791" cy="38" r="5"/><circle cx="36" cy="346" r="8"/><circle cx="50" cy="321" r="4"/><circle cx="963" cy="346" r="10"/><circle cx="950" cy="319" r="5"/><circle cx="271" cy="435" r="6"/><circle cx="720" cy="430" r="7"/></g>
+          <g fill="#B69871" opacity=".45"><ellipse cx="342" cy="484" rx="6" ry="2"/><ellipse cx="399" cy="475" rx="3" ry="2"/><ellipse cx="547" cy="488" rx="7" ry="3"/><ellipse cx="675" cy="479" rx="5" ry="2"/></g>
+        </svg>
+        <img class="sea-sub" src="assets/diegoland/menu-canonico-v2/acqua.png" alt="" draggable="false">
+        <img class="sea-fish" src="assets/diegoland/menu-canonico-v2/same.png" alt="" draggable="false">
+        <img class="sea-kelp" src="assets/diegoland/carta-v1/vettori/alghe.png" alt="" draggable="false">
+        <img class="sea-octopus" src="assets/diegoland/carta-v1/vettori/polpo.png" alt="" draggable="false">
+        <img class="sea-shell" src="assets/diegoland/carta-v1/vettori/conchiglia.png" alt="" draggable="false">
+        <img class="sea-coral" src="assets/diegoland/carta-v1/vettori/corallo.png" alt="" draggable="false">
+      </div>
       <div class="illustration-wing left-wing" aria-hidden="true"><svg id="scene-side-left" viewBox="0 0 220 500"></svg></div>
       <div class="illustration-wing right-wing" aria-hidden="true"><svg id="scene-side-right" viewBox="0 0 220 500"></svg></div>
       <svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Percorso da seguire con un dito">
