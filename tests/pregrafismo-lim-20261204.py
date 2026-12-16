@@ -347,10 +347,15 @@ try:
           "Tre fondali: nessuna illustrazione nella zona del tracciato: "+str(result))
     check(js("""
     var P=PregrafismoTest,L=document.getElementById('marine-scenery');
-    P.openLevel(0,0);P.zoomBoard(.2);
+    P.openLevel(0,0);
+    var zoom=document.getElementById('zoom-readout'),meter=document.querySelector('.meter');
+    if(getComputedStyle(zoom).display!=='none'||meter.getBoundingClientRect().width<80)return false;
+    P.zoomBoard(.2);
+    if(getComputedStyle(zoom).display==='none')return false;
     var pics=L.getElementsByTagName('img');
     for(var i=0;i<pics.length;i++)if(getComputedStyle(pics[i]).visibility==='visible')return false;
     P.zoomBoard(-.2);
+    if(getComputedStyle(zoom).display!=='none')return false;
     var visible=0;for(var i=0;i<pics.length;i++)if(getComputedStyle(pics[i]).visibility==='visible')visible++;
     if(!visible)return false;
     var n=0;while(P.chapters[n].id!=='diego')n++;P.openLevel(n,0);
