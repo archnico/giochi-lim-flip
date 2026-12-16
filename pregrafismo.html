@@ -120,11 +120,18 @@ html[data-diego-page=pregrafismo] #play.marine-stage .board-wrap{
 #play.marine-stage[data-seascape=lagoon] .sea-octopus{display:none!important}
 #play.marine-stage[data-seascape=lagoon] .sea-sub{left:8%;top:5%;height:23%}
 #play.marine-stage[data-seascape=lagoon] .sea-shell{right:17%;height:16%}
+#play.marine-stage .hud{min-height:20px!important;padding:0!important;justify-content:center}
+#play.marine-stage .hud>div:first-child{display:none}
+#play.marine-stage .hud-right{width:26%;min-width:80px;max-width:250px;gap:4px}
+#play.marine-stage .meter{width:100%;height:9px;min-width:0;background:#234E5C;border:1px solid #86B9B7}
+#play.marine-stage #trace-progress{background:#E6BD60;transition:none!important}
 #play.marine-stage .hud .counter{box-shadow:none;border-color:#E9C56D}
+#play.marine-stage:not(.marine-zoom) #zoom-readout{display:none!important}
 #play.marine-stage #message{background:#FFF9EC;border-color:#B4CDC2;box-shadow:none}
 #play.marine-stage #message[data-result=ok]{background:#FFEFAE;border-color:#E6BD60;color:#12354E}
 @media(max-width:720px) and (orientation:portrait){
  #play.marine-stage .board-wrap{border-radius:16px}
+ #play.marine-stage .sea-air-bubbles{display:none}
  #play.marine-stage .name-seascape img{width:30%;max-width:34%}
  #play.marine-stage .sea-sub{top:4%;left:4%;height:17%}
  #play.marine-stage .sea-fish{top:8%;right:4%;height:14%}
@@ -173,7 +180,7 @@ html[data-diego-page=pregrafismo] #play.marine-stage .board-wrap{
           <path d="M0 449Q145 424 300 455T610 450T1000 440V500H0Z" fill="#B4CDC2"/>
           <path d="M0 470Q160 443 310 469T620 465T1000 460V500H0Z" fill="#F2E3C5"/>
           <path d="M0 488Q155 469 320 487T635 480T1000 480V500H0Z" fill="#E8CA99" opacity=".65"/>
-          <g fill="none" stroke="#FFF9EC" stroke-width="2.5" opacity=".75"><circle cx="203" cy="42" r="8"/><circle cx="220" cy="25" r="4"/><circle cx="805" cy="57" r="9"/><circle cx="791" cy="38" r="5"/><circle cx="36" cy="346" r="8"/><circle cx="50" cy="321" r="4"/><circle cx="963" cy="346" r="10"/><circle cx="950" cy="319" r="5"/><circle cx="271" cy="435" r="6"/><circle cx="720" cy="430" r="7"/></g>
+          <g class="sea-air-bubbles" fill="none" stroke="#FFF9EC" stroke-width="2.5" opacity=".75"><circle cx="203" cy="42" r="8"/><circle cx="220" cy="25" r="4"/><circle cx="805" cy="57" r="9"/><circle cx="791" cy="38" r="5"/><circle cx="36" cy="346" r="8"/><circle cx="50" cy="321" r="4"/><circle cx="963" cy="346" r="10"/><circle cx="950" cy="319" r="5"/><circle cx="271" cy="435" r="6"/><circle cx="720" cy="430" r="7"/></g>
           <g fill="#B69871" opacity=".45"><ellipse cx="342" cy="484" rx="6" ry="2"/><ellipse cx="399" cy="475" rx="3" ry="2"/><ellipse cx="547" cy="488" rx="7" ry="3"/><ellipse cx="675" cy="479" rx="5" ry="2"/></g>
         </svg>
         <img class="sea-sub" src="assets/diegoland/menu-canonico-v2/acqua.png" alt="" draggable="false">
@@ -606,6 +613,7 @@ function openLevel(ci,li,repeat){state.session++;clearTimers();save();if(window.
  play.classList.toggle('diego-name',chapters[ci].id==='diego');
  state.level=(li+chapters[ci].levels.length)%chapters[ci].levels.length;
  play.classList.toggle('marine-stage',!state.decorated&&chapters[ci].id!=='diego');
+ play.classList.remove('marine-zoom');
  play.setAttribute('data-seascape',['cove','reef','lagoon'][(ci+state.level)%3]);
  state.routeIndex=pathIndex(ci,state.level);
  if(!repeat)state.masteryStep=0;
@@ -869,6 +877,7 @@ function zoomBoard(delta){stopFx();
  var base=state.baseView||{x:0,y:0,w:1000,h:600};
  var old=board.viewBox.baseVal,cx=old.x+old.width/2,cy=old.y+old.height/2;
  state.zoom=Math.max(1,Math.min(2,Math.round((state.zoom+delta)*100)/100));
+ play.classList.toggle('marine-zoom',state.zoom>1);
  var w=base.w/state.zoom,h=base.h/state.zoom;
  var x=Math.max(base.x,Math.min(base.x+base.w-w,cx-w/2));
  var y=Math.max(base.y,Math.min(base.y+base.h-h,cy-h/2));
