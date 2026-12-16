@@ -194,6 +194,26 @@ try:
     var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),C=document.getElementById('ink-canvas');
     function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
     P.setMarine(true);P.openLevel(0,0);
+    var points=S.samples.slice(),id=6009,ctx=C.getContext('2d'),original=ctx.arc,stamps=[];
+    ctx.arc=function(x,y,r,b,e){if(b===0&&e===Math.PI*2)stamps.push([x,y,r]);return original.apply(this,arguments)};
+    try{
+      P.startGesture(pt(points[0]),id,'manual');
+      for(var i=1;i<Math.floor(points.length*.7)&&S.down;i++)P.moveGesture(pt(points[i]),id);
+      P.endGesture(id);
+    }finally{ctx.arc=original}
+    var above=0,below=0,radii={},gaps={},line=points[0].y;
+    for(var i=0;i<stamps.length;i++){
+      var p=stamps[i];if(Math.abs(p[1]-line)<p[2]+7)return false;
+      if(p[1]<line)above++;else below++;
+      radii[p[2].toFixed(2)]=true;
+      if(i)gaps[(p[0]-stamps[i-1][0]).toFixed(1)]=true;
+    }
+    return !S.done&&stamps.length>=5&&stamps.length===P.marineStats().count&&above>0&&below>0&&Object.keys(radii).length>=3&&Object.keys(gaps).length>=3;
+    """),"Bolle intere ai lati del gesto, dimensioni e intervalli vari; non coperte dall'inchiostro")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),C=document.getElementById('ink-canvas');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);P.openLevel(0,0);
     var points=S.samples.slice(),id=6010;
     P.startGesture(pt(points[0]),id,'manual');
     for(var i=1;i<Math.floor(points.length*.5)&&S.down;i++)P.moveGesture(pt(points[i]),id);
