@@ -190,6 +190,42 @@ try:
     P.endGesture(id);
     return !S.done&&S.parts[0].coveredCount<S.samples.length*.5;
     """),"Uno scarabocchio locale non completa il tracciato")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),C=document.getElementById('ink-canvas');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);P.openLevel(0,0);
+    var points=S.samples.slice(),id=6010;
+    P.startGesture(pt(points[0]),id,'manual');
+    for(var i=1;i<Math.floor(points.length*.5)&&S.down;i++)P.moveGesture(pt(points[i]),id);
+    P.endGesture(id);
+    var a=P.marineStats(),before=C.toDataURL();
+    P.redrawInk();var after=C.toDataURL();
+    return a.count>0&&a.count<=160&&a.entries>0&&!a.failed&&before===after&&!S.done;
+    """),"Pennello statico: bolle visibili e replay Canvas identico")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(false);P.openLevel(0,0);
+    var points=S.samples.slice().reverse(),id=6011;
+    P.startGesture(pt(points[0]),id,'manual');
+    for(var i=1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+    P.endGesture(id);
+    return S.done&&P.marineStats().count===0&&!P.marineStats().enabled;
+    """),"Fallback semplice: ricalco inverso senza bolle")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),C=document.getElementById('ink-canvas');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);P.openLevel(0,0);var a=S.samples[0],id=6012;
+    P.startGesture(pt(a),id,'manual');
+    for(var i=0;i<1000;i++)P.moveGesture(pt({x:a.x+(i%2)*30,y:a.y}),id);
+    P.endGesture(id);
+    var stats=P.marineStats(),before=C.toDataURL();P.redrawInk();
+    return stats.count<=160&&stats.entries>360&&!stats.failed&&!S.done&&before===C.toDataURL();
+    """),"Gesto lungo: replay oltre 360 punti, budget limitato, nessun falso successo")
+    check(js("""
+    var P=PregrafismoTest,S=P.state;
+    P.openLevel(0,0);return P.marineStats().count===0&&P.marineStats().entries===0;
+    """),"Cambio scheda: registro del pennello azzerato")
     print("OK: regressioni Tizen touch superate",flush=True)
 finally:
     if session:

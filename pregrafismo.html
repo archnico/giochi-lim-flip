@@ -178,6 +178,7 @@ html[data-diego-page=pregrafismo] #play.diego-name #board{background:transparent
       <button id="mastery" type="button" class="btn" aria-pressed="false">5 STELLE</button>
       <button id="report" type="button" class="btn">▤ PROGRESSI</button>
       <button id="decor" type="button" class="btn" aria-pressed="false">SCENARI</button>
+      <button id="brushMode" type="button" class="btn" aria-pressed="true" aria-label="Pennello marino">MARINO</button>
       <button id="zoomOut" type="button" class="btn">−</button>
       <button id="zoomIn" type="button" class="btn">+</button>
     </div>
@@ -315,6 +316,55 @@ var sessionTimers=[],demoTimer=0,progress={},traceRenderTimer=0,masteryProgress=
 // Nessuna ricostruzione del percorso SVG crescente ad ogni frame sulla Flip.
 var inkCanvas=document.getElementById('ink-canvas');
 var inkCtx=inkCanvas&&inkCanvas.getContext?inkCanvas.getContext('2d'):null;
+// Preview: optional static decoration. Validation does not read any of these fields.
+var marineEnabled=true,marineFailed=false,marineGap=0,marineLog=[],marineCount=0;
+var MARINE_MAX=160,MARINE_EVENT_MAX=8,MARINE_LOG_MAX=8192;
+try{marineEnabled=localStorage.getItem('diego-brush-marine-v1')!=='false'}catch(ignore){}
+function resetMarine(){marineFailed=false;marineGap=0;marineLog=[];marineCount=0}
+function brushLabel(){
+ var b=document.getElementById('brushMode');b.textContent=marineEnabled?'MARINO':'SEMPLICE';
+ b.setAttribute('aria-pressed',String(marineEnabled));
+}
+function setMarine(enabled){
+ marineEnabled=!!enabled;marineGap=0;
+ try{localStorage.setItem('diego-brush-marine-v1',String(marineEnabled))}catch(ignore){}
+ brushLabel();if(state.chapter>=0)syncInkCanvas(true);
+}
+document.getElementById('brushMode').onclick=function(){setMarine(!marineEnabled)};
+brushLabel();
+function marineStats(){return{enabled:marineEnabled,failed:marineFailed,count:marineCount,
+ entries:marineLog?marineLog.length:-1,limit:MARINE_MAX,logLimit:MARINE_LOG_MAX}}
+function paintBubble(p){
+ if(!marineEnabled||marineFailed)return;
+ var saved=false;
+ try{
+  inkCtx.save();saved=true;
+  inkCtx.lineWidth=Math.max(.5,p[2]*.15);inkCtx.strokeStyle='#287E91';inkCtx.fillStyle='#B4E6E8';
+  inkCtx.beginPath();inkCtx.arc(p[0],p[1],p[2],0,Math.PI*2);inkCtx.fill();inkCtx.stroke();
+  inkCtx.fillStyle='#FFF9EC';inkCtx.beginPath();inkCtx.arc(p[0]-p[2]*.30,p[1]-p[2]*.32,p[2]*.23,0,Math.PI*2);inkCtx.fill();
+ }catch(ignore){marineFailed=true}
+ finally{if(saved){try{inkCtx.restore()}catch(ignore){marineFailed=true}}}
+}
+function paintLine(a,b){
+ inkCtx.beginPath();inkCtx.moveTo(a.x,a.y);inkCtx.lineTo(b.x,b.y);inkCtx.stroke();
+}
+function addBubbles(a,b,entry){
+ if(!marineEnabled||marineFailed||marineCount>=MARINE_MAX||!state.down)return;
+ var dx=b.x-a.x,dy=b.y-a.y,len=Math.sqrt(dx*dx+dy*dy);
+ if(!isFinite(len)||len<1)return;
+ var unit=Math.max(.15,state.unitPerPixel||1),spacing=Math.max(15,28*unit);
+ var radius=Math.max(7,Math.min(15,6*unit)),at=marineGap||spacing,attempts=0;
+ while(at<=len&&attempts<MARINE_EVENT_MAX&&marineCount<MARINE_MAX){
+  attempts++;
+  var x=a.x+dx*at/len,y=a.y+dy*at/len;
+  if(nearestDistance2({x:x,y:y},state.samples)<=state.tolerance2){
+   var p=[x,y,radius];entry.bubbles.push(p);marineCount++;paintBubble(p);
+  }
+  at+=spacing;if(marineFailed)break;
+ }
+ // Sparse events never create an animation backlog.
+ marineGap=at>len?at-len:spacing;
+}
 function inkMatrix(){
  if(!inkCtx)return false;
  var m=board.getScreenCTM(),r=inkCanvas.getBoundingClientRect();
@@ -327,7 +377,15 @@ function inkMatrix(){
 }
 function inkSegment(a,b){
  if(!inkCtx||!a||!b)return;
- inkCtx.beginPath();inkCtx.moveTo(a.x,a.y);inkCtx.lineTo(b.x,b.y);inkCtx.stroke();
+ paintLine(a,b);
+ if(!marineLog)return;
+ if(marineLog.length>=MARINE_LOG_MAX){
+  // Extreme input: retain the ordinary baseline renderer, not an unbounded log.
+  marineFailed=true;marineLog=null;return;
+ }
+ var entry={a:[a.x,a.y],b:[b.x,b.y],bubbles:[]};
+ marineLog.push(entry);
+ try{addBubbles(a,b,entry)}catch(ignore){marineFailed=true}
 }
 function syncInkCanvas(redraw){
  if(!inkCtx)return;
@@ -341,6 +399,13 @@ function syncInkCanvas(redraw){
  if(!changed&&!redraw)return;
  inkCtx.setTransform(1,0,0,1,0,0);inkCtx.clearRect(0,0,w,h);
  if(!inkMatrix())return;
+ if(marineLog){
+  marineLog.forEach(function(e){
+   paintLine({x:e.a[0],y:e.a[1]},{x:e.b[0],y:e.b[1]});
+   if(marineEnabled&&!marineFailed)e.bubbles.forEach(paintBubble);
+  });
+  return;
+ }
  state.strokeCaptures.forEach(function(points){
   if(!points||!points.length)return;
   inkCtx.beginPath();inkCtx.moveTo(points[0][0],points[0][1]);
@@ -421,7 +486,7 @@ function openLevel(ci,li,repeat){state.session++;clearTimers();save();if(window.
  state.routeIndex=pathIndex(ci,state.level);
  if(!repeat)state.masteryStep=0;
  state.stroke=0;state.index=0;state.down=false;state.id=null;state.source=null;state.done=false;
- state.startedAt=Date.now();state.errors=0;state.strokeCaptures=[];
+ state.startedAt=Date.now();state.errors=0;state.strokeCaptures=[];resetMarine();
  celebrate.hidden=true;menu.hidden=true;play.hidden=false;labelButtons();state.zoom=1;draw();
  document.getElementById('zoom-readout').textContent='100%';
  document.getElementById('trace-progress').style.width='0%';setMessage('SEGUI');}
@@ -502,7 +567,7 @@ function startGesture(ev,id,source){if(state.chapter<0||state.done||state.down)r
  state.tolerance2=state.tolerance*state.tolerance;
  if(nearestDistance2(pt,state.samples)>state.tolerance2){setMessage('RICALCA');return false}
  stopDemo();state.down=true;state.id=id;state.source=source||'manual';state.inputLast=pt;
- state.brushLast=pt;state.strokeCaptures.push([[Math.round(pt.x),Math.round(pt.y)]]);
+ state.brushLast=pt;marineGap=0;state.strokeCaptures.push([[Math.round(pt.x),Math.round(pt.y)]]);
  syncInkCanvas(false);if(inkCtx){inkSegment(pt,{x:pt.x+.1,y:pt.y+.1})}
  renderTrace();return true;
 }
@@ -568,7 +633,7 @@ function moveGesture(ev,id){
  var pt=mapEvent(ev),last=state.inputLast||pt;
  if(!isFinite(pt.x)||!isFinite(pt.y))return;
  var dx=pt.x-last.x,dy=pt.y-last.y,dd=Math.sqrt(dx*dx+dy*dy);
- if(dd>560){state.inputLast=pt;state.brushLast=null;return}
+ if(dd>560){state.inputLast=pt;state.brushLast=null;marineGap=0;return}
  // Disegna subito il tratto reale, una sola operazione canvas per evento.
  var capture=state.strokeCaptures[state.strokeCaptures.length-1];
  if(!state.brushLast||dist(pt,state.brushLast)>1){
@@ -808,7 +873,7 @@ while(firstRoute<initialRoute.length-1){
  firstRoute++;
 }
 openAt(firstRoute);
-window.PregrafismoTest={chapters:chapters,state:state,learningPath:learningPath,letterPath:letterPath,numberPath:numberPath,writingPath:writingPath,openAt:openAt,openLevel:openLevel,nextLevel:nextLevel,previousLevel:previousLevel,chapterMenu:chapterMenu,startGesture:startGesture,moveGesture:moveGesture,endGesture:endGesture,mapEvent:mapEvent,zoomBoard:zoomBoard,panBoard:panBoard};
+window.PregrafismoTest={chapters:chapters,state:state,learningPath:learningPath,letterPath:letterPath,numberPath:numberPath,writingPath:writingPath,openAt:openAt,openLevel:openLevel,nextLevel:nextLevel,previousLevel:previousLevel,chapterMenu:chapterMenu,startGesture:startGesture,moveGesture:moveGesture,endGesture:endGesture,mapEvent:mapEvent,zoomBoard:zoomBoard,panBoard:panBoard,marineStats:marineStats,setMarine:setMarine,redrawInk:function(){syncInkCanvas(true)}};
 })();
 </script>
 </body>
