@@ -71,6 +71,15 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #play .illustration-wing{pointer-events:none}
 #play .board-wrap{box-shadow:none!important}
 }
+/* Capitolo Diego: carta marina e tratti centrali. */
+html[data-diego-page=pregrafismo] #play.diego-name .board-wrap{background-color:#D7E8DE!important;background-image:url('assets/diegoland/menu-canonico-v2/acqua.png'),url('assets/diegoland/menu-canonico-v2/same.png'),radial-gradient(circle at 50% 45%,#FFF9EC 0%,#E5F0E7 54%,#B4CDC2 100%)!important;background-position:left 2% bottom 3%,right 2% top 3%,center!important;background-size:12% auto,10% auto,cover!important;background-repeat:no-repeat!important}
+html[data-diego-page=pregrafismo] #play.diego-name #board{background:transparent!important}
+#play.diego-name #tracks .track-bed{opacity:0!important}
+#play.diego-name #tracks .model-path{stroke:#12354E;stroke-width:11;stroke-dasharray:10 17}
+#play.diego-name #tracks .progress-path{stroke:#0093A5;stroke-width:13}
+#play.diego-name .illustration-wing{display:none!important}
+#play.diego-name #message{top:5px}
+@media(max-width:720px){html[data-diego-page=pregrafismo] #play.diego-name .board-wrap{background-size:17% auto,15% auto,cover!important}}
 </style></head>
 <body>
 <div id="app">
@@ -90,6 +99,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
       <button id="deckExtra" type="button" class="deck-tab" aria-pressed="false">PERCORSI · 56</button>
       <button id="deckNuovi" type="button" class="deck-tab" aria-pressed="false">DISEGNI · 8</button>
       <button id="deckScrivi" type="button" class="deck-tab" aria-pressed="false">SCRIVI · ABC 123</button>
+      <button id="deckDiego" type="button" class="deck-tab" aria-pressed="false">DIEGO</button>
     </div>
     <div id="chapters" class="chapters"></div>
   </div>
@@ -221,6 +231,9 @@ var chapters=[
 ];
 if(!window.PregrafismoPCChapters||window.PregrafismoPCChapters.length!==4)throw new Error('Percorsi PC mancanti');
 chapters=window.PregrafismoPCChapters.concat(chapters,window.PregrafismoNuoviChapters||[]);
+chapters.push({id:'diego',kind:'diego',title:'Diego',detail:'Ripassa il tuo nome',levels:[
+ ['DIEGO',['M90 160 L90 440','M90 160 C275 160 275 440 90 440','M310 160 L310 440','M390 160 L390 440','M390 160 L510 160','M390 300 L490 300','M390 440 L510 440','M720 200 C690 140 555 140 555 300 C555 465 720 470 720 330 L655 330','M850 160 C940 160 940 440 850 440 C760 440 760 160 850 160']]
+]});
 var state={deck:'pc',chapter:-1,level:0,stroke:0,parts:[],samples:[],index:0,down:false,id:null,lastTouch:0,done:false,easy:true,mode:0,mastery:false,masteryStep:0,decorated:false,session:0,zoom:1,source:null,inputLast:null,activeBrush:null,brushLast:null,brushD:'',strokeCaptures:[],errors:0,startedAt:0};
 // Percorsi motori separati da lettere e cifre; avanzamento continuo in ciascuna raccolta.
  // Le fasce sono cognitive (retta, diagonale, angolo, curva, onda, anello,
@@ -228,7 +241,7 @@ var state={deck:'pc',chapter:-1,level:0,stroke:0,parts:[],samples:[],index:0,dow
  // A parita' di fascia prima meno tratti e meno cambi di direzione.
 function lessonGrade(ci,li){
  var c=chapters[ci],id=c.id,paths=c.levels[li][1];
- var band={ 'pc-prime':0,'rette':0,'diagonali':1,'segni':2,
+ var band={ 'diego':8,'pc-prime':0,'rette':0,'diagonali':1,'segni':2,
    'pc-curve':3,'curve':3,'onde':4,'pc-forme':5,'cerchi':5,
    'acqua':6,'pc-avventura':6,'prime-lettere':7,'altre-lettere':8,
    'mare-disegni':9}[id];
@@ -242,16 +255,17 @@ function lessonGrade(ci,li){
  return band*100+Math.min(75,Math.max(0,paths.length-1)*12+turns*3);
 }
 var writingEntry=/(?:^|[?&])raccolta=scrivi(?:&|$)/.test(window.location.search);
-var learningPath=[],letterPath=[],numberPath=[];
+var diegoEntry=/(?:^|[?&])raccolta=diego(?:&|$)/.test(window.location.search);
+var learningPath=[],letterPath=[],numberPath=[],diegoPath=[];
 chapters.forEach(function(c,ci){c.levels.forEach(function(level,li){
- var route=c.id==='cifre'?numberPath:c.kind==='scrivi'?letterPath:learningPath;
+ var route=c.id==='diego'?diegoPath:c.id==='cifre'?numberPath:c.kind==='scrivi'?letterPath:learningPath;
  route.push({ci:ci,li:li,grade:lessonGrade(ci,li)});
 })});
 learningPath.sort(function(a,b){return a.grade-b.grade||a.ci-b.ci||a.li-b.li});
 letterPath.sort(function(a,b){return a.grade-b.grade||a.ci-b.ci||a.li-b.li});
 // Ingresso autonomo: prima due lettere semplici, poi 1–5, poi il resto.
 var writingPath=letterPath.slice(0,2).concat(numberPath.slice(0,5),letterPath.slice(2),numberPath.slice(5));
-function routeFor(ci){var c=chapters[ci];if(writingEntry&&(!c||c.kind==='scrivi'))return writingPath;return c&&c.id==='cifre'?numberPath:c&&c.kind==='scrivi'?letterPath:learningPath}
+function routeFor(ci){var c=chapters[ci];if(c&&c.id==='diego'||!c&&diegoEntry)return diegoPath;if(writingEntry&&(!c||c.kind==='scrivi'))return writingPath;return c&&c.id==='cifre'?numberPath:c&&c.kind==='scrivi'?letterPath:learningPath}
 function pathIndex(ci,li){var route=routeFor(ci);for(var i=0;i<route.length;i++){
  if(route[i].ci===ci&&route[i].li===li)return i;
 }return 0}
@@ -315,7 +329,7 @@ function setMessage(text){
 }
 function title(){return chapters[state.chapter].levels[state.level][0]}
 function titoloBreve(){
- var t=title();if(chapters[state.chapter].kind==='scrivi')return t.split(' ')[0];
+ var t=title();if(chapters[state.chapter].kind==='scrivi'||chapters[state.chapter].id==='diego')return t.split(' ')[0];
  var parti=t.toUpperCase().match(/[A-ZÀ-Ú]+/g)||[];
  var v=window.DiegoLessico?window.DiegoLessico.parole(1):[];
  for(var i=0;i<parti.length;i++)for(var j=0;j<v.length;j++)if(parti[i]===v[j].word)return parti[i];
@@ -324,7 +338,7 @@ function titoloBreve(){
 }
 function themeIndex(){return state.chapter<4?[0,2,5,6][state.chapter]:Math.min(6,state.chapter-4)}
 function deckButtons(){
- var names=['pc','extra','nuovi','scrivi'],ids=['deckPC','deckExtra','deckNuovi','deckScrivi'];
+ var names=['pc','extra','nuovi','scrivi','diego'],ids=['deckPC','deckExtra','deckNuovi','deckScrivi','deckDiego'];
  names.forEach(function(name,i){var b=document.getElementById(ids[i]),selected=state.deck===name;
   b.className='deck-tab'+(selected?' selected':'');b.setAttribute('aria-pressed',String(selected))});
  menu.className=state.deck+'-deck'
@@ -334,6 +348,7 @@ document.getElementById('deckPC').onclick=function(){setDeck('pc')};
 document.getElementById('deckExtra').onclick=function(){setDeck('extra')};
 document.getElementById('deckNuovi').onclick=function(){setDeck('nuovi')};
 document.getElementById('deckScrivi').onclick=function(){setDeck('scrivi')};
+document.getElementById('deckDiego').onclick=function(){setDeck('diego')};
 
 function effectiveMode(){return state.mastery?Math.max(state.mode,[0,0,1,1,2][state.masteryStep]):state.mode}
 function labelButtons(){var c=chapters[state.chapter],mode=effectiveMode();
@@ -353,7 +368,7 @@ function chapterMenu(){state.session++;clearTimers();if(window.DiegoPremio)Diego
  chapters.forEach(function(c,ci){
   if((c.kind||'extra')!==state.deck)return;
   var b=document.createElement('button');b.type='button';b.className='chapter';var done=(progress[c.id]||[]).length;
-  var icons={'pc-prime':'assets/icons/kit-v2/traccia-rette.png','pc-curve':'assets/icons/kit-v2/traccia-curve.png','pc-forme':'assets/icons/kit-v2/traccia-cerchi.png','pc-avventura':'assets/diegoland/menu-canonico-v2/acqua.png','mare-disegni':'assets/diegoland/menu-canonico-v2/same.png','prime-lettere':'assets/diegoland/menu-canonico-v2/pregrafismo.png','altre-lettere':'assets/diegoland/menu-canonico-v2/pregrafismo.png','altre-maiuscole':'assets/diegoland/menu-canonico-v2/pregrafismo.png','cifre':'assets/icons/kit-v2/numeri.png'};
+  var icons={'diego':'assets/diegoland/menu-canonico-v2/acqua.png','pc-prime':'assets/icons/kit-v2/traccia-rette.png','pc-curve':'assets/icons/kit-v2/traccia-curve.png','pc-forme':'assets/icons/kit-v2/traccia-cerchi.png','pc-avventura':'assets/diegoland/menu-canonico-v2/acqua.png','mare-disegni':'assets/diegoland/menu-canonico-v2/same.png','prime-lettere':'assets/diegoland/menu-canonico-v2/pregrafismo.png','altre-lettere':'assets/diegoland/menu-canonico-v2/pregrafismo.png','altre-maiuscole':'assets/diegoland/menu-canonico-v2/pregrafismo.png','cifre':'assets/icons/kit-v2/numeri.png'};
   var icon=icons[c.id]||'assets/icons/kit-v2/traccia-'+c.id+'.svg';
   var picture='<img src="'+icon+'" alt="" draggable="false">';
   b.innerHTML='<span class="symbol">'+picture+'</span><span class="name">'+c.title+'</span><span class="detail">'+c.detail+'</span><span class="stars">'+done+' / '+c.levels.length+'</span>';
@@ -364,6 +379,7 @@ function stopDemo(){if(demoTimer){clearInterval(demoTimer);demoTimer=0}guide.set
 function showDemo(){if(state.chapter<0||state.done||state.down)return;stopDemo();var data=state.parts[state.stroke];if(!data)return;var t0=Date.now(),duration=Math.max(2100,Math.min(4200,data.length*4));guide.setAttribute('visibility','visible');setMessage('GUARDA');demoTimer=setInterval(function(){if(state.down||state.done){stopDemo();return}var p=Math.min(1,(Date.now()-t0)/duration),point=data.path.getPointAtLength(p*data.length);document.getElementById('guide-halo').setAttribute('cx',point.x);document.getElementById('guide-halo').setAttribute('cy',point.y);document.getElementById('guide-hand').setAttribute('cx',point.x);document.getElementById('guide-hand').setAttribute('cy',point.y);if(p>=1){stopDemo();setMessage('TOCCA') }},70)}
 function openLevel(ci,li,repeat){state.session++;clearTimers();save();if(window.DiegoPremio)DiegoPremio.stop(celebrate);state.chapter=ci;
  state.deck=chapters[ci].kind||'extra';
+ play.classList.toggle('diego-name',chapters[ci].id==='diego');
  state.level=(li+chapters[ci].levels.length)%chapters[ci].levels.length;
  state.routeIndex=pathIndex(ci,state.level);
  if(!repeat)state.masteryStep=0;
@@ -374,7 +390,7 @@ function openLevel(ci,li,repeat){state.session++;clearTimers();save();if(window.
  document.getElementById('trace-progress').style.width='0%';setMessage('SEGUI');}
 function draw(){state.touchMatrix=null;clear(tracks);clear(markers);clear(drawnInk);state.activeBrush=null;state.brushLast=null;state.inputLast=null;
  var scene=document.getElementById('scene-illustration');
- if(state.decorated&&window.PregrafismoScene){PregrafismoScene.render(themeIndex(),state.level,board);PregrafismoScene.renderSides(themeIndex())}
+ if(state.decorated&&state.deck!=='diego'&&window.PregrafismoScene){PregrafismoScene.render(themeIndex(),state.level,board);PregrafismoScene.renderSides(themeIndex())}
  else {if(scene)clear(scene);clear(document.getElementById('scene-side-left'));clear(document.getElementById('scene-side-right'));}
  var lesson=chapters[state.chapter].levels[state.level];
  // Nessun emoji decorativo: i metadati storici non vengono visualizzati.
@@ -416,25 +432,25 @@ function samplePart(data){var samples=[],n=Math.max(3,Math.min(165,Math.ceil(dat
 function activate(){
  clear(markers);if(state.stroke>=state.parts.length)return;
  state.parts.forEach(function(d,i){var m=effectiveMode();
-  d.path.setAttribute('opacity',i===state.stroke?[1,.76,.55][m]:(d.completed?'.45':'.16'));
+  d.path.setAttribute('opacity',state.deck==='diego'?(d.completed?'.32':i===state.stroke?'1':'.78'):(i===state.stroke?[1,.76,.55][m]:(d.completed?'.45':'.16')));
   d.outer.setAttribute('opacity',i===state.stroke?[.76,.45,.20][m]:'.12');
  });
  state.samples=state.parts[state.stroke].samples;state.index=0;state.lastMeter=-1;state.lastBell=0;state.down=false;
  var first=state.samples[0],last=state.samples[state.samples.length-1];
  // Cerchio di arrivo, anche per percorsi chiusi come la O.
- var finishRadius=dist(first,last)<8?59:40;
+ var finishRadius=state.deck==='diego'?22:dist(first,last)<8?59:40;
  svg('circle',{'class':'finish-ring',cx:last.x,cy:last.y,r:finishRadius,fill:'#FFF9EC',stroke:'#D1A044','stroke-width':7},markers);
  svg('circle',{'class':'finish-dot',cx:last.x,cy:last.y,r:12,fill:'#D94C4C'},markers);
  // Freccia al punto iniziale, orientata secondo la tangente del percorso.
  var track=state.parts[state.stroke],ahead=track.path.getPointAtLength(Math.min(35,track.length*.14));
  var deg=Math.atan2(ahead.y-first.y,ahead.x-first.x)*180/Math.PI;
  if(!isFinite(deg))deg=0;
- var arrow=svg('g',{'class':'start-arrow',transform:'translate('+first.x+' '+first.y+') rotate('+deg+')'},markers);
+ var arrow=svg('g',{'class':'start-arrow',transform:'translate('+first.x+' '+first.y+') rotate('+deg+')'+(state.deck==='diego'?' scale(.58)':'')},markers);
  svg('circle',{cx:0,cy:0,r:40,fill:'#D94C4C',stroke:'#FFF9EC','stroke-width':6},arrow);
  svg('path',{d:'M-17 -16 L10 0 L-17 16',fill:'none',stroke:'#FFF9EC','stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round'},arrow);
  // Il cursore segue il dito e non copre la freccia prima del gesto.
  svg('circle',{id:'cursor',cx:first.x,cy:first.y,r:28,fill:'none',stroke:'#12354E','stroke-width':4,opacity:'.65',visibility:'hidden'},markers);
- if(state.decorated&&window.PregrafismoScene)PregrafismoScene.placeTraveler(themeIndex(),markers,first);
+ if(state.decorated&&state.deck!=='diego'&&window.PregrafismoScene)PregrafismoScene.placeTraveler(themeIndex(),markers,first);
  document.getElementById('trace-progress').style.width=Math.round(100*state.stroke/state.parts.length)+'%';setMessage('SEGUI')
 }
 function mapEvent(e){
@@ -491,7 +507,7 @@ function renderTrace(){
  var meter=Math.round(100*(state.stroke+r)/state.parts.length);
  if(meter!==state.lastMeter){document.getElementById('trace-progress').style.width=meter+'%';state.lastMeter=meter}
  // Nessun cursore SVG mobile: il tratto canvas segue il dito direttamente.
- if(state.decorated&&window.PregrafismoScene&&!state.down)PregrafismoScene.moveTraveler(state.samples[state.index]);
+ if(state.decorated&&state.deck!=='diego'&&window.PregrafismoScene&&!state.down)PregrafismoScene.moveTraveler(state.samples[state.index]);
 }
 
 function moveStep(pt){
@@ -572,7 +588,7 @@ function nextLevel(){if(state.chapter<0)return;
  if(state.mastery&&state.done&&state.masteryStep<4){
    state.masteryStep++;openLevel(state.chapter,state.level,true);return;
  }
- if(state.routeIndex+1>=routeFor(state.chapter).length){if(state.deck==='scrivi'){chapterMenu();return}location.href='parole.html';return}
+ if(state.routeIndex+1>=routeFor(state.chapter).length){if(state.deck==='scrivi'||state.deck==='diego'){chapterMenu();return}location.href='parole.html';return}
  openAt(state.routeIndex+1);
 }
 function previousLevel(){if(state.chapter<0)return;openAt(state.routeIndex-1)}
@@ -736,13 +752,14 @@ window.addEventListener('blur',function(){state.down=false;state.id=null;state.s
 document.addEventListener('visibilitychange',function(){if(document.hidden){state.down=false;state.id=null;state.source=null;stopDemo()}});
 window.addEventListener('pagehide',function(){clearTimers();save()});
 // Riprendi il primo esercizio non completato, senza mostrare le raccolte.
-var initialRoute=writingEntry?writingPath:learningPath;
+var initialRoute=diegoEntry?diegoPath:writingEntry?writingPath:learningPath;
+if(diegoEntry){document.title='Diego · Scrivi il tuo nome';document.querySelector('.pregra-brand').lastChild.nodeValue=' DIEGO';document.querySelector('.pregra-brand img').src='assets/diegoland/menu-canonico-v2/acqua.png';document.querySelector('.pg-intro-illustration').src='assets/diegoland/menu-canonico-v2/acqua.png';['deckPC','deckExtra','deckNuovi','deckScrivi'].forEach(function(id){document.getElementById(id).hidden=true});state.deck='diego';}
 if(writingEntry){
  document.querySelector('.pregra-brand').lastChild.nodeValue=' LETTERE E NUMERI';
  document.querySelector('.pregra-brand img').src='assets/diegoland/menu-canonico-v2/gabbiano-01.png';
  document.querySelector('.pg-intro-illustration').src='assets/diegoland/menu-canonico-v2/gabbiano-01.png';
  document.title='Diego · Lettere e numeri';
- ['deckPC','deckExtra','deckNuovi'].forEach(function(id){document.getElementById(id).hidden=true});
+ ['deckPC','deckExtra','deckNuovi','deckDiego'].forEach(function(id){document.getElementById(id).hidden=true});
  document.getElementById('deckScrivi').textContent='LETTERE E NUMERI';
  state.deck='scrivi';
 }
