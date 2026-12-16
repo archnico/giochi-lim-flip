@@ -41,6 +41,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .board-wrap:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.36;background-image:radial-gradient(circle at 5% 7%,#ffd668 0 8px,transparent 10px),radial-gradient(circle at 8% 93%,#f16f9b 0 12px,transparent 14px),radial-gradient(circle at 95% 90%,#ffe668 0 8px,transparent 10px),radial-gradient(circle at 93% 8%,#be90eb 0 11px,transparent 13px);background-size:100% 100%;background-repeat:no-repeat}
 #board{width:100%;height:100%;max-height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 #ink-canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#trace-fx{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:3;display:none}
 .board-tools{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .board-tools .btn{min-height:54px}
 #message{position:absolute;top:14px;left:50%;transform:translateX(-50%);border-radius:20px;background:#163a4edf;padding:9px 21px;max-width:95%;text-align:center;font-size:clamp(17px,1.5vw,27px);font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -155,6 +156,7 @@ html[data-diego-page=pregrafismo] #play.diego-name #board{background:transparent
         </g>
       </svg>
       <canvas id="ink-canvas" aria-hidden="true"></canvas>
+      <canvas id="trace-fx" width="1" height="1" aria-hidden="true"></canvas>
       <div id="decorA" class="pc-corner corner-a" aria-hidden="true"></div>
       <div id="decorB" class="pc-corner corner-b" aria-hidden="true"></div>
       <div id="zoom-readout" aria-hidden="true">100%</div>
@@ -321,12 +323,88 @@ var marineEnabled=true,marineFailed=false,marineGap=0,marineLog=[],marineCount=0
 var MARINE_MAX=160,MARINE_EVENT_MAX=8,MARINE_LOG_MAX=8192;
 try{marineEnabled=localStorage.getItem('diego-brush-marine-v1')!=='false'}catch(ignore){}
 function resetMarine(){marineFailed=false;marineGap=0;marineLog=[];marineCount=0}
+// Local completion effect. A single bounded timer; no animation in the touch path.
+var fxCanvas=document.getElementById('trace-fx'),fxTimer=0,fxDisabled=false;
+var fxRun=null,fxStarts=0,fxFrames=0,fxLastCount=0,fxLastW=0,fxLastH=0;
+function fxStats(){return{active:!!fxRun,timer:!!fxTimer,disabled:fxDisabled,starts:fxStarts,
+ frames:fxFrames,count:fxLastCount,width:fxLastW,height:fxLastH}}
+function stopFx(){
+ if(fxTimer){clearTimeout(fxTimer);fxTimer=0}
+ fxRun=null;
+ try{
+  fxCanvas.style.display='none';
+  if(fxCanvas.width!==1)fxCanvas.width=1;
+  if(fxCanvas.height!==1)fxCanvas.height=1;
+ }catch(ignore){fxDisabled=true}
+}
+function fxClamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function startFx(){
+ stopFx();
+ if(!marineEnabled||marineFailed||fxDisabled||document.hidden)return false;
+ try{
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
+  // Read geometry once, before the animation. No layout reads per frame.
+  var rect=inkCanvas.getBoundingClientRect(),m=board.getScreenCTM();
+  if(!m||rect.width<16||rect.height<16)return false;
+  var scale=Math.min(1,480/rect.width,320/rect.height);
+  var w=Math.max(1,Math.floor(rect.width*scale)),h=Math.max(1,Math.floor(rect.height*scale));
+  fxCanvas.width=w;fxCanvas.height=h;
+  var ctx=fxCanvas.getContext('2d');if(!ctx){fxDisabled=true;stopFx();return false}
+  var points=[],particles=[],i,j;
+  for(i=0;i<state.parts.length;i++){
+   var samples=state.parts[i].samples;
+   for(j=0;j<samples.length;j++)points.push(samples[j]);
+  }
+  if(!points.length){stopFx();return false}
+  var colors=['#B4E6E8','#E6BD60','#ED976F','#FFF9EC'];
+  var count=Math.min(16,points.length),radius=Math.max(2,Math.min(5,6*scale));
+  if(w<2*radius||h<2*radius){stopFx();return false}
+  for(i=0;i<count;i++){
+   var pt=points[Math.round(i*(points.length-1)/Math.max(1,count-1))];
+   var x=(m.a*pt.x+m.c*pt.y+m.e-rect.left)*w/rect.width;
+   var y=(m.b*pt.x+m.d*pt.y+m.f-rect.top)*h/rect.height;
+   if(!isFinite(x)||!isFinite(y))continue;
+   if(x<0||x>w||y<0||y>h)continue;
+   var angle=i*2.399963;
+   particles.push({x:fxClamp(x,radius,w-radius),y:fxClamp(y,radius,h-radius),
+    vx:Math.cos(angle)*(12+i%4*5),vy:Math.sin(angle)*(12+i%4*5)-9,
+    r:radius,color:colors[i%colors.length]});
+  }
+  if(!particles.length){stopFx();return false}
+  var now=Date.now();
+  fxRun={ctx:ctx,w:w,h:h,particles:particles,start:now,last:now,slow:0,session:state.session};
+  fxStarts++;fxFrames=0;fxLastCount=particles.length;fxLastW=w;fxLastH=h;
+  fxCanvas.style.display='block';
+  tickFx();
+  return !!fxRun;
+ }catch(ignore){fxDisabled=true;stopFx();return false}
+}
+function tickFx(){
+ fxTimer=0;var run=fxRun;
+ if(!run)return;
+ var now=Date.now(),age=now-run.start;
+ if(run.session!==state.session||!state.done||document.hidden||age>=900||age<0){stopFx();return}
+ if(now-run.last>120){run.slow++;if(run.slow>=2){fxDisabled=true;stopFx();return}}
+ run.last=now;
+ try{
+  var ctx=run.ctx,t=age/900;
+  ctx.clearRect(0,0,run.w,run.h);
+  ctx.globalAlpha=Math.min(1,(1-t)*1.5);
+  for(var i=0;i<run.particles.length;i++){
+   var p=run.particles[i],r=p.r;
+   var x=fxClamp(p.x+p.vx*t,r,run.w-r),y=fxClamp(p.y+p.vy*t,r,run.h-r);
+   ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;fxFrames++;
+  fxTimer=setTimeout(tickFx,40);
+ }catch(ignore){fxDisabled=true;stopFx()}
+}
 function brushLabel(){
  var b=document.getElementById('brushMode');b.textContent=marineEnabled?'MARINO':'SEMPLICE';
  b.setAttribute('aria-pressed',String(marineEnabled));
 }
 function setMarine(enabled){
- marineEnabled=!!enabled;marineGap=0;
+ marineEnabled=!!enabled;marineGap=0;if(!marineEnabled)stopFx();
  try{localStorage.setItem('diego-brush-marine-v1',String(marineEnabled))}catch(ignore){}
  brushLabel();if(state.chapter>=0)syncInkCanvas(true);
 }
@@ -421,7 +499,7 @@ function save(){if(!progressDirty)return;try{localStorage.setItem('diego-pregraf
  localStorage.setItem('diego-pregrafismo-5stelle-v1',JSON.stringify(masteryProgress));
  localStorage.setItem('diego-pregrafismo-attempts-v1',JSON.stringify(attempts));progressDirty=false}catch(e){}}
 function later(fn,ms){var id=setTimeout(fn,ms);sessionTimers.push(id);return id}
-function clearTimers(){sessionTimers.forEach(clearTimeout);sessionTimers=[];if(traceRenderTimer){clearTimeout(traceRenderTimer);traceRenderTimer=0}stopDemo()}
+function clearTimers(){stopFx();sessionTimers.forEach(clearTimeout);sessionTimers=[];if(traceRenderTimer){clearTimeout(traceRenderTimer);traceRenderTimer=0}stopDemo()}
 function svg(tag,attr,parent){var n=document.createElementNS(S,tag);Object.keys(attr||{}).forEach(function(k){n.setAttribute(k,attr[k])});if(parent)parent.appendChild(n);return n}
 function clear(node){while(node.firstChild)node.removeChild(node.firstChild)}
 function setMessage(text){
@@ -670,7 +748,8 @@ function finishGestureEvent(ev,id){
 function completeStroke(){flushTrace();state.down=false;state.id=null;state.source=null;state.touchMatrix=null;state.inputLast=null;state.activeBrush=null;state.brushLast=null;state.parts[state.stroke].completed=true;state.parts[state.stroke].ink.style.strokeDashoffset='0';document.getElementById('trace-progress').style.width=Math.round(100*(state.stroke+1)/state.parts.length)+'%';state.stroke++;
  if(state.stroke<state.parts.length){activate()}else finishLevel()}
 function finishLevel(){
- state.done=true;celebrate.hidden=false;document.getElementById('trace-progress').style.width='100%';
+ if(state.done)return;
+ state.done=true;celebrate.hidden=true;document.getElementById('trace-progress').style.width='100%';
  var id=chapters[state.chapter].id,level=state.level,key=id+':'+level,p=progress[id]||[];
  if(p.indexOf(level)<0){p.push(level);progress[id]=p}
  var a=attempts[key]||{completati:0};
@@ -683,10 +762,12 @@ function finishLevel(){
  progressDirty=true;later(save,120);labelButtons();
  if(window.DiegoAudio)DiegoAudio.play('successo');setMessage('OK');
  var token=state.session;
- if(window.DiegoPremio)DiegoPremio.show(celebrate,function(){if(state.session===token&&state.done)nextLevel()});
- else later(function(){if(state.session===token&&state.done)nextLevel()},1200)
+ // Keep the existing default auto-advance interval in this preview phase.
+ // If the effect is unavailable, the completed model and OK remain visible.
+ startFx();
+ later(function(){if(state.session===token&&state.done)nextLevel()},3100)
 }
-function nextLevel(){if(state.chapter<0)return;
+function nextLevel(){if(state.chapter<0)return;stopFx();
  if(window.DiegoPremio)DiegoPremio.stop(celebrate);
  if(state.mastery&&state.done&&state.masteryStep<4){
    state.masteryStep++;openLevel(state.chapter,state.level,true);return;
@@ -696,7 +777,7 @@ function nextLevel(){if(state.chapter<0)return;
 }
 function previousLevel(){if(state.chapter<0)return;openAt(state.routeIndex-1)}
 
-function panBoard(dx,dy){
+function panBoard(dx,dy){stopFx();
  if(state.zoom<=1)return;
  var base=state.baseView||{x:0,y:0,w:1000,h:600};
  var v=board.viewBox.baseVal,w=base.w/state.zoom,h=base.h/state.zoom;
@@ -704,7 +785,7 @@ function panBoard(dx,dy){
  var y=Math.max(base.y,Math.min(base.y+base.h-h,v.y+dy));
  board.setAttribute('viewBox',x+' '+y+' '+w+' '+h);state.touchMatrix=null;syncInkCanvas(true);
 }
-function zoomBoard(delta){
+function zoomBoard(delta){stopFx();
  var base=state.baseView||{x:0,y:0,w:1000,h:600};
  var old=board.viewBox.baseVal,cx=old.x+old.width/2,cy=old.y+old.height/2;
  state.zoom=Math.max(1,Math.min(2,Math.round((state.zoom+delta)*100)/100));
@@ -850,9 +931,9 @@ if(!usePointer){
   if(state.source==='mouse')finishGestureEvent(e,'mouse')
  });
 }
-window.addEventListener('resize',function(){state.touchMatrix=null;if(state.chapter>=0){if(state.down)endGesture(state.id);syncInkCanvas(true)}});
+window.addEventListener('resize',function(){stopFx();state.touchMatrix=null;if(state.chapter>=0){if(state.down)endGesture(state.id);syncInkCanvas(true)}});
 window.addEventListener('blur',function(){state.down=false;state.id=null;state.source=null;stopDemo()});
-document.addEventListener('visibilitychange',function(){if(document.hidden){state.down=false;state.id=null;state.source=null;stopDemo()}});
+document.addEventListener('visibilitychange',function(){if(document.hidden){stopFx();state.down=false;state.id=null;state.source=null;stopDemo()}});
 window.addEventListener('pagehide',function(){clearTimers();save()});
 // Riprendi il primo esercizio non completato, senza mostrare le raccolte.
 var initialRoute=diegoEntry?diegoPath:writingEntry?writingPath:learningPath;
@@ -873,7 +954,7 @@ while(firstRoute<initialRoute.length-1){
  firstRoute++;
 }
 openAt(firstRoute);
-window.PregrafismoTest={chapters:chapters,state:state,learningPath:learningPath,letterPath:letterPath,numberPath:numberPath,writingPath:writingPath,openAt:openAt,openLevel:openLevel,nextLevel:nextLevel,previousLevel:previousLevel,chapterMenu:chapterMenu,startGesture:startGesture,moveGesture:moveGesture,endGesture:endGesture,mapEvent:mapEvent,zoomBoard:zoomBoard,panBoard:panBoard,marineStats:marineStats,setMarine:setMarine,redrawInk:function(){syncInkCanvas(true)}};
+window.PregrafismoTest={chapters:chapters,state:state,learningPath:learningPath,letterPath:letterPath,numberPath:numberPath,writingPath:writingPath,openAt:openAt,openLevel:openLevel,nextLevel:nextLevel,previousLevel:previousLevel,chapterMenu:chapterMenu,startGesture:startGesture,moveGesture:moveGesture,endGesture:endGesture,mapEvent:mapEvent,zoomBoard:zoomBoard,panBoard:panBoard,marineStats:marineStats,fxStats:fxStats,setMarine:setMarine,redrawInk:function(){syncInkCanvas(true)}};
 })();
 </script>
 </body>
