@@ -54,12 +54,22 @@ footer{display:flex;justify-content:space-between;align-items:center;/*diego-fal
 </style>
 <link rel="stylesheet" href="diego-runtime.css"><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-games.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diego-flusso.css"><link rel="stylesheet" href="diego-premio.css"><script src="diego-flusso.js"></script><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><!-- diego-focus-extra --><style>
 header h1,header .subtitle,#message{display:none!important}
-</style><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>@media(max-height:680px){#chapters,#mode,#reset{min-height:48px}}</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"><style id="bolle-scena-marina-v3">
+</style><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>@media(max-height:680px){#chapters,#mode,#reset{min-height:48px}}</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"><style id="bolle-scena-marina-v4">
 html[data-diego-game=numeri] .board{background:#D2E3DE;border:3px solid #B4CDC2;box-shadow:none;border-radius:14px}
 #sheet{width:100%;height:100%;display:block}
 #sheet .modelback{fill:#FFF9EC;stroke:#12354E;stroke-width:2}
 #sheet .modelring{fill:#F2D6BD;stroke:#12354E;stroke-width:2}
 #sheet .model{fill:#12354E;font-family:Arial,Helvetica,sans-serif;font-weight:800}
+#sheet #model-button{cursor:pointer;outline:none}
+#sheet #model-button .modelback,#sheet #model-button .modelring{pointer-events:all}
+#sheet #model-button:focus-visible .modelring{stroke:#F99D1B;stroke-width:6}
+#sheet .bolle-pulse{fill:none!important;stroke:#FFF9EC!important;pointer-events:none;animation:bolle-pulse .62s ease-out both}
+#sheet .bolle-spark{fill:#FFEFAE;stroke:#12354E;stroke-width:1;pointer-events:none;animation:bolle-spark .62s ease-out both}
+@keyframes bolle-pulse{0%{opacity:0}15%{opacity:1}55%{opacity:.9}100%{opacity:0}}
+@keyframes bolle-spark{0%{opacity:0}22%{opacity:1}65%{opacity:1}100%{opacity:0}}
+#celebration.show{animation:bolle-celebrate .72s ease-out both}
+@keyframes bolle-celebrate{0%{opacity:0;transform:translate(-50%,-50%) scale(.75)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}65%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}}
+@media(prefers-reduced-motion:reduce){#sheet .bolle-pulse,#sheet .bolle-spark,#celebration.show{animation:none}}
 #sheet .number circle{fill:#FFF9EC;stroke:#12354E;stroke-width:2.6}
 #sheet .number .bubble-glint{fill:none;stroke:#FFF9EC;stroke-linecap:round;pointer-events:none}
 #sheet .number .bubble-rim{fill:none!important;stroke:#FFF9EC;stroke-opacity:.9;pointer-events:none}
@@ -111,10 +121,13 @@ html[data-diego-game=numeri] .chapter{min-height:100px;font-size:50px}
 <image id="scene-octopus" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="assets/diegoland/canonici/armonizzati-v2/polpo.webp" preserveAspectRatio="xMidYMid meet" pointer-events="none" aria-hidden="true"/>
 <image id="scene-starfish" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="assets/diegoland/canonici/armonizzati-v2/stella.webp" preserveAspectRatio="xMidYMid meet" pointer-events="none" aria-hidden="true"/>
 <image id="shell" href="assets/diegoland/canonici/conchiglia-01.webp" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="assets/diegoland/canonici/conchiglia-01.webp" preserveAspectRatio="xMidYMid meet" pointer-events="none" aria-hidden="true"/>
+<g id="model-button" role="button" tabindex="0" aria-label="Numero modello 1">
 <circle class="modelring" cx="736" cy="363" r="225"/>
 <circle class="modelback" cx="736" cy="363" r="207"/>
 <text class="model" id="model" x="731" y="535" aria-hidden="true">1</text>
+</g>
 <g id="circles"></g>
+<g id="bolle-effects" aria-hidden="true" pointer-events="none"></g>
 </svg>
 <div id="celebration" aria-live="polite">🌟</div>
 </div>
@@ -164,6 +177,27 @@ const ns='http://www.w3.org/2000/svg';
 const layer=document.getElementById('circles');
 const progress=document.getElementById('progress');
 const message=document.getElementById('message');
+const effects=document.getElementById('bolle-effects'),modelButton=document.getElementById('model-button');
+let lastModelTouch=0;
+function clearBolleEffects(){effects.replaceChildren();}
+function bubbleSuccess(circle){
+ const x=+circle.getAttribute('cx'),y=+circle.getAttribute('cy'),r=+circle.getAttribute('r');
+ if(!(r>1))return;
+ const fx=node('g',{},effects);
+ node('circle',{class:'bolle-pulse',cx:x,cy:y,r:r*.92,'stroke-width':Math.max(3,r*.075)},fx);
+ for(let i=0;i<5;i++){
+  const a=-Math.PI/2+i*Math.PI*2/5,px=x+Math.cos(a)*r*.77,py=y+Math.sin(a)*r*.77,d=Math.max(3,r*.09);
+  node('path',{class:'bolle-spark',d:'M '+px+' '+(py-d)+' L '+(px+d*.28)+' '+(py-d*.28)+' L '+(px+d)+' '+py+' L '+(px+d*.28)+' '+(py+d*.28)+' L '+px+' '+(py+d)+' L '+(px-d*.28)+' '+(py+d*.28)+' L '+(px-d)+' '+py+' L '+(px-d*.28)+' '+(py-d*.28)+' Z'},fx);
+ }
+ numberScope.later(function(){if(fx.parentNode)fx.parentNode.removeChild(fx);},650);
+}
+function touchModel(){
+ if(target===null||found===total||Date.now()-lastModelTouch<240)return;
+ lastModelTouch=Date.now();bubbleSuccess(modelButton.querySelector('.modelback'));
+ if(!muted)DiegoAudio.play('stella');
+}
+modelButton.addEventListener('click',touchModel);
+modelButton.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();touchModel();}});
 function node(tag,attr,parent){
  const e=document.createElementNS(ns,tag);
  for(const k in attr)e.setAttribute(k,attr[k]);
@@ -202,16 +236,22 @@ function choose(g,value,x,y){
   g.setAttribute('aria-pressed','true');
   node('text',{class:'check','aria-hidden':'true'},g).textContent='✓';
   positionCheck(g);
+  bubbleSuccess(g.querySelector('circle'));
   found++;if(!muted)DiegoAudio.play(found===total?'fantastico':'bravo');update();
   if(found===total){
    completedSheets++;
    const finishedChapter=target;
-   numberFlow.complete(()=>{
+   bubbleSuccess(modelButton.querySelector('.modelback'));
+   numberScope.later(function(){
     if(target!==finishedChapter||found!==total)return;
-    const idx=chapterOrder.indexOf(target);
-    if(idx===chapterOrder.length-1)location.href='unisci-quantita.html';
-    else selectChapter(chapterOrder[idx+1]);
-   });
+    document.getElementById('celebration').classList.remove('show');
+    numberFlow.complete(()=>{
+     if(target!==finishedChapter||found!==total)return;
+     const idx=chapterOrder.indexOf(target);
+     if(idx===chapterOrder.length-1)location.href='unisci-quantita.html';
+     else selectChapter(chapterOrder[idx+1]);
+    });
+   },720);
   }
  }else{
   g.classList.remove('wrong');void g.getBoundingClientRect();g.classList.add('wrong');
@@ -246,7 +286,7 @@ function layoutNumbers(){
  const board=document.getElementById('board'),sheet=document.getElementById('sheet');
  if(board.hidden||!board.clientWidth||!board.clientHeight)return;
  const W=board.clientWidth,H=board.clientHeight,portrait=W<H*.94,margin=Math.max(7,Math.min(W,H)*.025);
- layoutW=W;layoutH=H;numberZoom=1;
+ layoutW=W;layoutH=H;numberZoom=1;clearBolleEffects();
  sheet.setAttribute('viewBox','0 0 '+W+' '+H);
  document.getElementById('marine-landscape').setAttribute('transform','scale('+(W/1000)+' '+(H/1000)+')');
  const groups=layer.querySelectorAll('.number'),size=groups.length;
@@ -340,7 +380,8 @@ function layoutNumbers(){
  }
 }
 function draw(){
- numberScope.reset();DiegoAudio.stop();
+ numberScope.reset();DiegoAudio.stop();clearBolleEffects();lastModelTouch=0;
+ if(window.numberFlow)numberFlow.begin();
  layer.replaceChildren();found=0;scatterSeed=(Math.random()*4294967296)>>>0;
  const size=[6,9,12,16,28][Math.min(4,Math.floor(completedSheets/2))];
  const model=document.getElementById('model'),back=document.querySelector('.modelback');
@@ -353,6 +394,7 @@ function draw(){
  for(let i=digits.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),v=digits[i];digits[i]=digits[j];digits[j]=v;}
  document.getElementById('celebration').classList.remove('show');
  model.textContent=target;
+ modelButton.setAttribute('aria-label','Numero modello '+target);
  back.style.fill=colorMode?digitColors[target]:'';
  document.querySelector('.modelring').style.fill=colorMode?digitRims[target]:'#F2D6BD';
  document.getElementById('celebration').setAttribute('aria-label','Esercizio completato');
@@ -384,7 +426,8 @@ function selectChapter(n){
  draw();
 }
 function showChapters(){
- numberScope.reset();DiegoAudio.stop();
+ numberScope.reset();DiegoAudio.stop();clearBolleEffects();
+ if(window.numberFlow)numberFlow.begin();
  target=null;found=0;
  document.getElementById('chooser').hidden=false;
  document.getElementById('board').hidden=true;
