@@ -7,8 +7,6 @@ html[data-diego-page=pregrafismo] .top{background:#12354E;color:#FFF9EC;border-c
 /* Navigation: retain canonical icon background images and existing sizing. */
 html[data-diego-edition] header button,html[data-diego-edition] header a,html[data-diego-edition] .top .toolbar button,html[data-diego-edition] .top a.back{box-shadow:none;text-shadow:none}
 html[data-diego-edition=flip] .diego-direct .diego-menu-card{color:#12354E}
-html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-match,html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-same,html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-odd{background:#FFF9EC}
-html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-habitat2{background:#D2E3DE}
 html[data-diego-edition=flip] .answer,html[data-diego-edition=flip] .sortitem,html[data-diego-edition=flip] .mem,html[data-diego-edition=flip] .sameexample,html[data-diego-edition=flip] .match-photo,html[data-diego-game=colori] .animal,html[data-diego-game=colori] .choice,html[data-diego-game=unisci] .pair-tile{background-color:#FFF9EC;border-color:#B4CDC2;box-shadow:none;color:#12354E}
 html[data-diego-edition=flip] .mem.closed{background:#B4CDC2;color:transparent}
 html[data-diego-edition=flip] .tile.selected,html[data-diego-edition=flip] .sortitem.chosen,html[data-diego-game=unisci] .pair-tile.selected{border-color:#F99D1B;box-shadow:inset 0 0 0 3px #F99D1B}
@@ -94,3 +92,20 @@ html[data-diego-audio-no-toggle] #screen #art{
 }
 html[data-diego-game=numeri] #sheet #sand{fill:transparent!important}
 html[data-diego-game=unisci] #board.board,html[data-diego-audio-no-toggle] #screen #art{border-radius:14px}
+
+/* Menu: tinte individuali, stabili e bilanciate sulle griglie 2/3/5 colonne. */
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-pregrafismo,
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-same,
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-colori{background:#FFEFAE}
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-diego,
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-match,
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-acqua{background:#BCD3E2}
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-scrivi,
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-count,
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-memory{background:#F8CDBD}
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-parole,
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-unisci,
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-odd{background:#D2E3DE}
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-scacchi,
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-numeri,
+html[data-diego-edition=flip] .diego-direct .diego-menu-card.flip-habitat1{background:#FFF9EC}
