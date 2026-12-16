@@ -177,7 +177,7 @@ const games=[
   {id:'unisci',icon:'🔗',title:'Unisci numeri e quantità',desc:'Collega i numeri ai pallini · 1–5'},
   {id:'numeri',icon:'🔎',title:'Bolle',desc:'10 capitoli · Tocca le bolle con il numero uguale'},
   {id:'same',icon:'👀',title:'Trova uguale',desc:'Tocca la figura identica'},
-  {id:'memory',icon:'🧠',title:'Memory',desc:'Trova le coppie'},
+  {id:'memory',icon:'🧠',title:'Memoria',desc:'Trova le coppie'},
   {id:'odd',icon:'🔎',title:'L’intruso',desc:'Trova quello diverso'},
   {id:'habitat1',icon:'🐬',title:'Dove vive? — Livello 1',desc:'Mare e terra · 8 animali'},
   {id:'habitat2',icon:'🦅',title:'Dove vive? — Livello 2',desc:'Mare, terra e cielo · 12 animali'},
@@ -296,7 +296,7 @@ function home(){
   const visibleGames=games.filter(function(g){return g.id!=='habitat2'});
   const shortNames={pregrafismo:'Segni',scrivi:'Lettere e numeri',parole:'Parole',scacchi:'Scacchi',
     match:'Abbina',count:'Conta',unisci:'Unisci',numeri:'Bolle',same:'Uguale',
-    memory:'Memory',odd:'Diverso',habitat1:'Animali',colori:'Colori',acqua:'Acqua'};
+    memory:'Memoria',odd:'Diverso',habitat1:'Animali',colori:'Colori',acqua:'Acqua'};
   const cards=visibleGames.map(function(g){
     var picture=flipVisual[g.id]||flipVisual.attenzione;
     return '<button type="button" class="diego-menu-card flip-'+g.id+'" data-game="'+g.id+
@@ -585,7 +585,7 @@ let memoryRounds=0;
 function renderMemory(){
   const pairsNow=Math.min(4,2+Math.floor(memoryRounds/2));
   const vals=shuffle(canonicalAnimals).slice(0,pairsNow);const deck=shuffle([...vals,...vals]);let open=[],lock=false,done=0;
-  shell('MEMORY','','<div class="memgrid canonical-cards">'+deck.map((v,i)=>'<button type="button" class="mem closed" data-v="'+v.file+'" data-i="'+i+'" aria-label="Carta coperta">'+canonicalArt(v)+'</button>').join('')+'</div>');prepareCanonicalCards();
+  shell('MEMORIA','','<div class="memgrid canonical-cards">'+deck.map((v,i)=>'<button type="button" class="mem closed" data-v="'+v.file+'" data-i="'+i+'" aria-label="Carta coperta">'+canonicalArt(v)+'</button>').join('')+'</div>');prepareCanonicalCards();
   document.querySelectorAll('.mem').forEach(b=>b.onclick=()=>{if(lock||!b.classList.contains('closed'))return;b.classList.remove('closed');b.setAttribute('aria-label',canonicalAnimals.find(x=>x.file===b.dataset.v).name);open.push(b);if(open.length===2){lock=true;if(open[0].dataset.v===open[1].dataset.v){later(()=>{open.forEach(x=>x.classList.add('done'));open=[];lock=false;done++;point();if(done===pairsNow){memoryRounds++;later(renderMemory,800)}},350)}else{later(()=>{open.forEach(x=>{x.classList.add('closed');x.setAttribute('aria-label','Carta coperta')});open=[];lock=false},650)}}})
 }
 function layoutHabitat(){
