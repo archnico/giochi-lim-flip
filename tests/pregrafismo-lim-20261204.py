@@ -141,6 +141,55 @@ try:
     var n=P.numberPath[P.numberPath.length-1];P.openLevel(n.ci,n.li);P.nextLevel();
     return S.chapter===-1&&S.deck==='scrivi'&&!document.getElementById('menu').hidden;
     """),"La fine delle cifre torna a SCRIVI senza entrare in altri giochi")
+    result=js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),fail=[],count=0;
+    function pt(p,dx,dy){var q=B.createSVGPoint();q.x=p.x+(dx||0);q.y=p.y+(dy||0);
+      var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    for(var ci=0;ci<P.chapters.length;ci++){
+      for(var li=0;li<P.chapters[ci].levels.length;li++){
+        P.openLevel(ci,li);count++;
+        for(var j=0;j<S.parts.length&&!S.done;j++){
+          var points=S.samples.slice().reverse(),id=3000+j;
+          if(!P.startGesture(pt(points[0],20,18),id,'manual'))break;
+          for(var k=1;k<points.length&&S.down;k+=3)P.moveGesture(pt(points[k],20,18),id);
+          if(S.down)P.moveGesture(pt(points[points.length-1],20,18),id);
+          P.endGesture(id);
+          if(S.stroke!==j+1)break;
+        }
+        if(!S.done)fail.push([ci,li,P.chapters[ci].levels[li][0]]);
+      }
+    }
+    return {count:count,fail:fail};
+    """)
+    check(result['fail']==[], "Tutti i %d esercizi in verso inverso, con lieve imprecisione: %s"%(result['count'],result['fail']))
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;
+      var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.openLevel(0,0);
+    var points=S.samples.slice(),m=Math.floor(points.length/2),id=5001;
+    P.startGesture(pt(points[m]),id,'manual');P.endGesture(id);
+    if(S.done||S.parts[0].coveredCount!==0)return false;
+    P.startGesture(pt(points[m]),id,'manual');
+    for(var i=m-1;i>=0&&S.down;i--)P.moveGesture(pt(points[i]),id);
+    P.endGesture(id);
+    if(S.done)return false;
+    P.startGesture(pt(points[m]),id,'manual');
+    for(var i=m+1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+    P.endGesture(id);
+    return S.done;
+    """),"Partenza centrale, ripresa in verso opposto, nessun successo al solo tocco")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;
+      var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.openLevel(0,0);
+    var a=S.samples[0],id=5002;
+    P.startGesture(pt(a),id,'manual');
+    for(var i=0;i<60;i++)P.moveGesture(pt({x:a.x+(i%2)*12,y:a.y}),id);
+    P.endGesture(id);
+    return !S.done&&S.parts[0].coveredCount<S.samples.length*.5;
+    """),"Uno scarabocchio locale non completa il tracciato")
     print("OK: regressioni Tizen touch superate",flush=True)
 finally:
     if session:

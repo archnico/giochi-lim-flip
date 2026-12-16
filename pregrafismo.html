@@ -106,7 +106,7 @@ html[data-diego-page=pregrafismo] #play.diego-name #board{background:transparent
     </div>
   </div>
   <div id="menu">
-    <div class="intro"><h1><img class="pg-intro-illustration" src="assets/diegoland/menu-canonico-v2/pregrafismo.png" alt="" draggable="false"></h1><p class="pg-visual-instruction" aria-label="Segui la freccia e raggiungi il cerchio"><img src="assets/diegoland/ui/tocco.png" alt="" draggable="false"><span aria-hidden="true">→</span><span class="pg-arrival-circle" aria-hidden="true"></span></p></div>
+    <div class="intro"><h1><img class="pg-intro-illustration" src="assets/diegoland/menu-canonico-v2/pregrafismo.png" alt="" draggable="false"></h1><p class="pg-visual-instruction" aria-label="Ricalca il tracciato nel verso che preferisci"><img src="assets/diegoland/ui/tocco.png" alt="" draggable="false"><span aria-hidden="true">RICALCA</span></p></div>
     <div class="deck-tabs" role="group" aria-label="Scegli i percorsi">
       <button id="deckPC" type="button" class="deck-tab selected" aria-pressed="true">CLASSICI · 32</button>
       <button id="deckExtra" type="button" class="deck-tab" aria-pressed="false">PERCORSI · 56</button>
@@ -117,7 +117,7 @@ html[data-diego-page=pregrafismo] #play.diego-name #board{background:transparent
     <div id="chapters" class="chapters"></div>
   </div>
   <div id="play" hidden>
-    <div class="hud"><div><h1 id="ex-title"></h1><p id="ex-subtitle" aria-label="Parti dalla freccia e raggiungi il cerchio"><span class="pg-visual-instruction pg-small-cue"><img src="assets/diegoland/ui/tocco.png" alt="" draggable="false"><span aria-hidden="true">→</span><span class="pg-arrival-circle" aria-hidden="true"></span></span></p></div><div class="hud-right"><span class="counter" id="ex-counter"></span><span id="mastery-stars" hidden aria-label="Allenamento cinque stelle"></span><div class="meter" aria-label="Avanzamento del disegno"><span id="trace-progress"></span></div></div></div>
+    <div class="hud"><div><h1 id="ex-title"></h1><p id="ex-subtitle" aria-label="Ricalca il tracciato nel verso che preferisci"><span class="pg-visual-instruction pg-small-cue"><img src="assets/diegoland/ui/tocco.png" alt="" draggable="false"><span aria-hidden="true">RICALCA</span></span></p></div><div class="hud-right"><span class="counter" id="ex-counter"></span><span id="mastery-stars" hidden aria-label="Allenamento cinque stelle"></span><div class="meter" aria-label="Avanzamento del disegno"><span id="trace-progress"></span></div></div></div>
     <div class="board-wrap">
       <div class="name-seascape" aria-hidden="true">
         <svg class="sea-landscape" viewBox="0 0 1000 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -167,7 +167,7 @@ html[data-diego-page=pregrafismo] #play.diego-name #board{background:transparent
     <div class="board-tools">
       <button id="chaptersBtn" type="button" class="btn" data-diego-nav="back" title="Torna ai percorsi" aria-label="Torna ai percorsi">←</button>
       <button id="again" type="button" class="btn" data-diego-nav="retry" title="Riprova" aria-label="Riprova">↻</button>
-      <span class="bottom-hint pg-visual-instruction" aria-hidden="true"><img src="assets/diegoland/ui/tocco.png" alt="" draggable="false"><span>→</span><span class="pg-arrival-circle" aria-hidden="true"></span></span>
+      <span class="bottom-hint pg-visual-instruction" aria-hidden="true"><img src="assets/diegoland/ui/tocco.png" alt="" draggable="false"><span>RICALCA</span></span>
       <button id="next" type="button" class="btn light" data-diego-nav="next" title="Avanti, salta senza penalità" aria-label="Avanti, salta senza penalità">▶</button>
     </div>
     <div id="teacherTools" class="teacher-tools" hidden>
@@ -392,7 +392,7 @@ function labelButtons(){var c=chapters[state.chapter],mode=effectiveMode();
  document.getElementById('ex-title').textContent=titoloBreve();
  document.getElementById('ex-title').setAttribute('aria-label',title());
  // Suggerimento composto da pittogrammi locali, non da emoji di sistema.
- document.getElementById('ex-subtitle').setAttribute('aria-label',c.levels[state.level][4]||c.title);
+ document.getElementById('ex-subtitle').setAttribute('aria-label','Ricalca il tracciato nel verso che preferisci');
  document.getElementById('ex-counter').textContent=(state.routeIndex+1)+' / '+routeFor(state.chapter).length;
  document.getElementById('easy').textContent=['ASSISTITO','GUIDATO','AUTONOMO'][state.mode];
  document.getElementById('easy').setAttribute('data-mode',String(state.mode));
@@ -473,20 +473,10 @@ function activate(){
   d.outer.setAttribute('opacity',i===state.stroke?[.76,.45,.20][m]:'.12');
  });
  state.samples=state.parts[state.stroke].samples;state.index=0;state.lastMeter=-1;state.lastBell=0;state.down=false;
- var first=state.samples[0],last=state.samples[state.samples.length-1];
- // Cerchio di arrivo, anche per percorsi chiusi come la O.
- var finishRadius=state.deck==='diego'?22:dist(first,last)<8?59:40;
- svg('circle',{'class':'finish-ring',cx:last.x,cy:last.y,r:finishRadius,fill:'#FFF9EC',stroke:'#D1A044','stroke-width':7},markers);
- svg('circle',{'class':'finish-dot',cx:last.x,cy:last.y,r:12,fill:'#D94C4C'},markers);
- // Freccia al punto iniziale, orientata secondo la tangente del percorso.
- var track=state.parts[state.stroke],ahead=track.path.getPointAtLength(Math.min(35,track.length*.14));
- var deg=Math.atan2(ahead.y-first.y,ahead.x-first.x)*180/Math.PI;
- if(!isFinite(deg))deg=0;
- var arrow=svg('g',{'class':'start-arrow',transform:'translate('+first.x+' '+first.y+') rotate('+deg+')'+(state.deck==='diego'?' scale(.58)':'')},markers);
- svg('circle',{cx:0,cy:0,r:40,fill:'#D94C4C',stroke:'#FFF9EC','stroke-width':6},arrow);
- svg('path',{d:'M-17 -16 L10 0 L-17 16',fill:'none',stroke:'#FFF9EC','stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round'},arrow);
- // Il cursore segue il dito e non copre la freccia prima del gesto.
- svg('circle',{id:'cursor',cx:first.x,cy:first.y,r:28,fill:'none',stroke:'#12354E','stroke-width':4,opacity:'.65',visibility:'hidden'},markers);
+ // Nessun punto di partenza o arrivo obbligatorio.
+ var part=state.parts[state.stroke];
+ part.covered=[];part.coveredCount=0;part.validDistance=0;
+ var first=state.samples[0];
  if(state.decorated&&state.deck!=='diego'&&window.PregrafismoScene)PregrafismoScene.placeTraveler(themeIndex(),markers,first);
  document.getElementById('trace-progress').style.width=Math.round(100*state.stroke/state.parts.length)+'%';setMessage('SEGUI')
 }
@@ -506,18 +496,17 @@ function mapEvent(e){
 }
 function dist(a,b){var x=a.x-b.x,y=a.y-b.y;return Math.sqrt(x*x+y*y)}
 function startGesture(ev,id,source){if(state.chapter<0||state.done||state.down)return false;
- state.touchMatrix=null;var pt=mapEvent(ev),target=state.samples[state.index];
- if(!target||dist(pt,target)>Math.max([145,100,65][effectiveMode()],(board.viewBox.baseVal.width/Math.max(1,board.clientWidth))*55)){setMessage('TOCCA');return false}
- stopDemo();state.down=true;state.id=id;state.source=source||'manual';state.inputLast=pt;
- var matrix=state.touchMatrix;
+ state.touchMatrix=null;var pt=mapEvent(ev),matrix=state.touchMatrix;
  state.unitPerPixel=matrix?Math.max(Math.abs(matrix.a),Math.abs(matrix.d)):board.viewBox.baseVal.width/Math.max(1,board.clientWidth);
  state.tolerance=Math.max([100,65,35][effectiveMode()],state.unitPerPixel*[48,32,20][effectiveMode()]);
  state.tolerance2=state.tolerance*state.tolerance;
+ if(nearestDistance2(pt,state.samples)>state.tolerance2){setMessage('RICALCA');return false}
+ stopDemo();state.down=true;state.id=id;state.source=source||'manual';state.inputLast=pt;
  state.brushLast=pt;state.strokeCaptures.push([[Math.round(pt.x),Math.round(pt.y)]]);
  syncInkCanvas(false);if(inkCtx){inkSegment(pt,{x:pt.x+.1,y:pt.y+.1})}
  renderTrace();return true;
 }
-/* Real ink: only touch points that advance sequential path checkpoints can paint.
+/* Real ink is independent of the direction of the model path.
    Splitting sparse touch events into short steps keeps Samsung Tizen responsive. */
 // Il tracciato resta un unico SVG; gli aggiornamenti visivi sono accorpati
 // a ~30 fps per evitare code di rendering sul browser della Samsung Flip.
@@ -537,31 +526,42 @@ function scheduleTrace(){
 function renderTrace(){
  if(state.chapter<0||state.done||state.stroke>=state.parts.length)return;
  var data=state.parts[state.stroke];
- var r=state.index/Math.max(1,state.samples.length-1);
+ var r=data.coveredCount/Math.max(1,state.samples.length);
  // Never repaint the underlying full SVG path while the finger is moving.
  // Its completed state is applied once in completeStroke().
  // Il modello non viene ridipinto finche' il tratto non e' completo.
  var meter=Math.round(100*(state.stroke+r)/state.parts.length);
  if(meter!==state.lastMeter){document.getElementById('trace-progress').style.width=meter+'%';state.lastMeter=meter}
  // Nessun cursore SVG mobile: il tratto canvas segue il dito direttamente.
- if(state.decorated&&state.deck!=='diego'&&window.PregrafismoScene&&!state.down)PregrafismoScene.moveTraveler(state.samples[state.index]);
+
 }
 
-function moveStep(pt){
- if(!state.down||state.done)return;
- // Finestra progressiva come nella pesca: solo distanze al quadrato, nessun DOM.
- var samples=state.samples,lo=state.index,hi=Math.min(samples.length-1,lo+12);
- var best=lo,bestDist=Infinity;
- for(var i=lo;i<=hi;i++){
+function nearestDistance2(pt,samples){
+ var best=Infinity;
+ for(var i=0;i<samples.length;i++){
   var dx=pt.x-samples[i].x,dy=pt.y-samples[i].y,d=dx*dx+dy*dy;
-  if(d<bestDist){bestDist=d;best=i}
+  if(d<best)best=d;
  }
- if(bestDist>state.tolerance2)return;
- state.index=best;
- var r=best/Math.max(1,samples.length-1);
- // Il cerchio deve essere raggiunto dopo il percorso, anche per forme chiuse.
- var end=samples[samples.length-1],ex=pt.x-end.x,ey=pt.y-end.y;
- if(r>=.94&&ex*ex+ey*ey<=state.tolerance2)completeStroke();
+ return best;
+}
+function moveStep(pt,travel){
+ if(!state.down||state.done)return;
+ var part=state.parts[state.stroke],samples=part.samples;
+ var nearest=nearestDistance2(pt,samples);
+ if(nearest>state.tolerance2)return;
+ // Copertura spaziale: ogni campione conta una volta, in qualunque ordine.
+ // Il margine longitudinale resta piccolo anche in modalità assistita.
+ var radius=Math.min(state.tolerance,Math.sqrt(nearest)+18);
+ var radius2=radius*radius;
+ for(var i=0;i<samples.length;i++){
+  if(part.covered[i])continue;
+  var dx=pt.x-samples[i].x,dy=pt.y-samples[i].y;
+  if(dx*dx+dy*dy<=radius2){part.covered[i]=true;part.coveredCount++}
+ }
+ part.validDistance+=travel||0;
+ state.index=Math.max(0,part.coveredCount-1);
+ // Un tocco isolato o un piccolo scarabocchio non completa la forma.
+ if(part.coveredCount/samples.length>=[.88,.92,.95][effectiveMode()]&&part.validDistance>=part.length*.60)completeStroke();
 }
 function moveGesture(ev,id){
  if(!state.down||state.id!==id||state.done)return;
@@ -579,12 +579,13 @@ function moveGesture(ev,id){
   capture.push([Math.round(pt.x),Math.round(pt.y)]);
  }
  // Interpolazione limitata: gestisce eventi touch radi senza sqrt per checkpoint.
- var count=Math.max(1,Math.min(24,Math.ceil(dd/24))),prior=state.index;
- for(var k=1;k<=count;k++){
-  moveStep({x:last.x+dx*k/count,y:last.y+dy*k/count});
+ var count=Math.max(1,Math.min(48,Math.ceil(dd/12))),prior=state.index;
+ if(dd>1)moveStep(last,0);
+ for(var k=1;k<=count&&state.down&&!state.done;k++){
+  moveStep({x:last.x+dx*k/count,y:last.y+dy*k/count},dd/count);
   if(!state.down||state.done)break;
  }
- if(state.down&&!state.done){if(state.index===prior&&dd>state.tolerance)state.errors++;scheduleTrace()}
+ if(state.down&&!state.done){if(state.index===prior&&nearestDistance2(pt,state.samples)>state.tolerance2&&dd>state.tolerance)state.errors++;scheduleTrace()}
  state.inputLast=pt;
 }
 function endGesture(id){if(!state.down||state.id!==id)return;flushTrace();
