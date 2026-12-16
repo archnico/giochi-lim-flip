@@ -262,6 +262,62 @@ try:
     return {count:count,fail:fail};
     """)
     check(result['fail']==[], "Tutti i %d esercizi in verso diretto con pennello marino: %s"%(result['count'],result['fail']))
+    result=js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),F=document.getElementById('trace-fx');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);P.openLevel(0,0);
+    var points=S.samples.slice(),id=9100,starts=P.fxStats().starts;
+    P.startGesture(pt(points[0]),id,'manual');
+    for(var i=1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+    P.endGesture(id);
+    var a=P.fxStats();
+    return {done:S.done,started:a.starts===starts+1,active:a.active,timer:a.timer,count:a.count,
+      width:F.width,height:F.height,overlay:document.getElementById('celebrate').hidden,pointer:getComputedStyle(F).pointerEvents};
+    """)
+    check(result['done'] and result['started'] and result['active'] and result['timer'] and 0<result['count']<=16 and 0<result['width']<=480 and 0<result['height']<=320 and result['overlay'] and result['pointer']=='none',"Premio locale, un ciclo, budget e nessuna sovrapposizione: "+str(result))
+    time.sleep(1.05)
+    check(js("""
+    var P=PregrafismoTest,F=document.getElementById('trace-fx'),a=P.fxStats();
+    return P.state.done&&!a.active&&!a.timer&&F.width===1&&F.height===1&&F.style.display==='none'&&a.frames<=24;
+    """),"Fine premio entro il budget, canvas rilasciato, scheda ancora visibile")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    function finish(id){
+      P.openLevel(0,0);var points=S.samples.slice();
+      P.startGesture(pt(points[0]),id,'manual');
+      for(var i=1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+      P.endGesture(id);return P.fxStats().active;
+    }
+    if(!finish(9101))return false;
+    P.openLevel(0,0);if(P.fxStats().active||P.fxStats().timer)return false;
+    if(!finish(9102))return false;
+    window.dispatchEvent(new Event('resize'));if(P.fxStats().active||P.fxStats().timer)return false;
+    if(!finish(9103))return false;
+    P.chapterMenu();if(P.fxStats().active||P.fxStats().timer)return false;
+    return document.getElementById('trace-fx').style.display==='none';
+    """),"Riprova, resize e menu cancellano gli effetti senza timer orfani")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(false);P.openLevel(0,0);var points=S.samples.slice(),id=9104,starts=P.fxStats().starts;
+    P.startGesture(pt(points[0]),id,'manual');
+    for(var i=1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+    P.endGesture(id);
+    return S.done&&!P.fxStats().active&&P.fxStats().starts===starts;
+    """),"Modalità semplice: successo senza animazione")
+    check(js("""
+    var P=PregrafismoTest,S=P.state,B=document.getElementById('board'),F=document.getElementById('trace-fx');
+    function pt(p){var q=B.createSVGPoint();q.x=p.x;q.y=p.y;var c=q.matrixTransform(B.getScreenCTM());return {clientX:c.x,clientY:c.y}}
+    P.setMarine(true);P.openLevel(0,0);var points=S.samples.slice(),id=9105,original=F.getContext;
+    F.getContext=function(){throw new Error('simulated FX failure')};
+    try{
+      P.startGesture(pt(points[0]),id,'manual');
+      for(var i=1;i<points.length&&S.down;i++)P.moveGesture(pt(points[i]),id);
+      P.endGesture(id);
+      return S.done&&P.fxStats().disabled&&!P.fxStats().active&&!P.fxStats().timer&&F.width===1;
+    }finally{F.getContext=original}
+    """),"Guasto del Canvas premio: esercizio completato e fallback permanente per la sessione")
     print("OK: regressioni Tizen touch superate",flush=True)
 finally:
     if session:
