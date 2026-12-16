@@ -168,6 +168,7 @@ html[data-diego-edition=flip] .gamewrap.lesson-wide{position:relative!important;
 <script>
 const games=[
   {id:'pregrafismo',icon:'✏️',title:'Pregrafismo',desc:'96 percorsi motori'},
+  {id:'diego',icon:'ABC',title:'Diego',desc:'Ripassa il tuo nome in stampatello'},
   {id:'scrivi',icon:'ABC',title:'Lettere e numeri',desc:'26 lettere maiuscole e 10 cifre da tracciare'},
   {id:'parole',icon:'🔤',title:'Componi la parola',desc:'Ascolta e ordina le lettere · senza intrusi'},
   {id:'scacchi',icon:'♖',title:'Scacchi',desc:'Sei pezzi: prendi sottomarini, squali e berretti'},
@@ -247,7 +248,7 @@ function miniCelebration(){
 }
 function point(){var completed=stars===4;stars=Math.min(5,stars+1);refreshScore();miniCelebration();DiegoAudio.play(completed?'fantastico':'bravo')}
 const topics=[
-  {id:'pregrafismo',icon:'✏️',title:'Segni e parole',desc:'Traccia, ascolta, componi',ids:['pregrafismo','scrivi','parole']},
+  {id:'pregrafismo',icon:'✏️',title:'Segni e parole',desc:'Traccia, ascolta, componi',ids:['pregrafismo','scrivi','parole','diego']},
   {id:'acqua',icon:'🌊',title:'Acqua',desc:'Splash! Giochi sensoriali',ids:['acqua']},
   {id:'scacchi',icon:'♖',title:'Scacchi',desc:'Prendi gli oggetti con sei pezzi',ids:['scacchi']},
   {id:'matematica',icon:'🔢',title:'Matematica',desc:'Numeri, quantità e conteggio',ids:['count','numeri','unisci']},
@@ -261,6 +262,7 @@ let topic=null;
 const flipVisual={
   pregrafismo:'assets/diegoland/menu-canonico-v2/pregrafismo.png',
   scrivi:'assets/diegoland/menu-canonico-v2/gabbiano-01.png',
+  diego:'assets/diegoland/menu-canonico-v2/acqua.png',
   parole:'assets/diegoland/menu-canonico-v2/parole.png',
   acqua:'assets/diegoland/menu-canonico-v2/acqua.png',
   animali:'assets/diegoland/carta-v1/squalo-virata.png',
@@ -323,7 +325,7 @@ function openTopic(id){
   main.querySelectorAll('button[data-game]').forEach(function(b){b.onclick=function(){start(b.dataset.game)}});
 }
 
-function start(id){if(id==='count'){location.href='conta-flip-v4.html';return;}if(id==='scrivi'){location.href='pregrafismo.html?raccolta=scrivi';return}if(id==='pregrafismo'){location.href='pregrafismo.html';return}if(id==='parole'){location.href='parole.html';return}if(id==='scacchi'){location.href='scacchi-stelle.html';return}if(id==='acqua'){location.href='acqua.html?game=splash';return}if(id==='numeri'){location.href='trova-il-numero.html';return}if(id==='unisci'){location.href='unisci-quantita.html';return}current=id;stars=0;if(id==='count'){countSolved=0;countRounds=0;countDeck=[];countLast=0;countTouchedAudio=null}if(id==='colori'){coloriSolved=0;coloriDeck=[];coloriStage=0}if(id==='memory'){memoryRounds=0}statusEl.textContent=games.find(g=>g.id===id).title;if(id==='habitat1'||id==='habitat2'){habitatDeck=[];habitatCorrect=0}render()}
+function start(id){if(id==='diego'){location.href='pregrafismo.html?raccolta=diego';return;}if(id==='count'){location.href='conta-flip-v4.html';return;}if(id==='scrivi'){location.href='pregrafismo.html?raccolta=scrivi';return}if(id==='pregrafismo'){location.href='pregrafismo.html';return}if(id==='parole'){location.href='parole.html';return}if(id==='scacchi'){location.href='scacchi-stelle.html';return}if(id==='acqua'){location.href='acqua.html?game=splash';return}if(id==='numeri'){location.href='trova-il-numero.html';return}if(id==='unisci'){location.href='unisci-quantita.html';return}current=id;stars=0;if(id==='count'){countSolved=0;countRounds=0;countDeck=[];countLast=0;countTouchedAudio=null}if(id==='colori'){coloriSolved=0;coloriDeck=[];coloriStage=0}if(id==='memory'){memoryRounds=0}statusEl.textContent=games.find(g=>g.id===id).title;if(id==='habitat1'||id==='habitat2'){habitatDeck=[];habitatCorrect=0}render()}
 function render(){roundToken++;if(current==='match')renderMatch();if(current==='count')renderCount();if(current==='same')renderSame();if(current==='memory')renderMemory();if(current==='odd')renderOdd();if(current==='habitat1'||current==='habitat2')renderHabitat();if(current==='colori')renderColori()}
 
 function layoutLesson(){
