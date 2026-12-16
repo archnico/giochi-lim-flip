@@ -366,10 +366,14 @@ var sessionTimers=[],demoTimer=0,progress={},traceRenderTimer=0,masteryProgress=
 var inkCanvas=document.getElementById('ink-canvas');
 var inkCtx=inkCanvas&&inkCanvas.getContext?inkCanvas.getContext('2d'):null;
 // Preview: optional static decoration. Validation does not read any of these fields.
-var marineEnabled=true,marineFailed=false,marineGap=0,marineLog=[],marineCount=0;
+var marineEnabled=true,marineFailed=false,marineGap=0,marineLog=[],marineCount=0,marineRecent=[];
+ // Fixed recipe, not random: bubbles retain their positions on resize/replay.
+ var MARINE_BUBBLE_PATTERN=[
+  [1,1,1.08],[.64,-1,.76],[.88,1,1.22],[1.10,-1,1.03],[.72,-1,.83],[.92,1,1.15]
+ ];
 var MARINE_MAX=160,MARINE_EVENT_MAX=8,MARINE_LOG_MAX=8192;
 try{marineEnabled=localStorage.getItem('diego-brush-marine-v1')!=='false'}catch(ignore){}
-function resetMarine(){marineFailed=false;marineGap=0;marineLog=[];marineCount=0}
+function resetMarine(){marineFailed=false;marineGap=0;marineLog=[];marineCount=0;marineRecent=[]}
 // Local completion effect. A single bounded timer; no animation in the touch path.
 var fxCanvas=document.getElementById('trace-fx'),fxTimer=0,fxDisabled=false;
 var fxRun=null,fxStarts=0,fxFrames=0,fxLastCount=0,fxLastW=0,fxLastH=0;
@@ -466,29 +470,52 @@ function paintBubble(p){
  var saved=false;
  try{
   inkCtx.save();saved=true;
-  inkCtx.lineWidth=Math.max(.5,p[2]*.15);inkCtx.strokeStyle='#489EA7';inkCtx.fillStyle='#D5F0E9';
-  inkCtx.beginPath();inkCtx.arc(p[0],p[1],p[2],0,Math.PI*2);inkCtx.fill();inkCtx.stroke();
-  inkCtx.fillStyle='#FFF9EC';inkCtx.beginPath();inkCtx.arc(p[0]-p[2]*.30,p[1]-p[2]*.32,p[2]*.23,0,Math.PI*2);inkCtx.fill();
+  // Fine glass rim plus one curved light reflection. Two arcs, as before.
+  var x=p[0],y=p[1],r=p[2];
+  inkCtx.lineWidth=Math.max(.65,r*.115);inkCtx.strokeStyle='#659D9F';
+  inkCtx.fillStyle='rgba(219,244,235,0.82)';
+  inkCtx.beginPath();inkCtx.arc(x,y,r,0,Math.PI*2);inkCtx.fill();inkCtx.stroke();
+  inkCtx.lineWidth=Math.max(.8,r*.16);inkCtx.strokeStyle='#FFF9EC';
+  inkCtx.beginPath();inkCtx.arc(x,y,r*.68,Math.PI*1.03,Math.PI*1.58);inkCtx.stroke();
  }catch(ignore){marineFailed=true}
  finally{if(saved){try{inkCtx.restore()}catch(ignore){marineFailed=true}}}
 }
 function paintLine(a,b){
  inkCtx.beginPath();inkCtx.moveTo(a.x,a.y);inkCtx.lineTo(b.x,b.y);inkCtx.stroke();
 }
+function bubbleHasRoom(x,y,r){
+ // At most six prior stamps; suppress clumps when the finger reverses.
+ for(var j=0;j<marineRecent.length;j++){
+  var p=marineRecent[j],dx=x-p[0],dy=y-p[1],clearance=r+p[2]+2;
+  if(dx*dx+dy*dy<clearance*clearance)return false;
+ }
+ return true;
+}
 function addBubbles(a,b,entry){
  if(!marineEnabled||marineFailed||marineCount>=MARINE_MAX||!state.down)return;
  var dx=b.x-a.x,dy=b.y-a.y,len=Math.sqrt(dx*dx+dy*dy);
  if(!isFinite(len)||len<1)return;
- var unit=Math.max(.15,state.unitPerPixel||1),spacing=Math.max(15,28*unit);
- var radius=Math.max(7,Math.min(15,6*unit)),at=marineGap||spacing,attempts=0;
+ var unit=Math.max(.15,state.unitPerPixel||1),spacing=Math.max(26,39*unit);
+ // Keep a useful apparent size on both a small smartphone and the Flip.
+ var radius=Math.max(9,Math.min(26,10.5*unit));
+ if(state.parts.length>3||state.deck==='scrivi'||state.deck==='diego')radius*=.8;
+ var at=marineGap||spacing,attempts=0,nx=-dy/len,ny=dx/len;
  while(at<=len&&attempts<MARINE_EVENT_MAX&&marineCount<MARINE_MAX){
   attempts++;
   var x=a.x+dx*at/len,y=a.y+dy*at/len;
+  var recipe=MARINE_BUBBLE_PATTERN[marineCount%MARINE_BUBBLE_PATTERN.length];
   if(nearestDistance2({x:x,y:y},state.samples)<=state.tolerance2){
-   // Alternanza discreta e deterministica: il replay rimane identico.
-   var p=[x,y,radius*(marineCount%3===0?1:marineCount%3===1?.78:.9)];entry.bubbles.push(p);marineCount++;paintBubble(p);
+   // Put each bubble beside the pale human stroke, never under the next
+   // straight paintLine call. This also keeps the saturated model legible.
+   var r=radius*recipe[0],offset=recipe[1]*(r+8+Math.max(2,2*unit));
+   var bx=x+nx*offset,by=y+ny*offset;
+   if(bubbleHasRoom(bx,by,r)){
+    var p=[bx,by,r];entry.bubbles.push(p);marineCount++;
+    marineRecent.push(p);if(marineRecent.length>6)marineRecent.shift();
+    paintBubble(p);
+   }
   }
-  at+=spacing;if(marineFailed)break;
+  at+=spacing*recipe[2];if(marineFailed)break;
  }
  // Sparse events never create an animation backlog.
  marineGap=at>len?at-len:spacing;
