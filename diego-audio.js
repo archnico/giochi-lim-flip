@@ -2,12 +2,12 @@
 (function (w, d) {
   'use strict';
   var names = { bravo: 'bravo.wav', fantastico: 'fantastico.wav', stella: 'stella.wav', bolle: 'bolle.wav', successo: 'successo.wav' };
-  var player=null, lastPlay=0, busy=false;
+  var player=null, lastPlay=0, busy=false, voiceToken=0;
   var enabled = true, button = null, listeners = [], sequence = 0;
   try { enabled = w.localStorage.getItem('diego-audio-enabled') !== 'false'; } catch (ignore) {}
   function report(e) { if (w.DiegoRuntime) w.DiegoRuntime.record('audio', e && e.name || 'Risorsa non disponibile'); }
   function reset(a) { try { a.pause(); } catch (ignore) {} try { a.currentTime = 0; } catch (ignore) {} }
-  function stop() { sequence++; busy=false; if(player){player._diegoDone=null;player._diegoError=null;reset(player);} }
+  function stop() { stopSpeech(); sequence++; busy=false; if(player){player._diegoDone=null;player._diegoError=null;reset(player);} }
   function release(a) { if(player!==a)return; stop(); player=null; try {a.removeAttribute('src');a.load();}catch(ignore){} }
   function updateButton() {
     if (!button) return;
@@ -21,9 +21,13 @@
     if (!enabled) stop();
     updateButton(); listeners.slice().forEach(function (fn) { try { fn(enabled); } catch (e) { report(e); } });
   }
+  // Il suono di fine esercizio non va perso se il bambino tocca in fretta:
+  // ha la precedenza sul rinforzo breve ancora in corso.
+  var finale = { fantastico: true, successo: true };
   function play(name) {
     if (!names[name]) return false;
-    return playFile('assets/suoni/'+names[name]);
+    var url='assets/suoni/'+names[name];
+    return playFile(url, finale[name] && !(player && !player.paused && player._diegoName===url) ? {interrupt:true} : undefined);
   }
   function playFile(url, options) {
     options=options||{};
@@ -52,6 +56,31 @@
       return true;
     } catch (e) { report(e);if(player)release(player);return false; }
   }
+  function stopSpeech() {
+    voiceToken++;
+    try { if (w.speechSynthesis) w.speechSynthesis.cancel(); } catch (ignore) {}
+  }
+  function speakLocal(text, options) {
+    if (!enabled || d.hidden || !w.speechSynthesis || !w.SpeechSynthesisUtterance) return false;
+    options=options||{};
+    try {
+      var voice=w.speechSynthesis.getVoices().filter(function (item) {
+        return item.localService===true && /^it(?:-|$)/i.test(item.lang);
+      })[0];
+      if (!voice) return false;
+      stopSpeech();
+      var token=voiceToken, utterance=new w.SpeechSynthesisUtterance(text);
+      utterance.voice=voice; utterance.lang=voice.lang;
+      utterance.rate=options.rate||.85; utterance.volume=options.volume||.9;
+      utterance.onend=function () { if (token===voiceToken && options.done) options.done(); };
+      utterance.onerror=function () {
+        if (token!==voiceToken) return;
+        report({name:'Sintesi locale'}); if (options.done) options.done();
+      };
+      w.speechSynthesis.speak(utterance);
+      return true;
+    } catch (e) { report(e); return false; }
+  }
   function init() {
     if (d.documentElement.getAttribute('data-diego-audio-no-toggle')==='true' || d.getElementById('diego-audio-toggle') || d.getElementById('sound')) return;
     button = d.createElement('button'); button.type = 'button'; button.id = 'diego-audio-toggle';
@@ -62,7 +91,7 @@
     button.onclick = function () { setEnabled(!enabled); if (enabled) play('bravo'); };
     updateButton();
   }
-  w.DiegoAudio = { play: play, playFile: playFile, stopFile: function(url){if(player&&player._diegoName===url)stop();}, stop: stop, setEnabled: setEnabled, isEnabled: function () { return enabled; },
+  w.DiegoAudio = { play: play, speakLocal: speakLocal, stopSpeech: stopSpeech, playFile: playFile, stopFile: function(url){if(player&&player._diegoName===url)stop();}, stop: stop, setEnabled: setEnabled, isEnabled: function () { return enabled; },
     subscribe: function (fn) { listeners.push(fn); fn(enabled); return function () { var i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); }; } };
   w.addEventListener('storage', function (e) { if (e.key === 'diego-audio-enabled') setEnabled(e.newValue !== 'false'); });
   w.addEventListener('pagehide', stop);

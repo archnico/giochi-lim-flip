@@ -1,26 +1,27 @@
 /* Diego: navigation sized for physical touch on Samsung Flip. */
 @media (min-width:800px) and (min-height:500px){
-html body header button:not([hidden]),html body header a,html body .top .toolbar button:not([hidden]),html body .top a.back,html body .top .adult-options>summary{
+html body header button:not([hidden]),html body header a,html body .top .toolbar button:not([hidden]),html body .top a.back,html body .top .adult-options>summary,html body .top .top-actions>button{
  box-sizing:border-box!important;flex:0 0 auto!important;
  min-width:92px!important;min-height:84px!important;
  padding:8px 12px!important;background-size:64px 64px!important;
  touch-action:manipulation;
 }
-html body header .iconbtn,html body header .tool,html body header #diego-audio-toggle,html body .top .toolbar .btn,html body .top .toolbar .tool,html body .top a.back,html body header a{
+html body header .iconbtn,html body header .tool,html body header #diego-audio-toggle,html body .top .toolbar .btn,html body .top .toolbar .tool,html body .top a.back,html body header a,html body .top .top-actions>button{
  width:92px!important;height:84px!important;
 }
 html body header .toolbar,html body .top .toolbar,html body header .right,html body header .nav{
  flex-shrink:0!important;align-items:center;
 }
 html body header .toolbar>button+button,html body .top .toolbar>button+button,html body header .right>button+button,html body header .nav>button+button{margin-left:10px!important}
+html.diego-noflexgap body header .toolbar>button+button,html.diego-noflexgap body .top .toolbar>button+button,html.diego-noflexgap body header .right>button+button{margin-left:22px!important}
 html body #head #home,html body #head #full{min-width:92px!important;text-align:center}
 html body #head #home{display:flex;align-items:center;justify-content:center}
 }
 @media (min-width:1500px) and (min-height:800px){
-html body header button:not([hidden]),html body header a,html body .top .toolbar button:not([hidden]),html body .top a.back,html body .top .adult-options>summary{
+html body header button:not([hidden]),html body header a,html body .top .toolbar button:not([hidden]),html body .top a.back,html body .top .adult-options>summary,html body .top .top-actions>button{
  min-width:128px!important;min-height:108px!important;background-size:82px 82px!important;
 }
-html body header .iconbtn,html body header .tool,html body header #diego-audio-toggle,html body .top .toolbar .btn,html body .top .toolbar .tool,html body .top a.back,html body header a{width:128px!important;height:108px!important}
+html body header .iconbtn,html body header .tool,html body header #diego-audio-toggle,html body .top .toolbar .btn,html body .top .toolbar .tool,html body .top a.back,html body header a,html body .top .top-actions>button{width:128px!important;height:108px!important}
 html body #head #home,html body #head #full{min-width:128px!important}
 }
 @media (min-width:800px) and (min-height:500px){

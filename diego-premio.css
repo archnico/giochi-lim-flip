@@ -5,6 +5,8 @@
 #celebrate.diego-premio-attivo .reward-sub { display: none !important; }
 #reward.diego-premio-attivo { width: 100%; max-width: 100%; }
 .diego-premio-play {
+  width:98%;
+  max-width:780px;
   width: min(98%, 780px);
   margin: 0 auto;
   position: relative;
@@ -12,11 +14,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  grid-gap:1.5vw;
   gap: clamp(7px, 1.5vw, 22px);
   pointer-events: auto;
 }
 .diego-premio-oggetto {
+  width:12vw;
   width: clamp(82px, 12vw, 215px);
+  height:15vh;
   height: clamp(92px, 15vh, 188px);
   padding: 7px;
   border: 3px solid #B4CDC2;
@@ -39,7 +44,6 @@
 }
 .diego-premio-oggetto:active { transform: translateY(3px) scale(.96); }
 .diego-premio-oggetto:focus-visible { outline: 5px solid #F99D1B; outline-offset: 3px; }
-.diego-premio-oggetto.diego-premio-salta { animation: diego-premio-ballo .62s ease-out both; }
 .diego-premio-bolle {
   position: absolute;
   top: -38px;
@@ -51,18 +55,6 @@
   opacity: 0;
   pointer-events: none;
 }
-.diego-premio-bolle.diego-premio-bolle-on { animation: diego-premio-bolle .75s ease-out both; }
-@keyframes diego-premio-ballo {
-  0% { transform: scale(1) rotate(0); }
-  35% { transform: translateY(-20px) scale(1.12) rotate(-9deg); }
-  70% { transform: translateY(-6px) rotate(7deg); }
-  100% { transform: translateY(0) scale(1) rotate(0); }
-}
-@keyframes diego-premio-bolle {
-  0% { opacity: 0; transform: translateY(14px) scale(.6); }
-  25% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-60px) scale(1.25); }
-}
 /* Il comando avanti e' un diritto: visibile anche prima di risolvere. */
 #play .board-tools #next {
   margin-left: auto;
@@ -73,6 +65,7 @@
   border: 4px solid #F99D1B;
   border-radius: 23px;
   box-shadow: 0 6px 0 #B67F3F;
+  font-size:3.6vw;
   font-size: clamp(32px, 3.6vw, 56px);
   padding: 4px 22px;
   line-height: 1;
@@ -85,6 +78,7 @@
   border-radius: 20px;
   box-shadow: 0 6px 0 #B67F3F;
   min-height: 76px;
+  font-size:3.5vw;
   font-size: clamp(32px, 3.5vw, 52px);
   line-height: 1;
 }
@@ -98,14 +92,17 @@
   border: 4px solid #F99D1B;
   color: #12354E;
   box-shadow: 0 5px 0 #B67F3F;
+  font-size:3vw;
   font-size: clamp(25px, 3vw, 40px);
   line-height: 1;
   padding: 4px 20px;
 }
 @media (max-width: 720px) {
-  .diego-premio-play { gap: 6px; width: 100%; }
+  .diego-premio-play { grid-gap:6px; gap: 6px; width: 100%; }
   .diego-premio-oggetto {
+    width:24vw;
     width: clamp(76px, 24vw, 116px);
+    height:13vh;
     height: clamp(74px, 13vh, 104px);
     border-width: 2px;
     border-radius: 16px;
@@ -120,11 +117,6 @@
   #play .board-tools #next { min-height: 49px; }
   #game .controls #next { min-height: 49px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .diego-premio-oggetto.diego-premio-salta,
-  .diego-premio-bolle.diego-premio-bolle-on { animation: none; }
-}
-
 /* 2026-12-15: geometry measured in px, outside clipping ancestors.
    All motion stays inside its allocated tile, including on legacy Tizen. */
 .diego-premio-portal {background:#FFF9EC;border:0;border-radius:26px;box-shadow:0 10px 24px #12354E70;pointer-events:none;}

@@ -14,30 +14,31 @@ button:focus-visible{outline:5px solid #fff07e;outline-offset:3px}
 #app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;
  background:radial-gradient(circle at 85% 7%,#72ced0 0,#33b8ab 21%,transparent 45%),
  linear-gradient(135deg,#114f74 0%,#127d93 48%,#3aa886 100%)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 20px;
+.top{display:flex;align-items:center;justify-content:space-between;grid-gap:14px;gap:14px;padding:11px 20px;
  background:#0b4764dd;border-bottom:3px solid #8ae6dc;min-height:76px;flex:none}
-.brand{font-weight:900;font-size:clamp(28px,2.6vw,46px);letter-spacing:.04em}
+.brand{font-weight:900;font-size:2.6vw;font-size:clamp(28px,2.6vw,46px);letter-spacing:.04em}
 .brand small{font-size:.58em;font-weight:700;color:#d3ffff;letter-spacing:0}
-.toolbar{display:flex;gap:12px;align-items:center}
+.toolbar{display:flex;grid-gap:12px;gap:12px;align-items:center}
 .tool{min-height:53px;min-width:105px;border-radius:17px;border:3px solid #b2eeea;
- background:#17677b;color:#fff;font-size:clamp(17px,1.25vw,23px);font-weight:800;padding:8px 15px}
+ background:#17677b;color:#fff;font-size:1.25vw;font-size:clamp(17px,1.25vw,23px);font-weight:800;padding:8px 15px}
 .tool:active,.tile:active{transform:scale(.97)}
 .tool.light{color:#17364e;background:#fff1a3;border-color:#fffbd7}
 #screen{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;padding:16px 24px}
-#intro{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;
+#intro{display:flex;flex-direction:column;justify-content:center;align-items:center;grid-gap:18px;gap:18px;
  width:100%;max-width:1100px;text-align:center}
-#intro .land{font-size:clamp(96px,16vw,230px);filter:drop-shadow(0 14px 12px #03425c55);line-height:1}
-#intro h1{font-size:clamp(43px,5vw,82px);margin:0;line-height:1.06}
-#intro p{font-size:clamp(20px,2vw,34px);margin:0}
+#intro .land{font-size:16vw;font-size:clamp(96px,16vw,230px);filter:drop-shadow(0 14px 12px #03425c55);line-height:1}
+#intro h1{font-size:5vw;font-size:clamp(43px,5vw,82px);margin:0;line-height:1.06}
+#intro p{font-size:2vw;font-size:clamp(20px,2vw,34px);margin:0}
 .bigbtn{border:4px solid #fff6ca;border-radius:25px;background:#ffe589;color:#233b4e;
+ font-size:2.35vw;
  font-size:clamp(24px,2.35vw,39px);font-weight:900;padding:17px 40px;min-height:79px;
  box-shadow:0 9px 0 #b27d31,0 15px 25px #00455f45}
 .bigbtn:active{box-shadow:0 3px 0 #b27d31;transform:translateY(5px)}
-#game{width:100%;max-width:1800px;display:flex;flex-direction:column;gap:10px;min-height:0}
-.heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:none}
-.heading h1{margin:0;font-size:clamp(30px,3.1vw,55px);line-height:1.1}
-#counter{font-size:clamp(19px,1.7vw,30px);font-weight:800;white-space:nowrap}
-.playfield{flex:1;min-height:0;display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.55fr);gap:20px}
+#game{width:100%;max-width:1800px;display:flex;flex-direction:column;grid-gap:10px;gap:10px;min-height:0}
+.heading{display:flex;align-items:center;justify-content:space-between;grid-gap:14px;gap:14px;flex:none}
+.heading h1{margin:0;font-size:3.1vw;font-size:clamp(30px,3.1vw,55px);line-height:1.1}
+#counter{font-size:1.7vw;font-size:clamp(19px,1.7vw,30px);font-weight:800;white-space:nowrap}
+.playfield{flex:1;min-height:0;display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.55fr);grid-gap:20px;gap:20px}
 .scene{position:relative;min-height:0;border-radius:32px;border:5px solid #d7fff7;background:
  radial-gradient(circle at 80% 17%,#fff2a8 0 9%,transparent 9.5%),
  linear-gradient(180deg,#a7edf1 0 57%,#61c5aa 57% 73%,#2d9c8e 73%);
@@ -45,16 +46,18 @@ button:focus-visible{outline:5px solid #fff07e;outline-offset:3px}
 .scene:before{content:"";position:absolute;bottom:-22%;left:-12%;width:74%;height:44%;background:#36aa98;border-radius:50%;opacity:.9}
 .scene:after{content:"";position:absolute;bottom:-23%;right:-20%;width:90%;height:47%;background:#50c0ab;border-radius:50%;opacity:.8}
 #picture{display:flex;align-items:center;justify-content:center;width:88%;height:87%;z-index:1;
+ font-size:18vw;
  font-size:clamp(130px,18vw,310px);filter:drop-shadow(0 13px 11px #18526a40)}
 #picture img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;
  background:#f7fcf9;border-radius:25px;border:5px solid #fff;box-shadow:0 10px 25px #18506c50}
 .wordside{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ grid-gap:3vh;
  gap:clamp(12px,3vh,28px);padding:16px 12px;border-radius:32px;background:#0b456692;
  border:4px solid #a6e6e4;box-shadow:0 8px 25px #04405155}
-.instruction{font-size:clamp(23px,2.1vw,37px);font-weight:900;text-align:center}
-#slots,#tiles{display:flex;gap:clamp(5px,.75vw,16px);align-items:center;justify-content:center;width:100%}
-.slot,.tile{flex:1 1 0;max-width:155px;min-width:0;height:clamp(79px,12.5vh,150px);border-radius:23px;
- display:flex;align-items:center;justify-content:center;font-size:clamp(48px,6.2vw,112px);
+.instruction{font-size:2.1vw;font-size:clamp(23px,2.1vw,37px);font-weight:900;text-align:center}
+#slots,#tiles{display:flex;grid-gap:.75vw;gap:clamp(5px,.75vw,16px);align-items:center;justify-content:center;width:100%}
+.slot,.tile{flex:1 1 0;max-width:155px;min-width:0;height:12.5vh;height:clamp(79px,12.5vh,150px);border-radius:23px;
+ display:flex;align-items:center;justify-content:center;font-size:6.2vw;font-size:clamp(48px,6.2vw,112px);
  font-weight:900;line-height:1;user-select:none;-webkit-user-select:none}
 .slot{border:4px dashed #f9e5aa;background:#ffffff22;color:#fff}
 .slot.filled{border:4px solid #eafcf9;background:#d9faed;color:#1a586a;box-shadow:0 6px 0 #118d89}
@@ -67,16 +70,16 @@ button:focus-visible{outline:5px solid #fff07e;outline-offset:3px}
 .tile.hint{animation:glow .7s ease-in-out 2}
 @keyframes glow{0%,100%{filter:none}50%{filter:brightness(1.25);transform:translateY(-7px)}}
 #tiles.locked{visibility:hidden}
-.controls{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;flex:none}
+.controls{display:flex;grid-gap:16px;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;flex:none}
 .controls .tool{min-height:62px;min-width:130px}
-#reward{font-size:clamp(62px,7vw,132px);text-align:center;line-height:1;color:#ffe984;
+#reward{font-size:7vw;font-size:clamp(62px,7vw,132px);text-align:center;line-height:1;color:#ffe984;
  text-shadow:0 5px 22px #fff7;animation:rewardpop .5s ease-out}
 @keyframes rewardpop{0%{transform:scale(.35);opacity:0}75%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
 #next{background:#b4f0ae;color:#16564a;border-color:#ecffea;box-shadow:0 6px 0 #40977d}
-@media(max-width:950px){#screen{padding:9px}.playfield{gap:10px;grid-template-columns:minmax(160px,.75fr) minmax(0,1.5fr)}.scene,.wordside{border-radius:21px;border-width:3px}.slot,.tile{border-radius:15px;height:clamp(67px,12vh,110px);font-size:clamp(38px,6.4vw,75px);border-width:3px}.wordside{padding:8px}}
-@media(max-width:650px){.top{min-height:62px;padding:6px 9px}.brand{font-size:22px}.brand small{display:none}.toolbar{gap:5px}.tool{min-height:44px;min-width:70px;font-size:14px;padding:5px 8px;border-radius:12px;border-width:2px}
-#game{gap:5px}.heading h1{font-size:22px}.playfield{display:flex;flex-direction:column;gap:7px}.scene{flex:1 1 37%;min-height:0}.wordside{flex:1 1 63%;gap:10px;padding:9px}.slot,.tile{height:clamp(55px,10vh,88px);font-size:clamp(31px,10vw,60px);border-radius:12px}.controls{gap:6px}.controls .tool{min-width:85px;min-height:48px}.instruction{font-size:20px}#reward{font-size:56px}#picture{font-size:115px}#picture img{width:auto;max-width:90%;object-fit:contain}}
-@media(max-height:600px){#screen{padding:5px}.top{min-height:53px;padding:4px 9px}.slot,.tile{height:69px}.wordside{gap:8px;padding:7px}.controls .tool{min-height:43px}.instruction{font-size:20px}}
+@media(max-width:950px){#screen{padding:9px}.playfield{grid-gap:10px;gap:10px;grid-template-columns:minmax(160px,.75fr) minmax(0,1.5fr)}.scene,.wordside{border-radius:21px;border-width:3px}.slot,.tile{border-radius:15px;height:12vh;height:clamp(67px,12vh,110px);font-size:6.4vw;font-size:clamp(38px,6.4vw,75px);border-width:3px}.wordside{padding:8px}}
+@media(max-width:650px){.top{min-height:62px;padding:6px 9px}.brand{font-size:22px}.brand small{display:none}.toolbar{grid-gap:5px;gap:5px}.tool{min-height:44px;min-width:70px;font-size:14px;padding:5px 8px;border-radius:12px;border-width:2px}
+#game{grid-gap:5px;gap:5px}.heading h1{font-size:22px}.playfield{display:flex;flex-direction:column;grid-gap:7px;gap:7px}.scene{flex:1 1 37%;min-height:0}.wordside{flex:1 1 63%;grid-gap:10px;gap:10px;padding:9px}.slot,.tile{height:10vh;height:clamp(55px,10vh,88px);font-size:10vw;font-size:clamp(31px,10vw,60px);border-radius:12px}.controls{grid-gap:6px;gap:6px}.controls .tool{min-width:85px;min-height:48px}.instruction{font-size:20px}#reward{font-size:56px}#picture{font-size:115px}#picture img{width:auto;max-width:90%;object-fit:contain}}
+@media(max-height:600px){#screen{padding:5px}.top{min-height:53px;padding:4px 9px}.slot,.tile{height:69px}.wordside{grid-gap:8px;gap:8px;padding:7px}.controls .tool{min-height:43px}.instruction{font-size:20px}}
 @media(prefers-reduced-motion:reduce){#reward,.tile.hint{animation:none}}
 </style>
 <link rel="stylesheet" href="parole-layout.css">
@@ -84,7 +87,7 @@ button:focus-visible{outline:5px solid #fff07e;outline-offset:3px}
 <link rel="stylesheet" href="diego-premio.css">
 <link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita-carta-v1.css"><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"><style>
 @media(min-width:800px) and (min-height:500px){
-#wordControls{display:flex!important;justify-content:space-between!important;gap:8px;grid-gap:8px}
+#wordControls{display:flex!important;justify-content:space-between!important;grid-gap:8px;gap:8px;grid-gap:8px}
 #wordControls .tool{min-height:64px!important;flex:1 1 0;max-width:none!important}
 #wordControls:not(.expanded) #undo,#wordControls:not(.expanded) #reset,#wordControls:not(.expanded) #prev{display:none!important}
 #wordControls #wordTools{flex:0 0 84px}
@@ -129,7 +132,7 @@ button:focus-visible{outline:5px solid #fff07e;outline-offset:3px}
 </section>
 </main>
 </div>
-<script src="diego-audio.js"></script>
+<script src="diego-runtime.js"></script><script src="diego-audio.js"></script>
 <script src="diego-bestiario.js"></script><script src="diego-premio-carta-v1.js"></script>
 <script src="diego-lessico-carta-v1.js"></script>
 <script>
@@ -140,7 +143,7 @@ var serie=/(?:^|[?&])serie=2(?:&|$)/.test(location.search)?2:1;
 function gradedWords(items){return items.slice().sort(function(a,b){return a.word.length-b.word.length})}
 var words=gradedWords(window.DiegoLessico.parole(serie));
 var index=0,tiles=[],chosen=[],active=false,done=false,attempts=0;
-var currentSound=null,audioToken=0,revealTimer=0;
+var audioToken=0,revealTimer=0;
 function $(id){return document.getElementById(id)}
 function clear(n){while(n.firstChild)n.removeChild(n.firstChild)}
 function htmlButton(parent,label,klass,i){
@@ -149,10 +152,8 @@ function htmlButton(parent,label,klass,i){
  b.onclick=function(){choose(i)};parent.appendChild(b);return b;
 }
 function stopVoice(){
- audioToken++;clearTimeout(revealTimer);
+ audioToken++;clearTimeout(revealTimer);revealTimer=0;
  if(window.DiegoAudio)DiegoAudio.stop();
- if(currentSound){try{currentSound.pause();currentSound.currentTime=0}catch(e){}currentSound=null}
- try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
 }
 function available(){return !window.DiegoAudio||window.DiegoAudio.isEnabled()}
 function unlock(){
@@ -171,23 +172,14 @@ function speak(){
  if(!available()){unlock();return}
  function finish(){
   if(finished||token!==audioToken)return;
-  finished=true;clearTimeout(revealTimer);
+  finished=true;clearTimeout(revealTimer);revealTimer=0;
   if(!done)unlock();
  }
  // Watchdog sul browser Tizen: l'audio non deve mai bloccare l'esercizio.
  revealTimer=setTimeout(finish,1000);
  function fallback(){
   if(finished||token!==audioToken)return;
-  try{
-   if(window.speechSynthesis&&typeof window.SpeechSynthesisUtterance==='function'){
-    var u=new SpeechSynthesisUtterance(words[index].word.toLowerCase());
-    u.lang='it-IT';u.rate=.85;u.volume=.9;
-    u.onend=finish;u.onerror=finish;
-    window.speechSynthesis.speak(u);
-    return;
-   }
-  }catch(e){}
-  finish();
+  if(!DiegoAudio.speakLocal(words[index].word.toLowerCase(),{done:finish}))finish();
  }
  try{
   if(!window.DiegoAudio||!DiegoAudio.playFile('assets/parole/'+words[index].word.toLowerCase()+'.mp3',{interrupt:true,volume:.95,done:finish,error:fallback}))fallback();
@@ -238,7 +230,7 @@ function nudge(){
 }
 var nextWordTimer=0;
 function win(){
- done=true;stopVoice();$('instruction').textContent='';
+ done=true;DiegoRuntime.outcome('parole','ok');stopVoice();$('instruction').textContent='';
  $('tiles').hidden=true;$('reward').hidden=false;$('reward').textContent='';$('undo').disabled=true;
  $('listen').disabled=false;
  if(window.DiegoAudio)window.DiegoAudio.playFile('assets/suoni/bravo.wav',{interrupt:true});
@@ -269,10 +261,10 @@ begin();
 $('listen').onclick=function(){if(done&&window.DiegoAudio)window.DiegoAudio.stop();speak()};
 $('undo').onclick=function(){if(done||!chosen.length)return;chosen.pop();refreshSlots();renderTiles();$('undo').disabled=!chosen.length};
 $('reset').onclick=load;
-$('next').onclick=function(){next(1)};
+$('next').onclick=function(){if(active&&!done)DiegoRuntime.outcome('parole','salta');next(1)};
 $('prev').onclick=function(){next(-1)};
 $('home').onclick=function(){stopVoice();location.href='index.html'};
-$('fullscreen').onclick=function(){var e=document.documentElement;try{if(document.fullscreenElement){document.exitFullscreen()}else if(e.requestFullscreen){e.requestFullscreen()}}catch(x){}};
+$('fullscreen').onclick=DiegoRuntime.fullscreen;
 function updateSound(){
  var enabled=available();
  $('sound').textContent=enabled?'🔊':'🔇';

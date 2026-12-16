@@ -37,3 +37,12 @@ html body header #diego-audio-toggle,html body .top #diego-audio-toggle,html bod
 html body summary[data-diego-nav]{list-style:none;min-width:48px;min-height:44px}
 html body summary[data-diego-nav]::-webkit-details-marker{display:none}
 html body #stageBack[data-diego-nav],html body #stageNext[data-diego-nav]{min-height:44px;min-width:44px;background-size:32px 32px!important}
+/* Senza testo, questi comandi restavano piccoli (38-58 px). Solo loro: una soglia uguale per
+   tutti ridurrebbe le frecce che i giochi disegnano gia' grandi. */
+html body .bottom #again{min-width:44px}
+@media(min-width:800px) and (min-height:500px){
+ html body .bottom #again,html body .board-tools button#again{min-width:64px;min-height:64px}
+ html body footer #reset{min-height:64px}
+ html body button#backTopic{min-width:64px;min-height:64px}
+ html body .teacher-panel #stageBack[data-diego-nav],html body .teacher-panel #stageNext[data-diego-nav]{min-height:64px}
+}

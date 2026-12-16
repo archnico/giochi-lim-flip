@@ -8,14 +8,15 @@ html[data-diego-edition=flip] .flip-games .flip-card,
 html[data-diego-page=pregrafismo] .chapter,
 html[data-diego-game=numeri] .chapter {box-sizing:border-box;padding:12px;min-width:0}
 html[data-diego-page=pregrafismo] .chapter,
-html[data-diego-game=numeri] .chapter {gap:0;--diego-gap:0px}
+html[data-diego-game=numeri] .chapter {grid-gap:0;gap:0}
 html[data-diego-page=pregrafismo] .chapter .symbol,
 html[data-diego-game=numeri] .chapter .symbol {margin-bottom:8px}
 html[data-diego-edition=web] #slots,html[data-diego-edition=web] #tiles {
- gap:0;--diego-gap:0px
+ grid-gap:0;
+ gap:0
 }
 html[data-diego-edition=web] #slots>*+*,html[data-diego-edition=web] #tiles>*+* {margin-left:8px}
-html[data-diego-edition=web] .wordside {--diego-gap:12px;gap:12px}
+html[data-diego-edition=web] .wordside {grid-gap:12px;gap:12px}
 html[data-diego-edition=web] .playfield {grid-gap:16px;gap:16px}
 html[data-diego-game=colori] .main,html[data-diego-game=colori] .choices,
 html[data-diego-edition=flip] .colori-board,html[data-diego-edition=flip] .colori-choices {
@@ -28,3 +29,26 @@ html[data-diego-edition=flip] .colori-board,html[data-diego-edition=flip] .color
  html[data-diego-edition=web] #slots>*+*,html[data-diego-edition=web] #tiles>*+* {margin-left:5px}
  html[data-diego-edition=web] .playfield {grid-gap:9px;gap:9px}
 }
+
+/* Samsung Tizen 5 ignora `gap` nei contenitori flex: stessi spazi con i margini.
+   La classe la mette diego-runtime.js solo dove serve; altrove non cambia nulla. */
+.diego-noflexgap header>*+*,.diego-noflexgap .top>*+*{margin-left:12px}
+.diego-noflexgap .toolbar>*+*,.diego-noflexgap .right>*+*,.diego-noflexgap .top-actions>*+*,
+.diego-noflexgap .gamehead>*+*,.diego-noflexgap .hud>*+*,.diego-noflexgap .pg-visual-instruction>*+*,
+.diego-noflexgap .heading>*+*,.diego-noflexgap .teacher-steps>*+*,.diego-noflexgap .modes>*+*,
+html.diego-noflexgap[data-diego-game=numeri] .controls>*+*{margin-left:10px}
+.diego-noflexgap .bottom>*+*,.diego-noflexgap #footer>*+*,.diego-noflexgap .progressbox>*+*{margin-left:14px}
+.diego-noflexgap .score>*+*{margin-left:4px}
+.diego-noflexgap .quantity-tile>*+*{margin-left:1.2vw}
+.diego-noflexgap .gamewrap>*+*{margin-top:18px}
+.diego-noflexgap #game>*+*,.diego-noflexgap .wordside>*+*,html.diego-noflexgap[data-diego-game=scacchi] .controls>*+*{margin-top:12px}
+.diego-noflexgap #play>*+*,.diego-noflexgap #menu>*+*,.diego-noflexgap #page>*+*,.diego-noflexgap #pool>*+*,
+.diego-noflexgap .teacher-panel>*+*{margin-top:8px}
+/* contenitori che vanno a capo: meta' spazio per lato */
+.diego-noflexgap .deck-tabs>*,.diego-noflexgap #teacherTools>*,.diego-noflexgap .pick>*,.diego-noflexgap #wordControls>*{margin:4px}
+@media(max-width:700px),(max-height:540px){
+ .diego-noflexgap .toolbar>*+*,.diego-noflexgap .hud>*+*,.diego-noflexgap .bottom>*+*{margin-left:5px}
+ .diego-noflexgap .gamewrap>*+*,.diego-noflexgap #game>*+*,.diego-noflexgap .wordside>*+*{margin-top:8px}
+}
+/* Telefono: la freccia Avanti, fissa in basso a destra, non copre il rubinetto. */
+@media(max-width:700px){html[data-diego-game=acqua] #pool .tapbtn{min-width:0;width:calc(100% - 92px);align-self:flex-start}}

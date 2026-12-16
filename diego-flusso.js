@@ -10,6 +10,7 @@
     } catch (ignore) { return []; }
   }
   function append(name, outcome) {
+    if (w.DiegoRuntime) w.DiegoRuntime.outcome(name, outcome);
     var a = historyFor(name);
     a.push(outcome);
     if (a.length > LIMIT) a = a.slice(-LIMIT);

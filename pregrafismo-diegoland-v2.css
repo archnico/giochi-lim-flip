@@ -79,6 +79,7 @@ html[data-diego-page="pregrafismo"] .pg-intro-illustration {
 }
 html[data-diego-page="pregrafismo"] .pg-visual-instruction {
   display:inline-flex;align-items:center;justify-content:center;
+  grid-gap:12px;
   gap:12px;margin:0;color:var(--pg-deep);
   font-size:27px;font-weight:900;line-height:1;
 }
@@ -87,6 +88,7 @@ html[data-diego-page="pregrafismo"] .pg-visual-instruction img {
   pointer-events:none;user-select:none;
 }
 html[data-diego-page="pregrafismo"] .pg-small-cue {
+  grid-gap:8px;
   gap:8px;font-size:23px;
 }
 html[data-diego-page="pregrafismo"] .pg-small-cue img {
@@ -214,6 +216,7 @@ html[data-diego-page="pregrafismo"] #celebrate .reward-medal {
    width:49px;height:47px;
  }
  html[data-diego-page="pregrafismo"] .pg-visual-instruction {
+   grid-gap:6px;
    gap:6px;font-size:20px;
  }
  html[data-diego-page="pregrafismo"] .pg-visual-instruction img {
@@ -225,7 +228,7 @@ html[data-diego-page="pregrafismo"] #celebrate .reward-medal {
  html[data-diego-page="pregrafismo"] #toolToggle {
    min-width:55px;font-size:12px;padding:5px 4px;
  }
- html[data-diego-page="pregrafismo"] .top .toolbar {gap:3px}
+ html[data-diego-page="pregrafismo"] .top .toolbar {grid-gap:3px;gap:3px}
  html[data-diego-page="pregrafismo"] .board-wrap {
    border-width:3px;border-radius:16px;
  }

@@ -10,40 +10,40 @@
 html,body{margin:0;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
 body{overflow:hidden;touch-action:manipulation}
 button{font-family:inherit;cursor:pointer;touch-action:manipulation}
-.page{height:100vh;min-height:0;display:flex;flex-direction:column;/*diego-fallback*/--diego-gap:8px;grid-gap:8px;/*end-fallback*/gap:8px;/*diego-fallback*/padding:12px 2.5vw 14px;/*end-fallback*/padding:12px clamp(12px,2.5vw,36px) 14px}
-.top{display:flex;align-items:center;justify-content:space-between;/*diego-fallback*/--diego-gap:12px;grid-gap:12px;/*end-fallback*/gap:12px;flex-shrink:0}
+.page{height:100vh;min-height:0;display:flex;flex-direction:column;/*diego-fallback*/grid-gap:8px;/*end-fallback*/gap:8px;/*diego-fallback*/padding:12px 2.5vw 14px;/*end-fallback*/padding:12px clamp(12px,2.5vw,36px) 14px}
+.top{display:flex;align-items:center;justify-content:space-between;/*diego-fallback*/grid-gap:12px;/*end-fallback*/gap:12px;flex-shrink:0}
 .back,.setting,.again{min-height:54px;background:#334b60;color:#fff;border:2px solid #96b8ca;border-radius:14px;/*diego-fallback*/font-size:1.6vw;/*end-fallback*/font-size:clamp(18px,1.6vw,27px);font-weight:800;padding:8px 16px}
 .back{white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
-.settings{display:flex;/*diego-fallback*/--diego-gap:10px;grid-gap:10px;/*end-fallback*/gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.settings{display:flex;/*diego-fallback*/grid-gap:10px;/*end-fallback*/gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .setting.active{background:var(--gold);border-color:var(--gold);color:#1a2730}
-.heading{display:flex;align-items:center;justify-content:space-between;/*diego-fallback*/--diego-gap:16px;grid-gap:16px;/*end-fallback*/gap:16px;flex-shrink:0}
+.heading{display:flex;align-items:center;justify-content:space-between;/*diego-fallback*/grid-gap:16px;/*end-fallback*/gap:16px;flex-shrink:0}
 h1{/*diego-fallback*/font-size:3.2vw;/*end-fallback*/font-size:clamp(28px,3.2vw,56px);line-height:1.03;margin:0;font-weight:900}
 .instruction{/*diego-fallback*/font-size:1.8vw;/*end-fallback*/font-size:clamp(19px,1.8vw,31px);font-weight:700;color:var(--muted);margin:6px 0 0}
 .progress{/*diego-fallback*/font-size:2.3vw;/*end-fallback*/font-size:clamp(22px,2.3vw,38px);font-weight:900;color:var(--gold);white-space:nowrap}
 .board{min-height:0;flex:1;position:relative;/*diego-fallback*/margin:5px 2vw;/*end-fallback*/margin:5px clamp(0px,2vw,32px);isolation:isolate}
 .columns{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);/*diego-fallback*/column-gap:15vw;grid-column-gap:15vw;/*end-fallback*/column-gap:clamp(80px,15vw,240px);height:100%;min-height:0}
-.column{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));/*diego-fallback*/gap:1.2vh;--diego-gap:1.2vh;grid-gap:1.2vh;/*end-fallback*/gap:clamp(7px,1.2vh,16px);min-height:0}
+.column{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));grid-gap:1.2vh;/*diego-fallback*/gap:1.2vh;grid-gap:1.2vh;/*end-fallback*/gap:clamp(7px,1.2vh,16px);min-height:0}
 .pair-tile{min-width:0;min-height:0;width:100%;height:100%;border:4px solid #89a7b7;border-radius:20px;background:#fff;color:#102536;display:flex;justify-content:center;align-items:center;font-weight:900;position:relative;outline:0;box-shadow:0 3px 0 #0006}
 .number-tile{/*diego-fallback*/font-size:7vh;/*end-fallback*/font-size:clamp(47px,7vh,94px)}
-.quantity-tile{/*diego-fallback*/gap:1.2vw;--diego-gap:1.2vw;grid-gap:1.2vw;/*end-fallback*/gap:clamp(7px,1.2vw,19px);padding:5px 9px}
+.quantity-tile{grid-gap:1.2vw;/*diego-fallback*/gap:1.2vw;grid-gap:1.2vw;/*end-fallback*/gap:clamp(7px,1.2vw,19px);padding:5px 9px}
 .dot{display:block;flex:0 0 auto;background:#122837;/*diego-fallback*/width:2.45vw;/*end-fallback*/width:clamp(17px,2.45vw,39px);/*diego-fallback*/height:2.45vw;/*end-fallback*/height:clamp(17px,2.45vw,39px);border-radius:50%}
 .pair-tile.selected,.pair-tile:focus-visible{border-color:var(--gold);box-shadow:0 0 0 6px #ffda6499,inset 0 0 0 3px #ffda64}
 .pair-tile.matched{border-color:var(--green);background:#e6fff0}
 .pair-tile.matched::after{content:"";display:block;width:38px;height:38px;background:url("assets/diegoland/carta-v1/pittogrammi/check.png") center/contain no-repeat;position:absolute;right:12px;top:4px;/*diego-fallback*/font-size:2vw;/*end-fallback*/font-size:clamp(20px,2vw,34px);color:#157240}
 .pair-tile.wrong{border-color:var(--red);background:#ffe6e4}
-.lines{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.bottom{min-height:62px;display:flex;align-items:center;justify-content:space-between;/*diego-fallback*/--diego-gap:14px;grid-gap:14px;/*end-fallback*/gap:14px;flex-shrink:0}
+.lines{position:absolute;z-index:1;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.bottom{min-height:62px;display:flex;align-items:center;justify-content:space-between;/*diego-fallback*/grid-gap:14px;/*end-fallback*/gap:14px;flex-shrink:0}
 .feedback{/*diego-fallback*/font-size:2vw;/*end-fallback*/font-size:clamp(20px,2vw,34px);font-weight:900;color:var(--gold);min-width:0}
 .again{border-color:var(--gold);background:#3a3e33;white-space:nowrap}
 .complete .feedback{color:var(--green)}
 .complete .again{background:var(--green);border-color:var(--green);color:#09301e}
-@media(max-width:800px){.page{padding:8px 9px}.back,.setting,.again{min-height:43px;padding:5px 9px;font-size:16px}.top{flex-wrap:wrap}.heading{/*diego-fallback*/--diego-gap:5px;grid-gap:5px;/*end-fallback*/gap:5px}.instruction{font-size:17px}.progress{font-size:20px}.columns{/*diego-fallback*/column-gap:11vw;grid-column-gap:11vw;/*end-fallback*/column-gap:clamp(48px,11vw,90px)}.pair-tile{border-width:3px;border-radius:13px}.quantity-tile{/*diego-fallback*/--diego-gap:5px;grid-gap:5px;/*end-fallback*/gap:5px}.dot{/*diego-fallback*/width:2.9vw;/*end-fallback*/width:clamp(12px,2.9vw,23px);/*diego-fallback*/height:2.9vw;/*end-fallback*/height:clamp(12px,2.9vw,23px)}.pair-tile.matched::after{font-size:17px;right:3px;top:0}.bottom{min-height:48px}.feedback{font-size:19px}}
-@media(max-height:680px){.page{/*diego-fallback*/--diego-gap:4px;grid-gap:4px;/*end-fallback*/gap:4px;padding-top:5px;padding-bottom:5px}.back,.setting,.again{min-height:38px}.instruction{margin:0}.bottom{min-height:44px}.column{/*diego-fallback*/--diego-gap:6px;grid-gap:6px;/*end-fallback*/gap:6px}.pair-tile{border-width:3px;border-radius:12px}.number-tile{/*diego-fallback*/font-size:8vh;/*end-fallback*/font-size:clamp(31px,8vh,58px)}}
-@media(max-width:380px){.dot{width:11px;height:11px}.quantity-tile{/*diego-fallback*/--diego-gap:3px;grid-gap:3px;/*end-fallback*/gap:3px}.settings{/*diego-fallback*/--diego-gap:3px;grid-gap:3px;/*end-fallback*/gap:3px}h1{font-size:24px}}
+@media(max-width:800px){.page{padding:8px 9px}.back,.setting,.again{min-height:44px;padding:5px 9px;font-size:16px}.top{flex-wrap:wrap}.heading{/*diego-fallback*/grid-gap:5px;/*end-fallback*/gap:5px}.instruction{font-size:17px}.progress{font-size:20px}.columns{/*diego-fallback*/column-gap:11vw;grid-column-gap:11vw;/*end-fallback*/column-gap:clamp(48px,11vw,90px)}.pair-tile{border-width:3px;border-radius:13px}.quantity-tile{/*diego-fallback*/grid-gap:5px;/*end-fallback*/gap:5px}.dot{/*diego-fallback*/width:2.9vw;/*end-fallback*/width:clamp(12px,2.9vw,23px);/*diego-fallback*/height:2.9vw;/*end-fallback*/height:clamp(12px,2.9vw,23px)}.pair-tile.matched::after{font-size:17px;right:3px;top:0}.bottom{min-height:48px}.feedback{font-size:19px}}
+@media(max-height:680px){.page{/*diego-fallback*/grid-gap:4px;/*end-fallback*/gap:4px;padding-top:5px;padding-bottom:5px}.back,.setting,.again{min-height:38px}.instruction{margin:0}.bottom{min-height:44px}.column{/*diego-fallback*/grid-gap:6px;/*end-fallback*/gap:6px}.pair-tile{border-width:3px;border-radius:12px}.number-tile{/*diego-fallback*/font-size:8vh;/*end-fallback*/font-size:clamp(31px,8vh,58px)}}
+@media(max-width:380px){.dot{width:11px;height:11px}.quantity-tile{/*diego-fallback*/grid-gap:3px;/*end-fallback*/gap:3px}.settings{/*diego-fallback*/grid-gap:3px;/*end-fallback*/gap:3px}h1{font-size:24px}}
 
-.top-actions{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-left:auto}
-.top-actions #diego-audio-toggle{min-width:76px!important;min-height:46px!important;padding:5px 9px!important;font-size:16px!important}
-@media(max-width:380px){.top-actions{gap:5px}.top-actions #diego-audio-toggle{min-width:67px!important;font-size:14px!important}}
+.top-actions{display:flex;align-items:center;grid-gap:10px;gap:10px;justify-content:flex-end;margin-left:auto}
+@media(max-width:799px),(max-height:499px){.top-actions #diego-audio-toggle{min-width:76px!important;min-height:46px!important;padding:5px 9px!important;font-size:16px!important}}
+@media(max-width:380px){.top-actions{grid-gap:5px;gap:5px}.top-actions #diego-audio-toggle{min-width:67px!important;font-size:14px!important}}
 .adult-options{position:relative}
 .adult-options summary{display:block;list-style:none;min-width:48px;min-height:46px;
  border-radius:12px;border:2px solid #B4CDC2;background:#23596C;color:#FFF9EC;
@@ -55,7 +55,6 @@ h1{/*diego-fallback*/font-size:3.2vw;/*end-fallback*/font-size:clamp(28px,3.2vw,
 </style>
 <link rel="stylesheet" href="diego-runtime.css"><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-games.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diego-flusso.css"><link rel="stylesheet" href="diego-premio.css"><script src="diego-flusso.js"></script><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><!-- diego-focus-extra --><style>
 .top .back{font-size:0!important;min-width:60px}
-.top .back:after{content:"⌂";font-size:30px}
 .heading h1,.heading .instruction,.bottom #feedback{display:none!important}
 </style><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>@media(max-height:680px){#again,.back,.setting{min-height:48px}}</style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"></head>
 <body>
@@ -93,7 +92,7 @@ h1{/*diego-fallback*/font-size:3.2vw;/*end-fallback*/font-size:clamp(28px,3.2vw,
 (function(){
   'use strict';
   var pairScope=DiegoRuntime.createScope();
-  var level=3, initial=true, done={}, chosen=null, complete=false,autoFlow=true;
+  var level=3, solvedAtLevel=0, initial=true, done={}, chosen=null, complete=false,autoFlow=true;
   var board=document.getElementById('board'), lines=document.getElementById('lines');
   var numbers=document.getElementById('numbers'), quantities=document.getElementById('quantities');
   var feedback=document.getElementById('feedback'), progress=document.getElementById('progress');
@@ -115,19 +114,6 @@ h1{/*diego-fallback*/font-size:3.2vw;/*end-fallback*/font-size:clamp(28px,3.2vw,
     }
     el.addEventListener('click',function(){choose(el);});
     return el;
-  }
-  function beep(){
-    try{
-      var C=window.AudioContext||window.webkitAudioContext;
-      if(!C)return;
-      var ctx=beep.ctx||(beep.ctx=new C());
-      var osc=ctx.createOscillator(),gain=ctx.createGain();
-      osc.type='sine';osc.frequency.value=660;gain.gain.value=.045;
-      osc.connect(gain);gain.connect(ctx.destination);
-      var t=ctx.currentTime;
-      gain.gain.setValueAtTime(.045,t);gain.gain.exponentialRampToValueAtTime(.001,t+.17);
-      osc.start(t);osc.stop(t+.18);
-    }catch(e){}
   }
   function clearSelected(){
     var all=board.querySelectorAll('.pair-tile.selected');
@@ -156,11 +142,12 @@ h1{/*diego-fallback*/font-size:3.2vw;/*end-fallback*/font-size:clamp(28px,3.2vw,
       feedback.textContent='⭐ ⭐ ⭐';
       again.textContent='★ NUOVA SCHEDA';
       if(autoFlow){
+       solvedAtLevel++;
        pairFlow.complete(function(){
         if(!complete)return;
-        // Due schede completate di fila prima di passare da 3 a 5.
-        if(level<5&&pairFlow.streak()>=2&&pairFlow.streak()%2===0){
-         level++;
+        // Saltare non aggiunge una scheda riuscita e non annulla quelle già completate.
+        if(level<5&&solvedAtLevel>=2){
+         level++;solvedAtLevel=0;
          for(var x=0;x<settings.length;x++)
           settings[x].classList.toggle('active',settings[x].getAttribute('data-level')===String(level));
         }

@@ -59,11 +59,10 @@
     function tap(btn) {
       if (!host._diegoPremioActive || host._diegoPremioId !== id) return;
       btn.classList.remove('diego-premio-salta');
-      /* Ripetere la stessa animazione a ogni tocco, anche rapido. */
-      void btn.offsetWidth;
-      btn.classList.add('diego-premio-salta');
       bubbles.classList.remove('diego-premio-bolle-on');
-      void bubbles.offsetWidth;
+      // Una sola sincronizzazione di layout per riavviare entrambi gli effetti.
+      void surface.offsetWidth;
+      btn.classList.add('diego-premio-salta');
       bubbles.classList.add('diego-premio-bolle-on');
       var now = Date.now();
       if (now - lastSound > 250 && w.DiegoAudio && w.DiegoAudio.isEnabled()) {
@@ -99,6 +98,9 @@
     w.addEventListener('resize', host._diegoPremioResize);
     schedule(3100);
   }
+  if (w.DiegoRuntime) w.DiegoRuntime.observeActivity(function () {
+    return { timers: Number(!!(activeHost && activeHost._diegoPremioTimer)), animations: Number(!!activeHost) };
+  });
   w.addEventListener('pagehide', function () { if (activeHost) stop(activeHost); });
   w.DiegoPremio = { show: show, stop: stop };
 })(window, document);
