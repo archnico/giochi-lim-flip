@@ -12,7 +12,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#F5EBDD;col
 .figure img{position:absolute;top:5%;left:5%;width:90%;height:90%;object-fit:contain;pointer-events:none}
 .figure span{display:none;position:absolute;right:4px;top:4px;min-width:32px;padding:4px 8px;border-radius:50%;background:#FFEFAE;font:bold 3vh Arial;color:#12354E}
 .figure.done{background:#E4EEDB;border-color:#08795E}.figure.done span{display:block}
-#question{position:absolute;left:2%;top:62%;width:96%;height:5%;text-align:center;font:bold 3.8vh Arial}
+#art .art-error{position:absolute;left:5%;top:40%;width:90%;padding:16px;text-align:center;background:#FFF9EC;border:2px solid #B4CDC2;border-radius:12px;font:bold 3vh Arial;z-index:2}#question{position:absolute;left:2%;top:62%;width:96%;height:5%;text-align:center;font:bold 3.8vh Arial}
 #answers{position:absolute;left:2%;top:69%;width:96%;height:28%;overflow:visible}
 .number,#next{position:absolute;display:block;top:0;height:100%;min-height:0;margin:0;padding:0;border:5px solid #B4CDC2;border-radius:18px;background:#FFF9EC;color:#12354E;text-align:center;font:bold 15vh Arial;touch-action:manipulation}
 .number{width:26%}.number.good{background:#DCEEDC;border-color:#08795E}.number.bad{background:#FFE3DD;border-color:#B94030}
@@ -20,7 +20,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#F5EBDD;col
 @media(max-width:600px){#home,#full{font-size:2.5vh;padding:0 4px}#title{font-size:3.4vh}.number{font-size:12vw}#next{font-size:8vw}}
 </style><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"></head>
 <body><div id="screen"><div id="head"><a id="home" href="./index.html?from=conta-v4" data-diego-nav="home" title="Menu principale" aria-label="Menu principale">MENU</a><h1 id="title">CONTA <span id="stars"></span></h1><span id="version">FLIP · V4</span><button id="full" type="button" data-diego-nav="full" title="Schermo intero" aria-label="Schermo intero">⛶</button></div><div id="art"></div><div id="question">QUANTI?</div><div id="answers"><button type="button" class="number" style="left:0%">2</button><button type="button" class="number" style="left:28%">3</button><button type="button" class="number" style="left:56%">4</button><button type="button" id="next" data-diego-nav="next" title="Avanti, salta senza penalità" aria-label="Avanti, salta senza penalità">▶</button></div></div>
-<script src="diego-bestiario.js"></script><script src="diego-audio.js"></script><script>
+<script src="diego-bestiario.js"></script><script src="diego-audio-v2.js"></script><script>
 (function(){
 "use strict";
 var types=DiegoBestiario.count();
@@ -28,26 +28,34 @@ var deck=[],last=0,round=0,n=0,solved=0,stage=0,touched=0,locked=false;
 var scope=DiegoRuntime.createScope(),caps=[3,5,8],thresholds=[4,10];
 var art=document.getElementById('art'),answers=document.getElementById('answers'),buttons=answers.getElementsByClassName('number'),next=document.getElementById('next');
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=a[i];a[i]=a[j];a[j]=v;}return a;}
-function say(n){DiegoAudio.speakLocal(['','uno','due','tre','quattro','cinque','sei','sette','otto'][n],{volume:.8})}
+function audio(method,args){try{if(window.DiegoAudio&&typeof DiegoAudio[method]==='function')return DiegoAudio[method].apply(DiegoAudio,args||[]);}catch(e){DiegoRuntime.record('audio',e.name);}}
+function say(n){audio('speakLocal',[['','uno','due','tre','quattro','cinque','sei','sette','otto'][n],{volume:.8}]);}
 function newRound(){
- scope.reset();DiegoAudio.stopSpeech();
+ scope.reset();audio('stopSpeech');
  var cap=caps[DiegoRuntime.stage(solved,thresholds)];
  if(cap!==stage){stage=cap;deck=[];}
  if(!deck.length){for(var d=2;d<=cap;d++)deck.push(d);shuffle(deck);if(deck[deck.length-1]===last)deck.reverse();}
  n=deck.pop();last=n;locked=false;touched=0;
  var type=types[round%types.length],src=type.alternate&&Math.floor(round/types.length)%2?type.alternate:type.file;round++;
  var cols=n<=3?n:n<=6?3:4,rows=Math.ceil(n/cols),cw=100/cols,ch=100/rows;
- art.innerHTML='';art.setAttribute('data-n',n);
+ art.innerHTML='';art.removeAttribute('data-art-error');art.setAttribute('data-n',n);
  for(var i=0;i<n;i++){
   var row=Math.floor(i/cols),col=i%cols,rowN=Math.min(cols,n-row*cols),b=document.createElement('button'),img=document.createElement('img'),badge=document.createElement('span');
   b.type='button';b.className='figure';b.style.left=((cols-rowN)*cw/2+col*cw+.5)+'%';b.style.top=(row*ch+.7)+'%';b.style.width=(cw-1)+'%';b.style.height=(ch-1.4)+'%';b.setAttribute('aria-label',type.name+' '+(i+1));
-  img.src=src;img.alt='';img.draggable=false;b.appendChild(img);b.appendChild(badge);
+  img.alt='';img.draggable=false;
+  img.onerror=function(){
+   if(!art.contains(this)||art.hasAttribute('data-art-error'))return;
+   art.setAttribute('data-art-error','1');DiegoRuntime.record('immagine','Conta: illustrazione non disponibile');
+   var message=document.createElement('div');message.className='art-error';message.setAttribute('role','status');message.textContent='IMMAGINI NON DISPONIBILI · PREMI AVANTI';art.appendChild(message);
+   for(var k=0;k<buttons.length;k++)buttons[k].disabled=true;
+  };
+  img.src=src;b.appendChild(img);b.appendChild(badge);
   b.onclick=function(){if(locked||this.className.indexOf('done')>=0)return;this.className='figure done';touched++;this.lastChild.textContent=touched;say(touched);};art.appendChild(b);
  }
  var pool=[];for(var k=2;k<=Math.max(4,cap);k++)if(k!==n)pool.push(k);shuffle(pool);var options=shuffle([n,pool[0],pool[1]]);
- for(var j=0;j<3;j++){buttons[j].className='number';buttons[j].textContent=options[j];buttons[j].setAttribute('data-n',options[j]);}
+ for(var j=0;j<3;j++){buttons[j].disabled=false;buttons[j].className='number';buttons[j].textContent=options[j];buttons[j].setAttribute('data-n',options[j]);}
 }
-function answer(){if(locked)return;var b=this;if(Number(b.getAttribute('data-n'))===n){locked=true;b.className='number good';solved++;DiegoRuntime.outcome('conta','ok');document.getElementById('stars').textContent=solved%5===0?'★★★★★':new Array(solved%5+1).join('★');DiegoAudio.stopSpeech();DiegoAudio.play('bravo');scope.later(newRound,780);}else{b.className='number bad';scope.later(function(){if(b.className==='number bad')b.className='number';},450);}}
+function answer(){if(locked||art.hasAttribute('data-art-error'))return;var b=this;if(Number(b.getAttribute('data-n'))===n){locked=true;b.className='number good';solved++;DiegoRuntime.outcome('conta','ok');document.getElementById('stars').textContent=solved%5===0?'★★★★★':new Array(solved%5+1).join('★');audio('stopSpeech');audio('play',['bravo']);scope.later(newRound,780);}else{b.className='number bad';scope.later(function(){if(b.className==='number bad')b.className='number';},450);}}
 for(var j=0;j<3;j++)buttons[j].onclick=answer;
 next.onclick=function(){if(!locked)DiegoRuntime.outcome('conta','salta');newRound()};
 document.getElementById('full').onclick=DiegoRuntime.fullscreen;

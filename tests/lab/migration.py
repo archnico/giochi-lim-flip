@@ -17,6 +17,10 @@ self.addEventListener('fetch', e => {
     e.respondWith(new Response('window.__legacyRuntime=true;window.DiegoRuntime={};',
       {headers:{'Content-Type':'application/javascript'}}));
   }
+  if (new URL(e.request.url).pathname === '/diego-audio.js') {
+    e.respondWith(new Response('window.__legacyAudio=true;window.DiegoAudio={play:function(){},isEnabled:function(){return true}};',
+      {headers:{'Content-Type':'application/javascript'}}));
+  }
 });
 """
 
@@ -66,8 +70,23 @@ def main():
                 page.goto(base+'conta-flip-v4.html')
                 assert page.evaluate("typeof DiegoRuntime.stage==='function' && !window.__legacyRuntime"), errors
                 assert page.locator('#art').get_attribute('data-n') in ('2','3')
+                assert page.evaluate("typeof DiegoAudio.stopSpeech==='function' && !window.__legacyAudio")
+                page.wait_for_function("""() => {
+                  const art=document.querySelector('#art'), imgs=[...art.querySelectorAll('img')];
+                  return imgs.length===+art.dataset.n && imgs.length>0 && imgs.every(img=>{
+                    const r=img.getBoundingClientRect(), s=getComputedStyle(img);
+                    return img.complete && img.naturalWidth>0 && r.width>0 && r.height>0 &&
+                      s.display!=='none' && s.visibility!=='hidden' && +s.opacity>0 &&
+                      img.parentNode.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+                  });
+                }""")
+                old=page.locator('#art').get_attribute('data-n')
+                page.locator('#art .figure').first.click()
+                page.locator('.number[data-n="'+old+'"]').click()
+                page.wait_for_function("(old)=>document.querySelector('#art').dataset.n!==old",arg=old)
+                page.wait_for_function("() => [...document.querySelectorAll('#art img')].every(i=>i.complete&&i.naturalWidth>0&&i.getBoundingClientRect().width>0)")
                 assert not errors, errors
-                print('PASS upgrade: old worker controls fresh Bolle and Conta; all bubbles generated, tap works')
+                print('PASS upgrade: old worker controls fresh Bolle and Conta; bubbles and visible Conta figures, correct answer advances')
     finally:
         server.shutdown()
         server.server_close()
