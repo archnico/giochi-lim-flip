@@ -15,7 +15,11 @@
         "count",
         "reward",
         "catch"
-      ]
+      ],
+      "master": {
+        "path": "assets/diegoland/pesce-canonico.webp",
+        "sha256": "a93b3781bb7eddd314550252f0f767ec3d2735d8e6715801b9c614bce7aa96b4"
+      }
     },
     {
       "id": "polpo",
@@ -31,7 +35,11 @@
         "count",
         "reward",
         "catch"
-      ]
+      ],
+      "master": {
+        "path": "assets/diegoland/polpo-canonico.webp",
+        "sha256": "37ce13cccf5519b5a28d7a3bf310e288bb65955874cb0e1b80f074039992e560"
+      }
     },
     {
       "id": "stella",
@@ -47,7 +55,11 @@
         "count",
         "reward",
         "goals"
-      ]
+      ],
+      "master": {
+        "path": "assets/diegoland/stella-marina-canonica.webp",
+        "sha256": "dfa540c7822cbb26279de8cf7bf31ab195bcc8e9fc27978d33565c34ea88ef0a"
+      }
     },
     {
       "id": "squalo",
@@ -473,5 +485,66 @@
   },
   "pending": [
     "pesce-palla"
-  ]
+  ],
+  "quaderno": {
+    "titolo": "PESCA E CONTA",
+    "quantita": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "animali": [
+      "polpo",
+      "stella",
+      "pesce"
+    ],
+    "modello": {
+      "numeri": [
+        1,
+        2,
+        3
+      ],
+      "gruppi": [
+        [
+          3,
+          "pesce"
+        ],
+        [
+          1,
+          "polpo"
+        ],
+        [
+          2,
+          "stella"
+        ]
+      ]
+    },
+    "caa": [
+      {
+        "id": 2714,
+        "asset": "conta",
+        "etichetta": "CONTA"
+      },
+      {
+        "id": 39182,
+        "asset": "ripassa",
+        "etichetta": "RIPASSA"
+      },
+      {
+        "id": 2511,
+        "asset": "incolla",
+        "etichetta": "INCOLLA"
+      }
+    ],
+    "sha256_bn": {
+      "polpo": "cb10e50a857f6171a43f5add9915e51e9a519ca6df3d3079ea4f5586c15b3b76",
+      "stella": "d47e96ff16ae1bd6414bac73c6d812ebc1349c8a7c172396178afa02c938e09a",
+      "pesce": "e6ad7aaebec0387d52b5c54b14e304581492d8eab5bcbf06dde06c38b4729af6",
+      "conta": "c5b16e1cd01623c36848c60c63db2c741bf866a37cc06c7357f7a8f412f4c966",
+      "ripassa": "eac781397ea21222c09d84b3cfcde02471136dd81b02eb48c9090e5ca50ebe4a",
+      "incolla": "50d2a93ca35ec71b19ec8129052fa1d241e142227f8d3fbc5546bff7b36578b1"
+    }
+  }
 }

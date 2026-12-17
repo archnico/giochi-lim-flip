@@ -3,20 +3,20 @@
    Le attività per Diego conservano la propria interfaccia semplificata. */
 html[data-diego-edition="flip"] .diego-menu {
   width:100%;height:100%;min-height:0;max-width:1920px;margin:0 auto;
-  display:flex;flex-direction:column;gap:13px;
+  display:flex;flex-direction:column;grid-gap:13px;gap:13px;
   font-family:Arial,Helvetica,sans-serif;
 }
 html[data-diego-edition="flip"] .diego-menu-heading {
   min-height:75px;flex:none;display:flex;align-items:center;
-  justify-content:space-between;gap:12px;padding:0 8px 2px;
+  justify-content:space-between;grid-gap:12px;gap:12px;padding:0 8px 2px;
   color:#FFF9EC;
 }
 html[data-diego-edition="flip"] .diego-menu-heading h1 {
-  margin:0;color:#FFF9EC;font-size:clamp(30px,2.8vw,48px);
+  margin:0;color:#FFF9EC;font-size:2.8vw;font-size:clamp(30px,2.8vw,48px);
   font-weight:900;letter-spacing:.01em;line-height:1.08;
 }
 html[data-diego-edition="flip"] .diego-menu-heading p {
-  margin:3px 0 0;color:#DDEDE7;font-size:clamp(15px,1.15vw,19px);
+  margin:3px 0 0;color:#DDEDE7;font-size:1.15vw;font-size:clamp(15px,1.15vw,19px);
   font-weight:700;
 }
 html[data-diego-edition="flip"] .diego-menu-heading img {
@@ -33,7 +33,7 @@ html[data-diego-edition="flip"] .diego-menu-grid {
 html[data-diego-edition="flip"] .diego-menu-card {
   position:relative;min-height:0;min-width:0;overflow:hidden;
   display:flex;align-items:center;justify-content:space-between;
-  padding:18px 13px 18px 20px;gap:8px;
+  padding:18px 13px 18px 20px;grid-gap:8px;gap:8px;
   border:4px solid #FFF9EC;border-radius:23px;
   color:#12354E;background:#E6F1E9;
   text-align:left;text-decoration:none;cursor:pointer;
@@ -78,12 +78,12 @@ html[data-diego-edition="flip"] .diego-menu-copy {
 }
 html[data-diego-edition="flip"] .diego-menu-copy h2 {
   margin:0 0 10px;font-family:Arial,Helvetica,sans-serif;
-  color:#12354E;font-size:clamp(22px,1.75vw,36px);
+  color:#12354E;font-size:1.75vw;font-size:clamp(22px,1.75vw,36px);
   line-height:1.08;font-weight:900;letter-spacing:-.015em;
   overflow-wrap:normal;word-break:normal;
 }
 html[data-diego-edition="flip"] .diego-menu-copy p {
-  margin:0;color:#245065;font-size:clamp(15px,.99vw,19px);
+  margin:0;color:#245065;font-size:.99vw;font-size:clamp(15px,.99vw,19px);
   line-height:1.26;font-weight:700;
 }
 html[data-diego-edition="flip"] .diego-menu-art {
@@ -104,13 +104,13 @@ html[data-diego-edition="flip"] .diego-menu-art img {
     grid-template-rows:none;grid-auto-rows:minmax(190px,auto);
   }
   html[data-diego-edition="flip"] .diego-menu-heading img {max-width:300px}
-  html[data-diego-edition="flip"] .diego-menu-copy h2 {font-size:clamp(24px,2.4vw,33px)}
-  html[data-diego-edition="flip"] .diego-menu-copy p {font-size:clamp(16px,1.4vw,19px)}
+  html[data-diego-edition="flip"] .diego-menu-copy h2 {font-size:2.4vw;font-size:clamp(24px,2.4vw,33px)}
+  html[data-diego-edition="flip"] .diego-menu-copy p {font-size:1.4vw;font-size:clamp(16px,1.4vw,19px)}
 }
 @media(max-width:700px) {
-  html[data-diego-edition="flip"] .diego-menu {gap:8px}
+  html[data-diego-edition="flip"] .diego-menu {grid-gap:8px;gap:8px}
   html[data-diego-edition="flip"] .diego-menu-heading {
-    min-height:66px;padding:0 3px;gap:6px;
+    min-height:66px;padding:0 3px;grid-gap:6px;gap:6px;
   }
   html[data-diego-edition="flip"] .diego-menu-heading h1 {font-size:29px}
   html[data-diego-edition="flip"] .diego-menu-heading p {font-size:14px}
@@ -127,6 +127,7 @@ html[data-diego-edition="flip"] .diego-menu-art img {
     border-width:3px;border-radius:19px;
   }
   html[data-diego-edition="flip"] .diego-menu-copy h2 {
+    font-size:6.2vw;
     font-size:clamp(24px,6.2vw,33px);margin-bottom:6px;
   }
   html[data-diego-edition="flip"] .diego-menu-copy p {font-size:16px}
@@ -139,7 +140,7 @@ html[data-diego-edition="flip"] .diego-menu-art img {
   html[data-diego-edition="flip"] .diego-menu-heading img {height:57px}
   html[data-diego-edition="flip"] .diego-menu-grid {grid-gap:10px;gap:10px}
   html[data-diego-edition="flip"] .diego-menu-card {padding:10px 12px}
-  html[data-diego-edition="flip"] .diego-menu-copy h2 {font-size:clamp(22px,1.7vw,30px)}
+  html[data-diego-edition="flip"] .diego-menu-copy h2 {font-size:1.7vw;font-size:clamp(22px,1.7vw,30px)}
 }
 @media(prefers-reduced-motion:reduce) {
   html[data-diego-edition="flip"] .diego-menu-card {transition:none}

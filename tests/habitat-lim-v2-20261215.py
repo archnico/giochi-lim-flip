@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Habitat explicit geometry checks, modern and simulated legacy CSS."""
 from pathlib import Path
-import json, socket, subprocess, time, urllib.request, tempfile, re
+import json, socket, subprocess, time, urllib.request, tempfile, re, os
 root=Path(__file__).resolve().parents[1]
-# Reuse the local WebDriver helpers from the Conta regression.
-src=(root/'tests/conta-lim-v3-20261215.py').read_text()
+# Reuse the local WebDriver helpers from the layout regression.
+src=(root/'tests/lim-layout-20261215.py').read_text()
 exec(src[src.index('def port():'):src.index('\ntry:\n    for _ in range(50)')])
 try:
     for _ in range(50):
         try: wd('GET','/status');break
         except Exception:time.sleep(.1)
-    session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-gpu']}}}})['sessionId']
+    _co={'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-gpu']};_b=os.environ.get('DIEGO_CHROMIUM','')
+    if _b:_co['binary']=_b
+    session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':_co}}})['sessionId']
     with tempfile.TemporaryDirectory() as td:
         old=Path(td)
         for f in root.iterdir():

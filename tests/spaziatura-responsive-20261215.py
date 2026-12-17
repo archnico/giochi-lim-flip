@@ -2,11 +2,11 @@
 """Measure rendered rectangles, capture before/after, simulate absent modern CSS.
 Chromium only: not a physical Tizen validation."""
 from pathlib import Path
-import json, socket, subprocess, time, urllib.request, re, base64, sys
+import json, socket, subprocess, time, urllib.request, os, re, base64, sys
 root=Path(__file__).resolve().parents[1]
 out=Path('/tmp/diego-spaziatura')/sys.argv[1];out.mkdir(parents=True,exist_ok=True)
 with socket.socket() as s:s.bind(('127.0.0.1',0));p=s.getsockname()[1]
-driver=subprocess.Popen(['chromedriver','--port='+str(p)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+driver=subprocess.Popen([os.environ.get('DIEGO_CHROMEDRIVER','chromedriver'),'--port='+str(p)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 session=None
 def wd(method,url,payload=None):
     req=urllib.request.Request('http://127.0.0.1:'+str(p)+url,data=json.dumps(payload).encode() if payload is not None else None,method=method,headers={'Content-Type':'application/json'})
@@ -26,7 +26,9 @@ try:
     for _ in range(50):
         try:wd('GET','/status');break
         except Exception:time.sleep(.1)
-    session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-gpu']}}}})['sessionId']
+    _co={'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-gpu']};_b=os.environ.get('DIEGO_CHROMIUM','')
+    if _b:_co['binary']=_b
+    session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':_co}}})['sessionId']
     failures=[]
     for w,h in [(1920,1080),(1280,720),(960,540),(873,393),(393,873),(360,800)]:
         cmd('POST','/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':w,'height':h,'deviceScaleFactor':1,'mobile':False}})
@@ -34,9 +36,9 @@ try:
         for mode in ('normal','legacy'):
             if mode=='legacy':js(legacy)
             r=js(measure);print(w,h,mode,json.dumps(r),flush=True);snap(f'{w}x{h}-{mode}-menu')
-            if sys.argv[1]!='before' and (r['count']!=14 or r['x']<8 or r['y']<8 or r['inner']<5 or r['bad'] or r['overflow']):failures.append((w,h,mode,r))
+            if sys.argv[1]!='before' and (r['count']!=15 or r['x']<8 or r['y']<8 or r['inner']<5 or r['bad'] or r['overflow']):failures.append((w,h,mode,r))
         if sys.argv[1]!='before':
-            for game,sel in [('count','.number'),('scrivi','#board'),('scacchi','.sq'),('same','.answer'),('memory','.mem'),('odd','.sortitem'),('habitat1','.habitat-zone'),('colori','.colori-choice'),('parole','.tile'),('numeri','#sheet'),('unisci','.pair-tile'),('acqua','#fishBtn'),('pregrafismo','#board'),('match','.match-photo')]:
+            for game,sel in [('count','.number'),('diego','#board'),('scrivi','#board'),('scacchi','.sq'),('same','.answer'),('memory','.mem'),('odd','.sortitem'),('habitat1','.habitat-zone'),('colori','.colori-choice'),('parole','.tile'),('numeri','#sheet'),('unisci','.pair-tile'),('acqua','#fishBtn'),('pregrafismo','#board'),('match','.match-photo')]:
                 visit('index.html');js("document.querySelector('[data-game="+game+"]').click()");time.sleep(.25)
                 rr=js("return {url:location.pathname.split('/').pop(),n:[...document.querySelectorAll("+json.dumps(sel)+")].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).length,overflow:document.documentElement.scrollWidth>innerWidth+1}")
                 print('NAV',w,h,game,rr,flush=True)

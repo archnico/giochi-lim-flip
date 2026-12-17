@@ -1,0 +1,44 @@
+name: Valida Diego
+on:
+  pull_request:
+  push:
+    branches: [main, 'consolidamento/**']
+  workflow_dispatch:
+concurrency:
+  group: diego-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  collaudo:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [rapida, geometria, giochi, storica]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: '160.0.8195.19'
+          install-chromedriver: true
+      - run: python -m pip install -r tests/lab/requirements.txt
+      - name: Validazione prima del rilascio
+        run: python tests/lab/run.py --engine modern --suite "${{ matrix.suite }}"
+        env:
+          DIEGO_CHROMIUM: ${{ steps.chrome.outputs.chrome-path }}
+          DIEGO_CHROMEDRIVER: ${{ steps.chrome.outputs.chromedriver-path }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapporti-diego-${{ matrix.suite }}
+          path: .lab/out
+          include-hidden-files: true

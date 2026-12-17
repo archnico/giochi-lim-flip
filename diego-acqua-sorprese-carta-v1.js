@@ -16,21 +16,15 @@
     var mode='water', phase='trace', engaged=false, progress=0;
     var active=false, wdt=0, hgt=0, reelAt=0, lastCatch=-1, current=null;
     var taps=0, nextBite=5+Math.floor(Math.random()*4), lastBite=-20000;
-    var bite=null, images={}, loaded=false, caughtCount=0, biteCount=0;
+    var bite=null, shark=null, prizeImage=null, caughtCount=0, biteCount=0;
+    var hitPoints=[], linePoints=[];
+    var SHARK='assets/diegoland/menu-canonico-v2/colori.png';
     function wake(){if(active&&opts.wake)opts.wake();}
-    function img(src){
-      if(!images[src]){var v=new Image();v.src=src;images[src]=v;}
-      return images[src];
-    }
-    function load(){
-      if(loaded)return;loaded=true;
-      img('assets/diegoland/menu-canonico-v2/colori.png');
-      for(var i=0;i<catches.length;i++)img(catches[i].src);
-    }
+    function img(src){var image=new Image();image.src=src;return image;}
     function setNotice(value){if(notice)notice.textContent=value;}
     function setMode(next){
       mode=next==='fish'?'fish':'water';
-      phase='trace';engaged=false;progress=0;reelAt=0;current=null;
+      phase='trace';engaged=false;progress=0;reelAt=0;current=null;prizeImage=null;
       if(button){
         button.setAttribute('aria-pressed',String(mode==='fish'));
         button.querySelector('span').textContent=mode==='fish'?'ACQUA':'PESCA';
@@ -42,13 +36,20 @@
       wake();
     }
     function enter(){
-      active=true;load();setMode('water');
+      active=true;setMode('water');
     }
     function leave(){
-      active=false;engaged=false;bite=null;phase='trace';progress=0;
+      active=false;engaged=false;bite=null;prizeImage=null;shark=null;current=null;phase='trace';progress=0;
       if(notice)notice.textContent='';
     }
-    function resize(w,h){wdt=w;hgt=h;wake();}
+    function resize(w,h){
+      if(w===wdt&&h===hgt)return;
+      wdt=w;hgt=h;
+      // Stessa curva, calcolata solo quando cambia la superficie.
+      for(var i=0;i<=60;i++)hitPoints[i]=point(i/60);
+      for(var j=0;j<=45;j++)linePoints[j]=point(j/45);
+      wake();
+    }
     function point(t){
       // Curva ampia, sempre dentro lo schermo anche su telefono.
       var x1=wdt*.17,y1=hgt*.30,x2=wdt*.77,y2=hgt*.68;
@@ -63,7 +64,7 @@
     function choose(){
       var delta=1+Math.floor(Math.random()*(catches.length-1));
       lastCatch=(lastCatch+delta)%catches.length;
-      current=catches[lastCatch];caughtCount++;
+      current=catches[lastCatch];prizeImage=img(current.src);caughtCount++;
       if(opts.onCatch)opts.onCatch(current.name);
       setNotice('');
     }
@@ -71,7 +72,7 @@
       var tolerance=max(54,min(88,wdt*.078)),best=progress,d=1e8;
       var begin=Math.floor(progress*60),stop=min(60,begin+25);
       for(var i=begin;i<=stop;i++){
-        var t=i/60,p=point(t),dd=(x-p.x)*(x-p.x)+(y-p.y)*(y-p.y);
+        var t=i/60,p=hitPoints[i],dd=(x-p.x)*(x-p.x)+(y-p.y)*(y-p.y);
         if(dd<d){d=dd;best=t;}
       }
       if(d>tolerance*tolerance)return;
@@ -85,6 +86,7 @@
       if(!active)return false;
       if(mode!=='fish'){
         if(kind==='start'){
+          if(!shark)shark=img(SHARK);
           taps++;
           if(taps>=nextBite && now-lastBite>9000 && !bite){
             taps=0;nextBite=5+Math.floor(Math.random()*5);
@@ -105,10 +107,10 @@
       wake();
       return true;
     }
-    function stroke(ctx,pts,color,width,dash){
+    function stroke(ctx,color,width,dash){
       ctx.beginPath();
-      for(var i=0;i<=pts;i++){
-        var p=point(i/pts);
+      for(var i=0;i<linePoints.length;i++){
+        var p=linePoints[i];
         if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
       }
       ctx.lineWidth=width;ctx.strokeStyle=color;ctx.lineCap='round';
@@ -124,12 +126,12 @@
       ctx.beginPath();ctx.moveTo(wdt*.07,hgt*.12);ctx.lineTo(a.x,a.y);
       ctx.strokeStyle='#704b37';ctx.lineWidth=2;ctx.stroke();
       if(phase==='trace'){
-        stroke(ctx,45,'rgba(4,47,70,.45)',14,[]);
-        stroke(ctx,45,'rgba(255,250,228,.96)',7,[7,17]);
+        stroke(ctx,'rgba(4,47,70,.45)',14,[]);
+        stroke(ctx,'rgba(255,250,228,.96)',7,[7,17]);
         if(progress>0){
           var last=min(45,Math.floor(progress*45));
           ctx.beginPath();
-          for(var i=0;i<=last;i++){var p=point(i/45);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}
+          for(var i=0;i<=last;i++){var p=linePoints[i];if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}
           ctx.lineWidth=10;ctx.strokeStyle='#f7c948';ctx.stroke();
         }
         var cur=point(progress);
@@ -147,7 +149,7 @@
         var hx=b.x+(wdt*.51-b.x)*rise, hy=b.y+(hgt*.34-b.y)*rise;
         ctx.beginPath();ctx.moveTo(wdt*.07,hgt*.12);ctx.lineTo(hx,hy);
         ctx.strokeStyle='#fff4cf';ctx.lineWidth=4;ctx.stroke();
-        var icon=current&&images[current.src],sz=max(100,min(210,wdt*.21));
+        var icon=prizeImage,sz=max(100,min(210,wdt*.21));
         var swing=Math.sin(elapsed*.008)*min(13,(elapsed/160));
         if(icon&&icon.complete&&icon.naturalWidth>0){
           var iw=icon.naturalWidth,ih=icon.naturalHeight,aspect=iw/ih;
@@ -166,7 +168,7 @@
           ctx.fillStyle='#ffedb7';ctx.fill();
         }
         if(elapsed>2400){
-          phase='trace';progress=0;engaged=false;current=null;reelAt=0;
+          phase='trace';progress=0;engaged=false;current=null;prizeImage=null;reelAt=0;
           setNotice('PARTI DAL CERCHIO');
           // Il frame corrente disegna gia' il nuovo percorso: nessun timer.
           drawFishing(ctx,now);
@@ -180,7 +182,7 @@
       var fly=ease(min(1,t/.55)),fade=t>.72?(1-t)/.28:1;
       var side=bite.side,shift=(1-fly)*(max(110,min(235,wdt*.17)));
       var x=bite.x+side*shift,y=bite.y+Math.sin((1-fly)*PI)*30-35*(1-fly);
-      var sz=max(130,min(230,wdt*.23)),shark=images['assets/diegoland/menu-canonico-v2/colori.png'];
+      var sz=max(130,min(230,wdt*.23));
       ctx.save();ctx.globalAlpha=clamp(fade,0,1);
       ctx.translate(x,y);ctx.rotate(side*(1-fly)*.17);
       // Non esistono denti, ferite o vibrazioni: e' un semplice morsetto a sorpresa.

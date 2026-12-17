@@ -61,7 +61,7 @@ footer{min-height:52px;border-top:1px solid var(--line);padding:10px 20px;displa
 .colori-figure img{display:block;max-height:calc(100% - 72px);width:94%;object-fit:contain;min-height:0;flex:1;pointer-events:none;user-select:none}
 .colori-figure strong{color:#16354d;/*diego-fallback*/font-size:3.7vw;/*end-fallback*/font-size:clamp(26px,3.7vw,52px);font-weight:900;padding:4px}
 .colori-choices{min-height:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));/*diego-fallback*/--diego-gap:16px;grid-gap:16px;/*end-fallback*/gap:16px}
-.colori-choice{min-height:0;border:4px solid #5b839f;border-radius:28px;background:#f7fbff;display:flex;/*diego-fallback*/gap:3vw;--diego-gap:3vw;grid-gap:3vw;/*end-fallback*/gap:clamp(18px,3vw,55px);align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+.colori-choice{min-height:0;border:4px solid #5b839f;border-radius:28px;background:#f7fbff;display:flex;grid-gap:3vw;/*diego-fallback*/gap:3vw;--diego-gap:3vw;grid-gap:3vw;/*end-fallback*/gap:clamp(18px,3vw,55px);align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
 .colori-dot{/*diego-fallback*/width:9vw;/*end-fallback*/width:clamp(65px,9vw,128px);/*diego-fallback*/height:9vw;/*end-fallback*/height:clamp(65px,9vw,128px);max-height:80%;aspect-ratio:1;border-radius:50%;border:3px solid #777;flex-shrink:0}
 .colori-choice.good{border-color:var(--ok);background:#d8f5de}
 .colori-choice.wrong{border-color:var(--bad);background:#ffe1df}
@@ -76,21 +76,21 @@ footer{min-height:52px;border-top:1px solid var(--line);padding:10px 20px;displa
 /* Modalita a una parola e due fotografie: touch Flip 55 pollici */
 .gamewrap.match-wide{max-width:none;width:100%;height:100%;min-height:0;overflow:hidden}
 .match-wide .stage{min-height:0;overflow:hidden}
-.match-simple{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;gap:14px}
+.match-simple{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;grid-gap:14px;gap:14px}
 .match-word{flex:none;font-family:Arial,Helvetica,sans-serif;font-size:7.7vw;font-size:clamp(56px,7.7vw,128px);font-weight:950;letter-spacing:.045em;text-align:center;color:#ffe16c;line-height:1.12;text-shadow:0 3px 4px #0007}
 .match-photo-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:22px;gap:22px}
 .match-photo{min-height:0;min-width:0;border:6px solid #d1e7f6;border-radius:27px;background:#f6f9f7;overflow:hidden;cursor:pointer;padding:7px;touch-action:manipulation}
 .match-photo img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 .match-photo-fallback{font-size:100px;color:#2d4550}
-.match-photo-symbol{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:clamp(110px,20vw,280px);line-height:1}
+.match-photo-symbol{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:20vw;font-size:clamp(110px,20vw,280px);line-height:1}
 .match-photo.good{border-color:#69d88b;box-shadow:0 0 0 7px #69d88b70}
 .match-photo.wrong{border-color:#ff8b7a;animation:shake .18s linear 2}
-#mini-celebrate{position:fixed;left:50%;top:45%;z-index:25;transform:translate(-50%,-50%);display:flex;gap:20px;align-items:center;pointer-events:none;filter:drop-shadow(0 7px 8px #0008)}
+#mini-celebrate{position:fixed;left:50%;top:45%;z-index:25;transform:translate(-50%,-50%);display:flex;grid-gap:20px;gap:20px;align-items:center;pointer-events:none;filter:drop-shadow(0 7px 8px #0008)}
 #mini-celebrate span{display:inline-block;font-size:8vw;font-size:clamp(55px,8vw,140px);animation:mini-pop .75s ease-out forwards}
 #mini-celebrate span:nth-child(2){animation-delay:.08s}
 #mini-celebrate span:nth-child(3){animation-delay:.15s}
 @keyframes mini-pop{0%{opacity:0;transform:translateY(70px) scale(.3) rotate(-25deg)}35%{opacity:1;transform:translateY(-35px) scale(1.12) rotate(8deg)}100%{opacity:0;transform:translateY(-80px) scale(.8) rotate(25deg)}}
-@media(max-width:720px){.match-word{font-size:11vw;font-size:clamp(45px,11vw,72px)}.match-photo-grid{gap:9px}.match-photo{border-width:4px;padding:3px}}
+@media(max-width:720px){.match-word{font-size:11vw;font-size:clamp(45px,11vw,72px)}.match-photo-grid{grid-gap:9px;gap:9px}.match-photo{border-width:4px;padding:3px}}
 @media(prefers-reduced-motion:reduce){#mini-celebrate span{animation:none}}
 </style>
 <link rel="stylesheet" href="flip-ui.css">
@@ -101,29 +101,24 @@ footer{min-height:52px;border-top:1px solid var(--line);padding:10px 20px;displa
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/app-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/app-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="diego-runtime.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-arte-carta-v1.css"><link rel="stylesheet" href="conta-marino.css"><link rel="stylesheet" href="diego-menu.css"><link rel="stylesheet" href="diego-premio.css">
+<link rel="stylesheet" href="diego-runtime.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-arte-carta-v1.css"><link rel="stylesheet" href="diego-menu.css"><link rel="stylesheet" href="diego-premio.css">
 <link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>
 /* Uguale: immagini canoniche, grandi e identiche, con dimensioni esplicite Tizen. */
 .samewrap .sameexample{width:30vw;max-width:380px;height:29vh;max-height:300px;box-sizing:border-box;padding:8px;flex-shrink:0}
-.samewrap .sameanswers{display:flex;justify-content:center;width:100%;max-width:1050px;gap:0}
+.samewrap .sameanswers{display:flex;justify-content:center;width:100%;max-width:1050px;grid-gap:0;gap:0}
 html[data-diego-edition=flip] .samewrap .sameanswers .answer,.samewrap .sameanswers .answer{width:27%;max-width:300px;height:24vh;min-height:0;max-height:250px;box-sizing:border-box;margin:0 6px;padding:8px;display:flex;align-items:center;justify-content:center}
 .samewrap .same-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
-@media(max-height:540px){.samewrap{gap:0}.samewrap .sameexample{height:25vh;margin-bottom:8px}.samewrap .sameanswers .answer,html[data-diego-edition=flip] .samewrap .sameanswers .answer{height:23vh;padding:4px}}
-</style><style id="conta-lim-v3">
-/* Conta v3: dimensioni esplicite, isolamento da fogli CSS in cache. */
-html.count-is-open #main{overflow:hidden!important}
-html.count-is-open .gamewrap.count-wide{position:relative!important;display:block!important;box-sizing:border-box!important;max-width:none!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0 auto!important;overflow:hidden!important}
-html.count-is-open .count-wide .gamehead{position:absolute!important;box-sizing:border-box!important;min-height:0!important;max-height:none!important;overflow:hidden!important;margin:0!important}
-html.count-is-open .count-wide .stage,html.count-is-open .count-wide .count-board,html.count-is-open .count-wide .count-objects,html.count-is-open .count-wide .count-choices,html.count-is-open .count-wide .count-question{position:absolute!important;display:block!important;box-sizing:border-box!important;min-height:0!important;max-height:none!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
-html.count-is-open .count-wide .count-choices{overflow:visible!important}
-html.count-is-open .count-wide .count-item,html.count-is-open .count-wide .count-option,html.count-is-open .count-wide #nextBtn{position:absolute!important;display:block!important;box-sizing:border-box!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
-html.count-is-open .count-wide .count-item img{position:absolute!important;top:4%!important;left:4%!important;width:92%!important;height:92%!important;max-height:92%!important;object-fit:contain;pointer-events:none}
-html.count-is-open .count-wide .count-option{font-family:Arial,sans-serif!important;font-weight:900!important;text-align:center!important;border-radius:20px!important}
-html.count-is-open .count-wide #nextBtn{line-height:1!important;z-index:2}
+@media(max-height:540px){.samewrap{grid-gap:0;gap:0}.samewrap .sameexample{height:25vh;margin-bottom:8px}.samewrap .sameanswers .answer,html[data-diego-edition=flip] .samewrap .sameanswers .answer{height:23vh;padding:4px}}
 </style><style id="habitat-lim-v2">
 /* Habitat: explicit geometry, independent of flex/grid height propagation. */
 html[data-diego-edition=flip] .gamewrap.habitat-wide{position:relative!important;display:block!important;box-sizing:border-box!important;max-width:none!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0 auto!important;overflow:hidden!important}
 html[data-diego-edition=flip] .habitat-wide .gamehead,html[data-diego-edition=flip] .habitat-wide .stage,html[data-diego-edition=flip] .habitat-wide .habitatboard,html[data-diego-edition=flip] .habitat-wide .habitat-animal,html[data-diego-edition=flip] .habitat-wide .habitat-choices,html[data-diego-edition=flip] .habitat-wide .habitat-zone,html[data-diego-edition=flip] .habitat-wide #nextBtn{position:absolute!important;display:block!important;box-sizing:border-box!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
+html[data-diego-edition=flip] .colori-wide .stage{padding-right:104px}
+html[data-diego-edition=flip] .gamewrap.colori-wide #nextBtn{position:fixed;top:50%;bottom:auto;right:14px;width:80px;height:80px;min-width:0;min-height:0;margin:-40px 0 0;padding:0}
+@media(max-width:740px){
+ html[data-diego-edition=flip] .colori-wide .stage{padding-right:0}
+ html[data-diego-edition=flip] .gamewrap.colori-wide #nextBtn{position:static;align-self:flex-end;width:56px;height:48px;margin:0}
+}
 html[data-diego-edition=flip] .habitat-wide .gamehead{display:none!important}
 html[data-diego-edition=flip] .habitat-wide .habitat-animal{border:3px solid #B4CDC2;background:#FFF9EC;border-radius:14px}
 html[data-diego-edition=flip] .habitat-wide .habitat-animal>img,html[data-diego-edition=flip] .habitat-wide .habitat-zone>img{position:absolute!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;object-fit:contain;pointer-events:none}
@@ -133,7 +128,7 @@ html[data-diego-edition=flip] .habitat-wide .habitat-emoji[hidden]{display:none!
 html[data-diego-edition=flip] .habitat-wide .habitat-zone{background:#12354E;border:4px solid #B4CDC2;border-radius:14px;box-shadow:none}
 html[data-diego-edition=flip] .habitat-wide .habitat-zone.good{border-color:#77d68b}
 html[data-diego-edition=flip] .habitat-wide .habitat-zone.wrong{border-color:#ff8b7a}
-html[data-diego-edition=flip] .habitat-wide #nextBtn{line-height:1!important;z-index:2}
+html[data-diego-edition=flip] .habitat-wide #nextBtn{line-height:1!important;bottom:auto!important;right:auto!important;z-index:2}
 </style><style>
 /* Memory e Diverso: geometria esplicita, senza aspect-ratio o flex sizing. */
 html .gamewrap.canonical-wide{position:relative!important;display:block!important;box-sizing:border-box!important;max-width:none!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0 auto!important;overflow:hidden!important}
@@ -228,14 +223,14 @@ function nextHabitat(){
   return animal;
 }
 const main=document.getElementById('main'),statusEl=document.getElementById('status'),notice=document.getElementById('notice');
-let current=null,stars=0,roundToken=0,habitatCorrect=0;
+let current=null,stars=0,roundToken=0,habitatCorrect=0,roundComplete=false;
 const gameScope=DiegoRuntime.createScope();
-function clearRound(){if(current==='count'&&window.speechSynthesis)try{window.speechSynthesis.cancel()}catch(e){}document.documentElement.classList.remove('count-is-open');roundToken++;gameScope.reset();clearTimeout(say.t);notice.classList.remove('show');var reward=document.getElementById('mini-celebrate');if(reward)reward.remove();DiegoAudio.stop();main.scrollTop=0}
+function clearRound(){roundToken++;gameScope.reset();clearTimeout(say.t);notice.classList.remove('show');var reward=document.getElementById('mini-celebrate');if(reward)reward.remove();DiegoAudio.stop();main.scrollTop=0}
 function later(fn,ms){const token=roundToken;return gameScope.later(()=>{if(token===roundToken&&current)fn()},ms)}
 function shuffle(a){const result=a.slice();for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const v=result[i];result[i]=result[j];result[j]=v}return result}
 function say(t){notice.textContent='↻';notice.setAttribute('aria-label',t||'Riprova');notice.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>notice.classList.remove('show'),650)}
 function scoreHtml(){return `<div class="score" aria-label="Stelle ottenute su cinque">${[1,2,3,4,5].map(n=>`<span class="star ${n<=stars?'on':''}">★</span>`).join('')}</div>`}
-function shell(title,sub,body,next=false){clearRound();main.innerHTML=`<div class="gamewrap"><div class="gamehead"><div><h1>${title}</h1><div class="sub">${sub}</div></div><div id="scorebox">${scoreHtml()}</div></div><div class="stage">${body}</div><button type="button" class="nextbtn" id="nextBtn" data-diego-nav="next" title="Avanti, salta senza penalità" aria-label="Avanti, salta senza penalità">▶</button></div>`;document.getElementById('nextBtn').onclick=render;}
+function shell(title,sub,body,next=false){clearRound();roundComplete=false;main.innerHTML=`<div class="gamewrap"><div class="gamehead"><div><h1>${title}</h1><div class="sub">${sub}</div></div><div id="scorebox">${scoreHtml()}</div></div><div class="stage">${body}</div><button type="button" class="nextbtn" id="nextBtn" data-diego-nav="next" title="Avanti, salta senza penalità" aria-label="Avanti, salta senza penalità">▶</button></div>`;document.getElementById('nextBtn').onclick=function(){if(!roundComplete)DiegoRuntime.outcome(current,'salta');render()};}
 function refreshScore(){const b=document.getElementById('scorebox');if(b)b.innerHTML=scoreHtml()}
 function miniCelebration(){
   // Un solo simbolo grande: niente testo, scintille multiple o animazioni permanenti.
@@ -246,7 +241,8 @@ function miniCelebration(){
   document.body.appendChild(f);
   gameScope.later(()=>{if(f.parentNode)f.parentNode.removeChild(f)},720);
 }
-function point(){var completed=stars===4;stars=Math.min(5,stars+1);refreshScore();miniCelebration();DiegoAudio.play(completed?'fantastico':'bravo')}
+function roundSolved(){if(!roundComplete){roundComplete=true;DiegoRuntime.outcome(current,'ok')}}
+function point(){if(current!=='memory')roundSolved();var completed=stars===4;stars=Math.min(5,stars+1);refreshScore();miniCelebration();DiegoAudio.play(completed?'fantastico':'bravo')}
 const topics=[
   {id:'pregrafismo',icon:'✏️',title:'Segni e parole',desc:'Traccia, ascolta, componi',ids:['pregrafismo','scrivi','parole','diego']},
   {id:'acqua',icon:'🌊',title:'Acqua',desc:'Splash! Giochi sensoriali',ids:['acqua']},
@@ -325,8 +321,8 @@ function openTopic(id){
   main.querySelectorAll('button[data-game]').forEach(function(b){b.onclick=function(){start(b.dataset.game)}});
 }
 
-function start(id){if(id==='diego'){location.href='pregrafismo.html?raccolta=diego';return;}if(id==='count'){location.href='conta-flip-v4.html';return;}if(id==='scrivi'){location.href='pregrafismo.html?raccolta=scrivi';return}if(id==='pregrafismo'){location.href='pregrafismo.html';return}if(id==='parole'){location.href='parole.html';return}if(id==='scacchi'){location.href='scacchi-stelle.html';return}if(id==='acqua'){location.href='acqua.html?game=splash';return}if(id==='numeri'){location.href='trova-il-numero.html';return}if(id==='unisci'){location.href='unisci-quantita.html';return}current=id;stars=0;if(id==='count'){countSolved=0;countRounds=0;countDeck=[];countLast=0;countTouchedAudio=null}if(id==='colori'){coloriSolved=0;coloriDeck=[];coloriStage=0}if(id==='memory'){memoryRounds=0}statusEl.textContent=games.find(g=>g.id===id).title;if(id==='habitat1'||id==='habitat2'){habitatDeck=[];habitatCorrect=0}render()}
-function render(){roundToken++;if(current==='match')renderMatch();if(current==='count')renderCount();if(current==='same')renderSame();if(current==='memory')renderMemory();if(current==='odd')renderOdd();if(current==='habitat1'||current==='habitat2')renderHabitat();if(current==='colori')renderColori()}
+function start(id){if(id==='diego'){location.href='pregrafismo.html?raccolta=diego';return;}if(id==='count'){location.href='conta-flip-v4.html';return;}if(id==='scrivi'){location.href='pregrafismo.html?raccolta=scrivi';return}if(id==='pregrafismo'){location.href='pregrafismo.html';return}if(id==='parole'){location.href='parole.html';return}if(id==='scacchi'){location.href='scacchi-stelle.html';return}if(id==='acqua'){location.href='acqua.html?game=splash';return}if(id==='numeri'){location.href='trova-il-numero.html';return}if(id==='unisci'){location.href='unisci-quantita.html';return}current=id;stars=0;if(id==='colori'){coloriSolved=0;coloriDeck=[];coloriStage=0}if(id==='memory'){memoryRounds=0}statusEl.textContent=games.find(g=>g.id===id).title;if(id==='habitat1'||id==='habitat2'){habitatDeck=[];habitatCorrect=0}render()}
+function render(){roundToken++;if(current==='match')renderMatch();if(current==='same')renderSame();if(current==='memory')renderMemory();if(current==='odd')renderOdd();if(current==='habitat1'||current==='habitat2')renderHabitat();if(current==='colori')renderColori()}
 
 function layoutLesson(){
  if(current!=='match'&&current!=='same')return;
@@ -386,116 +382,6 @@ function renderMatch(){
  });
 }
 
-// Inventario marino: un solo soggetto per esercizio; nessun menu intermedio.
-// Oggetti a contorni puliti, senza sfondi o ritagli; cambiano senza aprire menu.
-const countTypes=DiegoBestiario.count();
-let countDeck=[],countLast=0,countRounds=0,countSolved=0,countTouchedAudio=null;
-function nextCountQuantity(){
- if(!countDeck.length){
-  countDeck=shuffle([2,3,4,5,6,7,8]);
-  if(countDeck[countDeck.length-1]===countLast)countDeck.reverse();
- }
- countLast=countDeck.pop();
- return countLast;
-}
-// Geometria in pixel: nessun flex/grid sizing per immagini e risposte.
-function layoutCount(){
- if(current!=='count')return;
- var wrap=main.querySelector('.count-wide');if(!wrap)return;
- var header=main.querySelector('.gamehead'),stage=main.querySelector('.stage'),
- board=main.querySelector('.count-board'),objects=main.querySelector('.count-objects'),
- question=main.querySelector('.count-question'),choices=main.querySelector('.count-choices'),
- next=main.querySelector('#nextBtn'),items=objects.querySelectorAll('.count-item'),
- buttons=choices.querySelectorAll('.count-option');
- var m=main.getBoundingClientRect(),cs=getComputedStyle(main),
- left=parseFloat(cs.paddingLeft)||0,right=parseFloat(cs.paddingRight)||0,
- top=parseFloat(cs.paddingTop)||0,bottom=parseFloat(cs.paddingBottom)||0;
- var W=Math.floor(Math.min(main.clientWidth,window.innerWidth-m.left)-left-right),
- H=Math.floor(Math.min(main.clientHeight,window.innerHeight-m.top)-top-bottom);
- if(W<1||H<1)return;
- var gap=H<400?6:Math.max(10,Math.floor(H*.016)),
- head=H<400?34:Math.min(76,Math.floor(H*.09)),
- play=H-head-gap,band=Math.floor(play*.28),
- q=H<400?22:Math.min(42,Math.floor(play*.055)),
- artH=play-band-q-gap*3,
- navW=Math.max(54,Math.min(138,Math.floor(W*.13))),
- answerW=W-navW-gap, bw=Math.floor((answerW-2*gap)/3),
- n=items.length,cols=n<=3?n:n<=6?3:4,rows=Math.ceil(n/cols),
- cellW=Math.floor((W-(cols-1)*gap)/cols),cellH=Math.floor((artH-(rows-1)*gap)/rows);
- function px(el,k,v){el.style.setProperty(k,Math.max(0,v)+'px','important')}
- function rect(el,x,y,w,h){px(el,'left',x);px(el,'top',y);px(el,'width',w);px(el,'height',h)}
- px(wrap,'width',W);px(wrap,'height',H);
- rect(header,0,0,W,head);
- rect(stage,0,head+gap,W,play);
- rect(board,0,0,W,play);
- rect(objects,0,0,W,artH);
- rect(question,0,artH+gap,W,q);px(question,'font-size',Math.floor(q*.87));
- var answerY=play-band-gap;
- rect(choices,0,answerY,answerW,band);
- for(var i=0;i<items.length;i++){
-  var col=i%cols,row=Math.floor(i/cols),rowCount=Math.min(cols,n-row*cols);
-  rect(items[i],Math.floor((cols-rowCount)*(cellW+gap)/2)+col*(cellW+gap),row*(cellH+gap),cellW,cellH);
- }
- for(var j=0;j<buttons.length;j++){
-  rect(buttons[j],j*(bw+gap),0,bw,band);
-  px(buttons[j],'font-size',Math.floor(Math.min(band*.66,bw*.60,120)));
-  px(buttons[j],'line-height',band-8);
- }
- rect(next,W-navW,head+gap+answerY,navW,band);
- px(next,'font-size',Math.floor(Math.min(band*.48,navW*.55,58)));
-}
-window.addEventListener('resize',layoutCount);
-window.addEventListener('orientationchange',function(){setTimeout(layoutCount,100)});
-document.addEventListener('fullscreenchange',layoutCount);
-document.addEventListener('webkitfullscreenchange',layoutCount);
-function countNumber(n){
- // Lettura vocale locale del browser, se disponibile: nessun servizio online.
- if(!DiegoAudio.isEnabled()||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
- try{
-  window.speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(['','uno','due','tre','quattro','cinque','sei','sette','otto'][n]);
-  u.lang='it-IT';u.rate=.83;u.volume=.8;
-  countTouchedAudio=u;
-  window.speechSynthesis.speak(u);
- }catch(e){/* voce assente sulla LIM: rimane il riscontro visivo */}
-}
-function renderCount(){
- const step=countRounds++;
- const n=nextCountQuantity();
- const type=countTypes[step%countTypes.length];
- // Due pose dello stesso squalo: una figura uniforme per ciascun esercizio.
- const art=type.alternate && Math.floor(step/countTypes.length)%2 ? type.alternate : type.file;
- const neighbours=shuffle([2,3,4,5,6,7,8].filter(x=>x!==n)).slice(0,2);
- const options=shuffle([n,...neighbours]);
- const cols=n<=3?n:n<=6?3:4, rows=Math.ceil(n/cols);
- const figures=Array.from({length:n},(_,i)=>'<button type="button" class="count-item" data-index="'+i+'" aria-label="Tocca '+type.name+' '+(i+1)+'"><img src="'+art+'" alt="" draggable="false"><span class="count-badge" aria-hidden="true"></span></button>').join('');
- const choices=options.map(x=>'<button type="button" class="count-option" data-n="'+x+'" aria-label="'+x+'">'+x+'</button>').join('');
- shell('CONTA','', '<div class="count-board"><div class="count-objects" data-n="'+n+'" data-kind="'+type.name+'">'+figures+'</div><div class="count-question">QUANTI?</div><div class="count-choices">'+choices+'</div></div>');
- main.querySelector('.gamewrap').classList.add('count-wide');document.documentElement.classList.add('count-is-open');layoutCount();requestAnimationFrame(layoutCount);
- let touched=0,answered=false;
- main.querySelectorAll('.count-item').forEach(b=>{
-  b.onclick=()=>{
-   if(answered||b.classList.contains('counted'))return;
-   b.classList.add('counted');touched++;
-   b.querySelector('.count-badge').textContent=String(touched);
-   countNumber(touched);
-  };
- });
- main.querySelectorAll('.count-option').forEach(b=>{
-  b.onclick=()=>{
-   if(answered)return;
-   if(+b.dataset.n===n){
-    answered=true;b.classList.add('good');
-    if(window.speechSynthesis)try{window.speechSynthesis.cancel()}catch(e){}
-    point();
-    later(()=>{countSolved++;renderCount()},780);
-   }else{
-    b.classList.add('bad');
-    later(()=>b.classList.remove('bad'),450);
-   }
-  };
- });
-}
 function renderSame(){
   const target=sameItems[Math.floor(Math.random()*sameItems.length)];
   const choices=shuffle([target,...shuffle(sameItems.filter(x=>x!==target)).slice(0,2)]);
@@ -541,7 +427,7 @@ function renderMemory(){
   const pairsNow=Math.min(4,2+Math.floor(memoryRounds/2));
   const vals=shuffle(canonicalAnimals).slice(0,pairsNow);const deck=shuffle([...vals,...vals]);let open=[],lock=false,done=0;
   shell('MEMORIA','','<div class="memgrid canonical-cards">'+deck.map((v,i)=>'<button type="button" class="mem closed" data-v="'+v.file+'" data-i="'+i+'" aria-label="Carta coperta">'+canonicalArt(v)+'</button>').join('')+'</div>');prepareCanonicalCards();
-  document.querySelectorAll('.mem').forEach(b=>b.onclick=()=>{if(lock||!b.classList.contains('closed'))return;b.classList.remove('closed');b.setAttribute('aria-label',canonicalAnimals.find(x=>x.file===b.dataset.v).name);open.push(b);if(open.length===2){lock=true;if(open[0].dataset.v===open[1].dataset.v){later(()=>{open.forEach(x=>x.classList.add('done'));open=[];lock=false;done++;point();if(done===pairsNow){memoryRounds++;later(renderMemory,800)}},350)}else{later(()=>{open.forEach(x=>{x.classList.add('closed');x.setAttribute('aria-label','Carta coperta')});open=[];lock=false},650)}}})
+  document.querySelectorAll('.mem').forEach(b=>b.onclick=()=>{if(lock||!b.classList.contains('closed'))return;b.classList.remove('closed');b.setAttribute('aria-label',canonicalAnimals.find(x=>x.file===b.dataset.v).name);open.push(b);if(open.length===2){lock=true;if(open[0].dataset.v===open[1].dataset.v){later(()=>{open.forEach(x=>x.classList.add('done'));open=[];lock=false;done++;point();if(done===pairsNow){roundSolved();memoryRounds++;later(renderMemory,800)}},350)}else{later(()=>{open.forEach(x=>{x.classList.add('closed');x.setAttribute('aria-label','Carta coperta')});open=[];lock=false},650)}}})
 }
 function layoutHabitat(){
  if(current!=='habitat1'&&current!=='habitat2')return;
@@ -634,8 +520,9 @@ const coloriAnimals=[
  {name:'VOLPE',file:'volpe',answer:['arancione','bianco'],wrong:[['verde','nero'],['blu','grigio']]}
 ];
 let coloriDeck=[],coloriSolved=0,coloriStage=0;
+const coloriThresholds=[3];
 function renderColori(){
- var stage=coloriSolved<3?1:2;if(stage!==coloriStage){coloriStage=stage;coloriDeck=[];}
+ var stage=1+DiegoRuntime.stage(coloriSolved,coloriThresholds);if(stage!==coloriStage){coloriStage=stage;coloriDeck=[];}
  if(!coloriDeck.length)coloriDeck=shuffle(coloriAnimals.filter(function(a){return a.answer.length===stage}));
  const a=coloriDeck.pop();
  const choices=shuffle([{colors:a.answer,right:true},...a.wrong.map(colors=>({colors,right:false}))]);

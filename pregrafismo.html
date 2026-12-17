@@ -12,49 +12,49 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
 #app{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0;background:radial-gradient(circle at 8% 88%,#26bca5 0,#0f888a 30%,#10506c 78%,#173956)}
-.top{flex:none;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 20px;background:#10364fe8;border-bottom:3px solid #6ed6d6;min-height:78px}
-.top strong{font-size:clamp(25px,2.5vw,44px);white-space:nowrap}
-.top .toolbar{display:flex;gap:12px;align-items:center}
-.btn{border:3px solid #b3eeed;border-radius:18px;background:#174f66;color:#fff;padding:10px 16px;min-height:56px;font-size:clamp(19px,1.5vw,28px);font-weight:bold}
+.top{flex:none;display:flex;grid-gap:12px;gap:12px;align-items:center;justify-content:space-between;padding:10px 20px;background:#10364fe8;border-bottom:3px solid #6ed6d6;min-height:78px}
+.top strong{font-size:2.5vw;font-size:clamp(25px,2.5vw,44px);white-space:nowrap}
+.top .toolbar{display:flex;grid-gap:12px;gap:12px;align-items:center}
+.btn{border:3px solid #b3eeed;border-radius:18px;background:#174f66;color:#fff;padding:10px 16px;min-height:56px;font-size:1.5vw;font-size:clamp(19px,1.5vw,28px);font-weight:bold}
 .btn:active{transform:scale(.98);background:#267d84}
 .btn.light{background:#fff1a0;color:#20344d;border-color:#fff9d7}
 #sound{min-width:118px}
-#menu{flex:1;min-height:0;overflow:auto;padding:24px;display:flex;flex-direction:column;gap:16px}
+#menu{flex:1;min-height:0;overflow:auto;padding:24px;display:flex;flex-direction:column;grid-gap:16px;gap:16px}
 .intro{max-width:1200px;margin:0 auto;text-align:center}
-.intro h1{font-size:clamp(32px,3.7vw,62px);margin:3px 0}
-.intro p{font-size:clamp(19px,1.5vw,28px);margin:8px 0 4px}
-.chapters{flex:1;min-height:0;width:100%;max-width:1700px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-content:center}
-.chapter{min-height:200px;border-radius:28px;border:4px solid #ffffffb8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;background:linear-gradient(140deg,#14789b,#136681);box-shadow:0 8px 20px #061d3570}
+.intro h1{font-size:3.7vw;font-size:clamp(32px,3.7vw,62px);margin:3px 0}
+.intro p{font-size:1.5vw;font-size:clamp(19px,1.5vw,28px);margin:8px 0 4px}
+.chapters{flex:1;min-height:0;width:100%;max-width:1700px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:18px;gap:18px;align-content:center}
+.chapter{min-height:200px;border-radius:28px;border:4px solid #ffffffb8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;grid-gap:10px;gap:10px;padding:16px;text-align:center;background:linear-gradient(140deg,#14789b,#136681);box-shadow:0 8px 20px #061d3570}
 .chapter:nth-child(2n){background:linear-gradient(140deg,#087d74,#126782)}
 .chapter:nth-child(3n){background:linear-gradient(140deg,#7151a9,#4164aa)}
-.chapter .symbol{font-size:clamp(50px,5.5vw,105px);line-height:1}
-.chapter .name{font-weight:900;font-size:clamp(24px,2.4vw,43px);line-height:1.06}
-.chapter .detail{font-size:clamp(17px,1.2vw,22px);color:#fffbe6}
-.chapter .stars{font-size:clamp(18px,1.2vw,22px);letter-spacing:.2em;color:#ffe26e}
+.chapter .symbol{font-size:5.5vw;font-size:clamp(50px,5.5vw,105px);line-height:1}
+.chapter .name{font-weight:900;font-size:2.4vw;font-size:clamp(24px,2.4vw,43px);line-height:1.06}
+.chapter .detail{font-size:1.2vw;font-size:clamp(17px,1.2vw,22px);color:#fffbe6}
+.chapter .stars{font-size:1.2vw;font-size:clamp(18px,1.2vw,22px);letter-spacing:.2em;color:#ffe26e}
 .chapter:last-child{background:linear-gradient(140deg,#168db1,#095e88)}
-#play{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:10px 15px 12px;gap:8px}
-.hud{flex:none;width:100%;max-width:1680px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.hud div{min-width:0}.hud h1{margin:0;font-size:clamp(27px,2.3vw,42px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hud p{margin:4px 0 0;font-size:clamp(17px,1.3vw,24px);color:#ebffff}
-.hud .counter{font-size:clamp(21px,1.7vw,31px);color:#ffe66e;font-weight:bold;white-space:nowrap}
+#play{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:10px 15px 12px;grid-gap:8px;gap:8px}
+.hud{flex:none;width:100%;max-width:1680px;display:flex;justify-content:space-between;align-items:center;grid-gap:12px;gap:12px}
+.hud div{min-width:0}.hud h1{margin:0;font-size:2.3vw;font-size:clamp(27px,2.3vw,42px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud p{margin:4px 0 0;font-size:1.3vw;font-size:clamp(17px,1.3vw,24px);color:#ebffff}
+.hud .counter{font-size:1.7vw;font-size:clamp(21px,1.7vw,31px);color:#ffe66e;font-weight:bold;white-space:nowrap}
 .board-wrap{width:100%;max-width:1680px;flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;border:5px solid #ceffff;border-radius:28px;overflow:hidden;box-shadow:inset 0 0 48px #08b9b866,0 10px 25px #032d3f88;background:#0ca79d}
-.board-wrap:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.36;background-image:radial-gradient(circle at 5% 7%,#ffd668 0 8px,transparent 10px),radial-gradient(circle at 8% 93%,#f16f9b 0 12px,transparent 14px),radial-gradient(circle at 95% 90%,#ffe668 0 8px,transparent 10px),radial-gradient(circle at 93% 8%,#be90eb 0 11px,transparent 13px);background-size:100% 100%;background-repeat:no-repeat}
+.board-wrap:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:.36;background-image:radial-gradient(circle at 5% 7%,#ffd668 0 8px,transparent 10px),radial-gradient(circle at 8% 93%,#f16f9b 0 12px,transparent 14px),radial-gradient(circle at 95% 90%,#ffe668 0 8px,transparent 10px),radial-gradient(circle at 93% 8%,#be90eb 0 11px,transparent 13px);background-size:100% 100%;background-repeat:no-repeat}
 #board{width:100%;height:100%;max-height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 #ink-canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #trace-fx{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:3;display:none}
-.board-tools{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.board-tools{flex:none;display:flex;align-items:center;justify-content:center;grid-gap:14px;gap:14px;flex-wrap:wrap}
 .board-tools .btn{min-height:54px}
-#message{position:absolute;top:14px;left:50%;transform:translateX(-50%);border-radius:20px;background:#163a4edf;padding:9px 21px;max-width:95%;text-align:center;font-size:clamp(17px,1.5vw,27px);font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#celebrate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#063d55a8;pointer-events:none;z-index:4;overflow:hidden}
-#celebrate .bigstar{font-size:clamp(75px,9vw,155px);animation:pop .6s ease-in-out alternate infinite;text-shadow:0 0 35px #fff}
-#celebrate .yay{font-size:clamp(28px,3vw,58px);font-weight:900;text-shadow:0 5px 6px #064050}
-#confetti{position:absolute;inset:0;pointer-events:none}
+#message{position:absolute;top:14px;left:50%;transform:translateX(-50%);border-radius:20px;background:#163a4edf;padding:9px 21px;max-width:95%;text-align:center;font-size:1.5vw;font-size:clamp(17px,1.5vw,27px);font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#celebrate{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#063d55a8;pointer-events:none;z-index:4;overflow:hidden}
+#celebrate .bigstar{font-size:9vw;font-size:clamp(75px,9vw,155px);animation:pop .6s ease-in-out alternate infinite;text-shadow:0 0 35px #fff}
+#celebrate .yay{font-size:3vw;font-size:clamp(28px,3vw,58px);font-weight:900;text-shadow:0 5px 6px #064050}
+#confetti{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}
 .particle{position:absolute;top:-10%;width:16px;height:35px;border-radius:5px;animation:fall 2s linear forwards}
 @keyframes fall{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(850px) rotate(600deg)}}
 @keyframes pop{from{transform:scale(.92) rotate(-8deg)}to{transform:scale(1.14) rotate(8deg)}}
 #guide{pointer-events:none}
 @media(max-width:1100px){.chapters{grid-template-columns:repeat(3,1fr);align-content:start}.top strong{font-size:26px}}
-@media(max-width:720px){.chapters{grid-template-columns:repeat(2,1fr)}.chapter{min-height:160px}.top{min-height:64px;padding:5px 8px}.top strong{font-size:19px}.top .toolbar{gap:4px}.btn{font-size:16px;min-height:44px;padding:6px 9px;border-radius:12px}.hud p{font-size:15px}.hud h1{font-size:22px}.hud .counter{font-size:18px}.board-tools{gap:6px}.board-wrap{border-width:3px;border-radius:14px}#play{padding:6px;gap:6px}}
+@media(max-width:720px){.chapters{grid-template-columns:repeat(2,1fr)}.chapter{min-height:160px}.top{min-height:64px;padding:5px 8px}.top strong{font-size:19px}.top .toolbar{grid-gap:4px;gap:4px}.btn{font-size:16px;min-height:44px;padding:6px 9px;border-radius:12px}.hud p{font-size:15px}.hud h1{font-size:22px}.hud .counter{font-size:18px}.board-tools{grid-gap:6px;gap:6px}.board-wrap{border-width:3px;border-radius:14px}#play{padding:6px;grid-gap:6px;gap:6px}}
 @media(max-height:680px){.top{min-height:58px;padding:4px 12px}.board-tools .btn{min-height:42px}.hud h1{font-size:25px}.hud p{margin:2px 0}.chapter{min-height:145px}}
 @media(prefers-reduced-motion:reduce){.particle,#celebrate .bigstar{animation:none}}
 </style>
@@ -122,7 +122,7 @@ html[data-diego-page=pregrafismo] #play.marine-stage .board-wrap{
 #play.marine-stage[data-seascape=lagoon] .sea-shell{right:17%;height:16%}
 #play.marine-stage .hud{min-height:20px!important;padding:0!important;justify-content:center}
 #play.marine-stage .hud>div:first-child{display:none}
-#play.marine-stage .hud-right{width:26%;min-width:80px;max-width:250px;gap:4px}
+#play.marine-stage .hud-right{width:26%;min-width:80px;max-width:250px;grid-gap:4px;gap:4px}
 #play.marine-stage .meter{width:100%;height:9px;min-width:0;background:#234E5C;border:1px solid #86B9B7}
 #play.marine-stage #trace-progress{background:#E6BD60;transition:none!important}
 #play.marine-stage .hud .counter{box-shadow:none;border-color:#E9C56D}
@@ -140,6 +140,14 @@ html[data-diego-page=pregrafismo] #play.marine-stage .board-wrap{
  #play.marine-stage .sea-kelp,#play.marine-stage .sea-coral{height:16%;max-width:22%}
 }
 /* Varianti non interattive: le illustrazioni restano fuori dal gesto. */
+#teacherTools #prev,#teacherTools #zoomOut,#teacherTools #zoomIn{min-width:44px}
+@media(min-width:1000px) and (min-height:700px){
+ html[data-diego-page=pregrafismo] .deck-tabs .deck-tab,
+ html[data-diego-page=pregrafismo] #teacherTools button,
+ html[data-diego-page=pregrafismo] #teacherTools #prev,
+ html[data-diego-page=pregrafismo] #teacherTools #zoomOut,
+ html[data-diego-page=pregrafismo] #teacherTools #zoomIn {min-width:60px;min-height:60px}
+}
 </style></head>
 <body>
 <div id="app">
@@ -186,8 +194,8 @@ html[data-diego-page=pregrafismo] #play.marine-stage .board-wrap{
         <img class="sea-sub" src="assets/diegoland/menu-canonico-v2/acqua.png" alt="" draggable="false">
         <img class="sea-fish" src="assets/diegoland/menu-canonico-v2/same.png" alt="" draggable="false">
         <img class="sea-kelp" src="assets/diegoland/carta-v1/vettori/alghe.png" alt="" draggable="false">
-        <img class="sea-octopus" src="assets/diegoland/carta-v1/vettori/polpo.png" alt="" draggable="false">
-        <img class="sea-shell" src="assets/diegoland/carta-v1/vettori/conchiglia.png" alt="" draggable="false">
+        <img class="sea-octopus" src="assets/diegoland/menu-canonico-v2/unisci.png" alt="" draggable="false">
+        <img class="sea-shell" src="assets/diegoland/menu-canonico-v2/pregrafismo.png" alt="" draggable="false">
         <img class="sea-coral" src="assets/diegoland/carta-v1/vettori/corallo.png" alt="" draggable="false">
         <img class="sea-star" src="assets/diegoland/menu-canonico-v2/numeri.png" alt="" draggable="false">
       </div>
@@ -360,7 +368,7 @@ function openAt(n,repeat){
  var route=routeFor(state.chapter),i=Math.max(0,Math.min(route.length-1,n)),p=route[i];
  openLevel(p.ci,p.li,repeat);
 }
-var sessionTimers=[],demoTimer=0,progress={},traceRenderTimer=0,masteryProgress={},attempts={};
+var traceScope=DiegoRuntime.createScope(),resizeFrame=0,demoTimer=0,progress={},traceRenderTimer=0,masteryProgress={},attempts={};
 // Disegno immediato su Canvas: ogni movimento aggiunge solo un segmento.
 // Nessuna ricostruzione del percorso SVG crescente ad ogni frame sulla Flip.
 var inkCanvas=document.getElementById('ink-canvas');
@@ -520,9 +528,9 @@ function addBubbles(a,b,entry){
  // Sparse events never create an animation backlog.
  marineGap=at>len?at-len:spacing;
 }
-function inkMatrix(){
+function inkMatrix(r){
  if(!inkCtx)return false;
- var m=board.getScreenCTM(),r=inkCanvas.getBoundingClientRect();
+ var m=board.getScreenCTM();
  if(!m||!r.width)return false;
  var dpr=inkCanvas.width/r.width;
  inkCtx.setTransform(m.a*dpr,m.b*dpr,m.c*dpr,m.d*dpr,(m.e-r.left)*dpr,(m.f-r.top)*dpr);
@@ -553,7 +561,7 @@ function syncInkCanvas(redraw){
  if(changed){inkCanvas.width=w;inkCanvas.height=h}
  if(!changed&&!redraw)return;
  inkCtx.setTransform(1,0,0,1,0,0);inkCtx.clearRect(0,0,w,h);
- if(!inkMatrix())return;
+ if(!inkMatrix(r))return;
  if(marineLog){
   marineLog.forEach(function(e){
    paintLine({x:e.a[0],y:e.a[1]},{x:e.b[0],y:e.b[1]});
@@ -575,8 +583,8 @@ var progressDirty=false;
 function save(){if(!progressDirty)return;try{localStorage.setItem('diego-pregrafismo-progress-v1',JSON.stringify(progress));
  localStorage.setItem('diego-pregrafismo-5stelle-v1',JSON.stringify(masteryProgress));
  localStorage.setItem('diego-pregrafismo-attempts-v1',JSON.stringify(attempts));progressDirty=false}catch(e){}}
-function later(fn,ms){var id=setTimeout(fn,ms);sessionTimers.push(id);return id}
-function clearTimers(){stopFx();sessionTimers.forEach(clearTimeout);sessionTimers=[];if(traceRenderTimer){clearTimeout(traceRenderTimer);traceRenderTimer=0}stopDemo()}
+function later(fn,ms){return traceScope.later(fn,ms)}
+function clearTimers(){stopFx();traceScope.reset();if(traceRenderTimer){clearTimeout(traceRenderTimer);traceRenderTimer=0}stopDemo()}
 function svg(tag,attr,parent){var n=document.createElementNS(S,tag);Object.keys(attr||{}).forEach(function(k){n.setAttribute(k,attr[k])});if(parent)parent.appendChild(n);return n}
 function clear(node){while(node.firstChild)node.removeChild(node.firstChild)}
 function setMessage(text){
@@ -843,7 +851,7 @@ function moveGesture(ev,id){
   moveStep({x:last.x+dx*k/count,y:last.y+dy*k/count},dd/count);
   if(!state.down||state.done)break;
  }
- if(state.down&&!state.done){if(state.index===prior&&nearestDistance2(pt,state.samples)>state.tolerance2&&dd>state.tolerance)state.errors++;scheduleTrace()}
+ if(state.down&&!state.done){if(state.index===prior&&dd>state.tolerance&&nearestDistance2(pt,state.samples)>state.tolerance2)state.errors++;scheduleTrace()}
  state.inputLast=pt;
 }
 function endGesture(id){if(!state.down||state.id!==id)return;flushTrace();
@@ -864,7 +872,7 @@ function completeStroke(){flushTrace();state.down=false;state.id=null;state.sour
  if(state.stroke<state.parts.length){activate()}else finishLevel()}
 function finishLevel(){
  if(state.done)return;
- state.done=true;celebrate.hidden=true;document.getElementById('trace-progress').style.width='100%';
+ state.done=true;DiegoRuntime.outcome('pregrafismo','ok');celebrate.hidden=true;document.getElementById('trace-progress').style.width='100%';
  var id=chapters[state.chapter].id,level=state.level,key=id+':'+level,p=progress[id]||[];
  if(p.indexOf(level)<0){p.push(level);progress[id]=p}
  var a=attempts[key]||{completati:0};
@@ -920,17 +928,15 @@ document.getElementById('home').onclick=function(){location.href='index.html'};
 document.getElementById('chaptersBtn').onclick=chapterMenu;
  document.getElementById('teacherChapters').onclick=chapterMenu;
 document.getElementById('prev').onclick=previousLevel;
-document.getElementById('next').onclick=nextLevel;
+function skipLevel(){if(state.chapter>=0&&!state.done)DiegoRuntime.outcome('pregrafismo','salta');nextLevel()}
+document.getElementById('next').onclick=skipLevel;
 document.getElementById('again').onclick=function(){if(state.chapter>=0)openLevel(state.chapter,state.level)};
 document.getElementById('hint').onclick=showDemo;
 document.getElementById('toolToggle').onclick=function(){
  var p=document.getElementById('teacherTools');
  p.hidden=!p.hidden;this.setAttribute('aria-expanded',String(!p.hidden));layoutMarineScene();
 };
-document.getElementById('fullscreen').onclick=function(){
- try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();
- else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}catch(ignore){}
-};
+document.getElementById('fullscreen').onclick=DiegoRuntime.fullscreen;
 document.getElementById('zoomIn').onclick=function(){zoomBoard(.2)};
 document.getElementById('zoomOut').onclick=function(){zoomBoard(-.2)};
 document.getElementById('decor').onclick=function(){
@@ -947,13 +953,13 @@ document.addEventListener('keydown',function(e){
  else if(key==='arrowright'&&state.zoom>1){e.preventDefault();panBoard(90,0)}
  else if(key==='arrowup'&&state.zoom>1){e.preventDefault();panBoard(0,-65)}
  else if(key==='arrowdown'&&state.zoom>1){e.preventDefault();panBoard(0,65)}
- else if(key==='j'&&state.chapter>=0){e.preventDefault();nextLevel()}
+ else if(key==='j'&&state.chapter>=0){e.preventDefault();skipLevel()}
  else if(key==='k'&&state.chapter>=0){e.preventDefault();previousLevel()}
  else if(key==='escape'&&state.chapter>=0){e.preventDefault();location.href='index.html'}
  else if(key==='0'){e.preventDefault();zoomBoard(1-state.zoom)}
  else if(key==='i'&&state.chapter>=0){e.preventDefault();openLevel(state.chapter,state.level)}
  else if(key==='r'){e.preventDefault();if(state.chapter>=0)openLevel(state.chapter,state.level)}
- else if(key==='f'){e.preventDefault();try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}catch(ignore){}}
+ else if(key==='f'){e.preventDefault();DiegoRuntime.fullscreen()}
 });
 document.getElementById('easy').onclick=function(){
  state.mode=(state.mode+1)%3;state.easy=state.mode===0;labelButtons();
@@ -1048,10 +1054,20 @@ if(!usePointer){
   if(state.source==='mouse')finishGestureEvent(e,'mouse')
  });
 }
-window.addEventListener('resize',function(){stopFx();state.touchMatrix=null;if(state.chapter>=0){if(state.down)endGesture(state.id);syncInkCanvas(true);layoutMarineScene()}});
-window.addEventListener('blur',function(){state.down=false;state.id=null;state.source=null;stopDemo()});
-document.addEventListener('visibilitychange',function(){if(document.hidden){stopFx();state.down=false;state.id=null;state.source=null;stopDemo()}});
-window.addEventListener('pagehide',function(){clearTimers();save()});
+function cancelInput(){if(state.down)endGesture(state.id);stopDemo()}
+window.addEventListener('resize',function(){
+ stopFx();state.touchMatrix=null;cancelInput();
+ if(!resizeFrame)resizeFrame=requestAnimationFrame(function(){
+  resizeFrame=0;
+  if(state.chapter>=0){syncInkCanvas(true);layoutMarineScene()}
+ });
+});
+DiegoRuntime.observeActivity(function(){
+ return {timers:Number(!!demoTimer)+Number(!!traceRenderTimer)+Number(!!fxTimer),animations:Number(!!fxRun)+Number(!!resizeFrame)};
+});
+window.addEventListener('blur',cancelInput);
+document.addEventListener('visibilitychange',function(){if(document.hidden){stopFx();cancelInput()}});
+window.addEventListener('pagehide',function(){clearTimers();if(resizeFrame)cancelAnimationFrame(resizeFrame);resizeFrame=0;save()});
 // Riprendi il primo esercizio non completato, senza mostrare le raccolte.
 var initialRoute=diegoEntry?diegoPath:writingEntry?writingPath:learningPath;
 if(diegoEntry){document.title='Diego · Scrivi il tuo nome';document.querySelector('.pregra-brand').lastChild.nodeValue=' DIEGO';document.querySelector('.pregra-brand img').src='assets/diegoland/menu-canonico-v2/acqua.png';document.querySelector('.pg-intro-illustration').src='assets/diegoland/menu-canonico-v2/acqua.png';['deckPC','deckExtra','deckNuovi','deckScrivi'].forEach(function(id){document.getElementById(id).hidden=true});state.deck='diego';}

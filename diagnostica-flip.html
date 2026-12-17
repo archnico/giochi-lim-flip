@@ -1,11 +1,16 @@
 <!doctype html><html lang="it"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagnostica Samsung Flip 2 — Diego</title><style>
 *{box-sizing:border-box}html,body{font-family:Arial,Helvetica,sans-serif;background:#12202d;color:#fff;margin:0;padding:0}main{max-width:1300px;margin:auto;padding:18px 30px}h1{font-size:44px;margin:8px 0 12px}p{font-size:22px}table{border-collapse:collapse;width:100%;font-size:24px}td{padding:13px;border-bottom:2px solid #647688}td:last-child{text-align:right;font-weight:bold}.ok{color:#9dffbe}.no{color:#ffb8b8}.warning{color:#ffdc93}button,a{display:inline-block;background:#ffe28b;color:#121825;border:0;border-radius:13px;text-decoration:none;padding:16px 24px;font-weight:bold;font-size:24px;margin:12px 8px 12px 0}img{height:105px;width:140px;object-fit:contain;background:#f3f7fa;border-radius:15px;padding:4px;margin:4px}small{font-size:18px;color:#c4d1dc}#status{margin-top:16px;border-radius:12px;padding:14px;background:#273d54}
-</style><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script></head><body><main><h1>Diego — diagnostica</h1><p>Verifica del browser Samsung. Nessuna impostazione viene cambiata.</p><table><tbody id="results"></tbody></table><p><strong>Immagini locali:</strong> PNG, JPEG, WebP, SVG</p><div><img src="assets/icons/scacchi.png" alt="PNG"><img src="assets/icons/animali.jpg" alt="JPEG"><img src="assets/habitat/leone.webp" alt="WebP"><img src="assets/icons/acqua.svg" alt="SVG"></div><div><button id="save">Scrivi prova nella memoria</button><button id="read">Leggi memoria</button><a href="offline-check.html">VERIFICA OFFLINE HTTPS</a><a href="index.html">TORNA AI GIOCHI</a></div><p id="status">Risultati caricamento in corso.</p><small>La prova definitiva di funzionamento offline richiede HTTPS attendibile, cache completa, disconnessione Wi-Fi e riavvio reale della Flip. Un test su HTTP locale non prova il supporto offline.</small></main>
+@media(max-width:650px){main{padding:10px 12px}h1{font-size:30px}p,table{font-size:16px}table{table-layout:fixed}td{word-break:break-word;padding:8px}button,a{font-size:17px;padding:12px 14px}}
+</style><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><script src="diego-runtime.js"></script></head><body><main><h1>Diego — diagnostica</h1><p>Verifica del browser Samsung. Nessuna impostazione viene cambiata.</p><section aria-labelledby="misure"><h2 id="misure">Misure della sessione · docente</h2>
+<p>Avvia la misura, usa i giochi e torna qui nella stessa scheda del browser. I dati restano nella scheda e si cancellano alla chiusura. La latenza è una stima fino al frame successivo al rendering; non comprende la risposta del pannello.</p>
+<button id="measure">Avvia misura</button><button id="clear-metrics">Azzera misure</button><a href="index.html">PROVA I GIOCHI</a>
+<output id="measure-mode" aria-live="polite"></output><table><tbody id="metrics"></tbody></table></section><table><tbody id="results"></tbody></table><p><strong>Immagini locali:</strong> PNG, JPEG, WebP, SVG</p><div><img src="assets/icons/scacchi.png" alt="PNG"><img src="assets/icons/animali.jpg" alt="JPEG"><img src="assets/habitat/leone.webp" alt="WebP"><img src="assets/icons/acqua.svg" alt="SVG"></div><div><button id="save">Scrivi prova nella memoria</button><button id="read">Leggi memoria</button><a href="offline-check.html">VERIFICA OFFLINE HTTPS</a><a href="index.html">TORNA AI GIOCHI</a></div><p id="status">Risultati caricamento in corso.</p><small>La prova definitiva di funzionamento offline richiede HTTPS attendibile, cache completa, disconnessione Wi-Fi e riavvio reale della Flip. Un test su HTTP locale non prova il supporto offline.</small></main>
 <script>
 (function(){
  var rows=document.getElementById('results');
  var state=document.getElementById('status');
- function add(a,v,ok){var tr=document.createElement('tr');var x=document.createElement('td');var y=document.createElement('td');x.textContent=a;y.textContent=v;y.className=ok===true?'ok':ok===false?'no':'warning';tr.appendChild(x);tr.appendChild(y);rows.appendChild(tr)}
+ var metrics=document.getElementById('metrics'),toggle=document.getElementById('measure');
+ function add(a,v,ok,table){var tr=document.createElement('tr');var x=document.createElement('td');var y=document.createElement('td');x.textContent=a;y.textContent=v;y.className=ok===true?'ok':ok===false?'no':'warning';tr.appendChild(x);tr.appendChild(y);(table||rows).appendChild(tr)}
  add('Browser',navigator.userAgent||'sconosciuto');
  add('Protocollo',location.protocol,location.protocol==='https:');
  add('Contesto sicuro',String(window.isSecureContext),window.isSecureContext===true);
@@ -17,6 +22,30 @@
  add('AudioContext API',('AudioContext' in window)||('webkitAudioContext' in window)?'API ESPOSTA':'NON ESPOSTA',('AudioContext' in window)||('webkitAudioContext' in window));
  document.getElementById('save').onclick=function(){try{localStorage.setItem('diego-flip-offline-probe','Prova salvata 2026-11-04');state.textContent='Scrittura riuscita. Ora chiudi e riapri il browser, poi usa Leggi memoria.'}catch(e){state.textContent='Scrittura non riuscita: '+String(e)}};
  document.getElementById('read').onclick=function(){try{state.textContent='Memoria: '+(localStorage.getItem('diego-flip-offline-probe')||'nessuna prova trovata')}catch(e){state.textContent='Lettura non riuscita: '+String(e)}};
+ function showMetrics(){
+  var report=DiegoRuntime.measurement(),data=report.measures;
+  toggle.textContent=report.enabled?'Ferma misura':'Avvia misura';
+  document.getElementById('measure-mode').textContent=report.enabled?' · Misura attiva':' · Misura ferma';
+  metrics.textContent='';
+  function row(name,value){add(name,value,undefined,metrics)}
+  function sample(label,values){
+   if(!values||!values.length){row(label,'—');return}
+   var sorted=values.slice().sort(function(a,b){return a-b});
+   row(label,'p50 '+sorted[Math.ceil(sorted.length*.50)-1]+' ms · p95 '+sorted[Math.ceil(sorted.length*.95)-1]+' ms · n='+sorted.length);
+  }
+  sample('Tocco → frame (stima)',data.input);
+  sample('Intervalli frame durante il gesto',data.frame);
+  sample('Caricamento pagina completo',data.load);
+  row('Errori JS / Promise / audio',[data['error:javascript']||0,data['error:promise']||0,data['error:audio']||0].join(' / '));
+  row('Timer / animazioni gestiti, all’uscita dal gioco precedente',data.timers===undefined?'—':data.timers+' / '+data.animations);
+  var games={};
+  Object.keys(data).forEach(function(key){var parts=key.split(':');if(parts[0]==='esito')games[parts[1]]=true});
+  Object.keys(games).sort().forEach(function(game){row(game+' · completati / saltati',(data['esito:'+game+':ok']||0)+' / '+(data['esito:'+game+':salta']||0))});
+ }
+ toggle.onclick=function(){DiegoRuntime.setMeasurement(!DiegoRuntime.measurement().enabled);showMetrics()};
+ document.getElementById('clear-metrics').onclick=function(){DiegoRuntime.setMeasurement(DiegoRuntime.measurement().enabled,true);showMetrics()};
+ window.addEventListener('pageshow',showMetrics);
+ showMetrics();
  state.textContent='Verifica se le quattro immagini sono visibili; poi prova a salvare e rileggere la memoria.';
 })();
 </script></body></html>

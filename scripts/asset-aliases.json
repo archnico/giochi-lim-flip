@@ -1,0 +1,186 @@
+{
+  "assets/diegoland/carta-v1/pittogrammi/audio.png": {
+    "path": "assets/diegoland/ui/comando-audio.png",
+    "sha256": "ab17765f3e009e6ad7a484eb08764ddb10fbf59dfb9a17bdf54bb6f963254bf7"
+  },
+  "assets/diegoland/carta-v1/pittogrammi/muto.png": {
+    "path": "assets/diegoland/ui/comando-mute.png",
+    "sha256": "62485eae573fe6b16bec4a34e222b9f71550b565785c17a237de0d3d56cad4b4"
+  },
+  "assets/diegoland/carta-v1/vettori/chitarra.png": {
+    "path": "assets/diegoland/menu-canonico-v2/odd.png",
+    "sha256": "c13d4de732bdb429d6ed3c5e7da6e79fcfb07dfd809e7393babc33e53c95d701"
+  },
+  "assets/diegoland/carta-v1/vettori/conchiglia.png": {
+    "path": "assets/diegoland/menu-canonico-v2/pregrafismo.png",
+    "sha256": "2b77faeafeabb868853b4af32ede35a82c614511c93f6caab67ec2124243ef4b"
+  },
+  "assets/diegoland/carta-v1/vettori/delfino.png": {
+    "path": "assets/diegoland/menu-canonico-v2/habitat1.png",
+    "sha256": "ced883bae4f6eaed81365ece057cff86301bc54f13ebf80619ad6c6a57eacf95"
+  },
+  "assets/diegoland/carta-v1/vettori/pesce.png": {
+    "path": "assets/diegoland/menu-canonico-v2/same.png",
+    "sha256": "59def3966ff46cefb05ed71b85c169488009b5f6d08d2464629e4f1a4e85ddb0"
+  },
+  "assets/diegoland/carta-v1/vettori/polpo.png": {
+    "path": "assets/diegoland/menu-canonico-v2/unisci.png",
+    "sha256": "5b85477e8d18d87759b3ea9291c600e34fd98ff62c2d71542989d57fabce4805"
+  },
+  "assets/diegoland/carta-v1/vettori/salvagente.png": {
+    "path": "assets/diegoland/menu-canonico-v2/match.png",
+    "sha256": "a74ce16a00aae5a358e50b09fe8f045dfabb727290912ff6937808f42f5af299"
+  },
+  "assets/diegoland/carta-v1/vettori/sottomarino.png": {
+    "path": "assets/diegoland/menu-canonico-v2/acqua.png",
+    "sha256": "6b0fe6895e8ccce76034eecae586f48a6597e97d56742f96af5c171b87e757fe"
+  },
+  "assets/diegoland/carta-v1/vettori/squalo.png": {
+    "path": "assets/diegoland/menu-canonico-v2/colori.png",
+    "sha256": "3fbf82cd0f1c691fa9b486d487737e65ee1dd2c3a90a6adc840b956cd0ccd464"
+  },
+  "assets/diegoland/carta-v1/vettori/stella.png": {
+    "path": "assets/diegoland/menu-canonico-v2/numeri.png",
+    "sha256": "45fc82b9a340d66bb603df9d4e44598e3137db4bc410d350c92643b26734a85b"
+  },
+  "assets/diegoland/menu-canonico-v1/count.png": {
+    "path": "assets/diegoland/menu-canonico-v2/count.png",
+    "sha256": "f0167a53e963f2a0cd755186d30b9201b09a356f3241da0d691020a9180e6db8"
+  },
+  "assets/diegoland/menu-canonico-v1/habitat1.png": {
+    "path": "assets/diegoland/menu-canonico-v2/habitat1.png",
+    "sha256": "ced883bae4f6eaed81365ece057cff86301bc54f13ebf80619ad6c6a57eacf95"
+  },
+  "assets/diegoland/menu-canonico-v1/pregrafismo.png": {
+    "path": "assets/diegoland/menu-canonico-v2/pregrafismo.png",
+    "sha256": "2b77faeafeabb868853b4af32ede35a82c614511c93f6caab67ec2124243ef4b"
+  },
+  "assets/diegoland/menu/acqua.png": {
+    "path": "assets/diegoland/menu-canonico-v1/acqua.png",
+    "sha256": "795fd80ae7af214a81d6c2e5b5e62288a55996ff14f21d414c584360c782fefa"
+  },
+  "assets/diegoland/menu/colori.png": {
+    "path": "assets/diegoland/menu-canonico-v1/colori.png",
+    "sha256": "e6bd34950fa01465afaeb93f81ddd6dbb16a7e77c5cfe19d069115927bab2340"
+  },
+  "assets/diegoland/menu/count.png": {
+    "path": "assets/diegoland/menu-canonico-v2/count.png",
+    "sha256": "f0167a53e963f2a0cd755186d30b9201b09a356f3241da0d691020a9180e6db8"
+  },
+  "assets/diegoland/menu/habitat1.png": {
+    "path": "assets/diegoland/menu-canonico-v2/habitat1.png",
+    "sha256": "ced883bae4f6eaed81365ece057cff86301bc54f13ebf80619ad6c6a57eacf95"
+  },
+  "assets/diegoland/menu/match.png": {
+    "path": "assets/diegoland/menu-canonico-v1/match.png",
+    "sha256": "51d955c1e3da46705368ae0c2b0fa41dc28f18147f0f957428142df79a546aae"
+  },
+  "assets/diegoland/menu/memory.png": {
+    "path": "assets/diegoland/menu-canonico-v1/memory.png",
+    "sha256": "a5d155cf77b1a0e5ff0fcd212fd3c582a400a910a40dba041e95ddd9bc530557"
+  },
+  "assets/diegoland/menu/numeri.png": {
+    "path": "assets/diegoland/menu-canonico-v1/numeri.png",
+    "sha256": "409c66b135ca1fac2121257d2549819e2d41a56ce73989e3db7e94c2f76a9216"
+  },
+  "assets/diegoland/menu/odd.png": {
+    "path": "assets/diegoland/menu-canonico-v1/odd.png",
+    "sha256": "276c6a3d8562acbdcb44b6e962b72775b810f3da12b3762c052d49876bffbd49"
+  },
+  "assets/diegoland/menu/parole.png": {
+    "path": "assets/diegoland/menu-canonico-v1/parole.png",
+    "sha256": "1947ec76bb35f16c4f9a43d6628882c3e759b6a6f4b39ca6c631969b9e880da1"
+  },
+  "assets/diegoland/menu/pregrafismo.png": {
+    "path": "assets/diegoland/menu-canonico-v2/pregrafismo.png",
+    "sha256": "2b77faeafeabb868853b4af32ede35a82c614511c93f6caab67ec2124243ef4b"
+  },
+  "assets/diegoland/menu/same.png": {
+    "path": "assets/diegoland/menu-canonico-v1/same.png",
+    "sha256": "8685399b0fec7576abc99dc2e7790c75fc3d206a818a3a9ab246191a6def3747"
+  },
+  "assets/diegoland/menu/scacchi.png": {
+    "path": "assets/diegoland/menu-canonico-v1/scacchi.png",
+    "sha256": "2aa05b28ace39ca2c5f698a2f90efe38392dc493b00c07b9b5a43738885acb22"
+  },
+  "assets/diegoland/menu/unisci.png": {
+    "path": "assets/diegoland/menu-canonico-v1/unisci.png",
+    "sha256": "8556a5bf047b9bf49ac2cfb0a8f51db66b5e175e696278778929a5daf38edd07"
+  },
+  "assets/diegoland/pittogrammi/audio.png": {
+    "path": "assets/diegoland/ui/comando-audio.png",
+    "sha256": "ab17765f3e009e6ad7a484eb08764ddb10fbf59dfb9a17bdf54bb6f963254bf7"
+  },
+  "assets/diegoland/pittogrammi/cerchio-bianco.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/cerchio-bianco.png",
+    "sha256": "06f73954d731ca430b96b49729174a9389a94ff1167a230baee07c46b2e30ed6"
+  },
+  "assets/diegoland/pittogrammi/cerchio-blu.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/cerchio-blu.png",
+    "sha256": "a8e55e55fe76230b9fb8b412518120fad7ffddc1459724b5432e9ed3b6ad7fa0"
+  },
+  "assets/diegoland/pittogrammi/cerchio-giallo.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/cerchio-giallo.png",
+    "sha256": "d1e3760f05c1eee0708d98d0bfc8bc0df83c7ae3ecd0d2dea1a9fd21abb2e7c8"
+  },
+  "assets/diegoland/pittogrammi/cerchio-verde.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/cerchio-verde.png",
+    "sha256": "0b8e3c29952331b279f2d9c7659e8d388bcbf48ce201eff3284b0d72764f4754"
+  },
+  "assets/diegoland/pittogrammi/check.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/check.png",
+    "sha256": "2cd21852c0e13b3e9a56d30da0546cf67b9032f698b39baea03400c108b55a37"
+  },
+  "assets/diegoland/pittogrammi/collegamento.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/collegamento.png",
+    "sha256": "9e71267186110d6484321a3e924ea80fc99b92758e7deed414bbedfa146af7ce"
+  },
+  "assets/diegoland/pittogrammi/fullscreen.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/fullscreen.png",
+    "sha256": "953977bab4c8060021a241c983713c6d71dd4181d89473c0c1994bc469a8df21"
+  },
+  "assets/diegoland/pittogrammi/lente.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/lente.png",
+    "sha256": "9b63a7c493e5517ef63924471529ecb4e86edaded5646665aa43b7e4f5c5e2c7"
+  },
+  "assets/diegoland/pittogrammi/mano.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/mano.png",
+    "sha256": "43e45360a341812170add8c0d727ab4d81d5c5a2f1ab7b0140e926e6ee90dff3"
+  },
+  "assets/diegoland/pittogrammi/muto.png": {
+    "path": "assets/diegoland/ui/comando-mute.png",
+    "sha256": "62485eae573fe6b16bec4a34e222b9f71550b565785c17a237de0d3d56cad4b4"
+  },
+  "assets/diegoland/pittogrammi/numeri.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/numeri.png",
+    "sha256": "f48346288069999569dbd03a188f1e41ddad59534b8e1b74cf58dd3f8278482e"
+  },
+  "assets/diegoland/pittogrammi/occhio.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/occhio.png",
+    "sha256": "03deae425ed201f10e16dd6259513e9de10acd41bcd7a4920ce6978ce0f52954"
+  },
+  "assets/diegoland/pittogrammi/orma.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/orma.png",
+    "sha256": "792d807850c4236aaebbb2680716def9fb8bd54a311318a50827fed31f128b86"
+  },
+  "assets/diegoland/pittogrammi/pennino.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/pennino.png",
+    "sha256": "65f14ba5896576de06198813ad654e61cf36bb3599ace8f459c8c65df8a973c8"
+  },
+  "assets/diegoland/pittogrammi/quadrato.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/quadrato.png",
+    "sha256": "ab85fd6ff27d0e0d22aa5c67be2ef25b66515373f21892230553feff8c30172b"
+  },
+  "assets/diegoland/pittogrammi/ripeti.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/ripeti.png",
+    "sha256": "b1e7f3f66fdd2ad59c1629eec8152bc1385d76d7ec0964c983efb9b3f3334bf9"
+  },
+  "assets/diegoland/pittogrammi/settings.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/settings.png",
+    "sha256": "6ffd3154db7064a72a1fb58649d5fb08a5a3c97270f771e851959506baffe9f7"
+  },
+  "assets/diegoland/pittogrammi/triangolo.png": {
+    "path": "assets/diegoland/carta-v1/pittogrammi/triangolo.png",
+    "sha256": "07af23d40afdf37f826b5d4c8f30a03b86eb2b2619f82c13d38c759e55e81613"
+  }
+}

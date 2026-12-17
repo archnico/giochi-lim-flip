@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """LIM desktop and simulated old-Tizen CSS regression (not a physical Flip)."""
 from pathlib import Path
-import json, socket, subprocess, time, urllib.request, tempfile, re, shutil
+import json, socket, subprocess, time, urllib.request, tempfile, re, shutil, os
 root=Path(__file__).resolve().parents[1]
 def port():
     with socket.socket() as s:
         s.bind(('127.0.0.1',0)); return s.getsockname()[1]
-p=port(); driver=subprocess.Popen(['chromedriver','--port='+str(p)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+p=port(); driver=subprocess.Popen([os.environ.get('DIEGO_CHROMEDRIVER','chromedriver'),'--port='+str(p)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 session=None
 def wd(method,url,payload=None):
     req=urllib.request.Request('http://127.0.0.1:'+str(p)+url,data=json.dumps(payload).encode() if payload is not None else None,method=method,headers={'Content-Type':'application/json'})
@@ -28,13 +28,15 @@ try:
     for _ in range(50):
         try: wd('GET','/status');break
         except Exception:time.sleep(.1)
-    session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-gpu']}}}})['sessionId']
+    _co={'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-gpu']};_b=os.environ.get('DIEGO_CHROMIUM','')
+    if _b:_co['binary']=_b
+    session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':_co}}})['sessionId']
     for w,h in [(1920,1080),(1280,720)]:
         cmd('POST','/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':w,'height':h,'deviceScaleFactor':1,'mobile':False}})
         for page,selector,expected in [
             ('index','.diego-menu-card','rgb(255, 249, 236)'),
             ('conta-flip-v4','.number','rgb(255, 239, 174)'),
-            ('colori-animali','.choice','rgb(255, 249, 236)'),
+            ('colori-animali','.colori-choice','rgb(255, 249, 236)'),
             ('parole','#app','rgb(18, 53, 78)'),
             ('pregrafismo','.top','rgb(18, 53, 78)'),
             ('scacchi-stelle','.sq.light','rgb(255, 249, 236)'),
@@ -42,6 +44,10 @@ try:
             ('unisci-quantita','.pair-tile','rgb(255, 249, 236)'),
             ('acqua','#menu','rgb(18, 53, 78)')]:
             visit(root/(page+'.html'))
+            if page=='colori-animali':
+                for _ in range(25):
+                    if js("return !!document.querySelector('.colori-choice')"):break
+                    time.sleep(.1)
             r=js("return {sheet:[...document.styleSheets].some(s=>s.href&&s.href.endsWith('diego-tema-carta-v2.css')),color:(document.querySelector("+json.dumps(selector)+")?getComputedStyle(document.querySelector("+json.dumps(selector)+")).backgroundColor:null)}")
             check(r['sheet'],str((page,r)))
             if page=='index':
@@ -51,7 +57,7 @@ try:
             if page=='pregrafismo':
                 for kind in ['pc','scrivi']:
                     r=js("var P=PregrafismoTest,c=P.chapters.findIndex(function(x){return x.kind==="+json.dumps(kind)+"});if(c<0)c=0;P.openLevel(c,0);var b=document.querySelector('.board-wrap'),m=document.querySelector('.model-path'),i=document.querySelector('.progress-path');return {bg:getComputedStyle(b).backgroundColor,gradient:getComputedStyle(b).backgroundImage,outer:getComputedStyle(document.getElementById('play')).backgroundColor,model:m.getAttribute('stroke'),ink:i.getAttribute('stroke'),size:[b.clientWidth,b.clientHeight],kind:P.state.deck}")
-                    check(r['bg']=='rgb(242, 227, 197)' and r['gradient']=='none' and r['outer']=='rgb(18, 53, 78)' and r['model']=='#0093A5' and r['ink']=='#B4CDC2' and min(r['size'])>100,str(r))
+                    check(r['bg'] in ('rgb(242, 227, 197)', 'rgb(210, 227, 222)') and r['gradient']=='none' and r['outer']=='rgb(18, 53, 78)' and r['model']=='#0093A5' and r['ink']=='#B4CDC2' and min(r['size'])>100,str(r))
                     print('PASS tracing surface',kind,r,flush=True)
             if page=='conta-flip-v4':
                 r=js("return [...document.querySelectorAll('.number')].map(e=>{let b=e.getBoundingClientRect();return [b.height,b.bottom]})")

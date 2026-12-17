@@ -11,7 +11,9 @@ try:
  for _ in range(50):
   try: wd('GET','/status');break
   except Exception:time.sleep(.1)
- session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-gpu']}}}})['sessionId']
+ _co={'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-gpu']};_b=os.environ.get('DIEGO_CHROMIUM','')
+ if _b:_co['binary']=_b
+ session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':_co}}})['sessionId']
  with tempfile.TemporaryDirectory() as td:
   old=Path(td)
   for f in root.iterdir():

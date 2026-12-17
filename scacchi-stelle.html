@@ -5,25 +5,26 @@
 :root{font-family:system-ui,-apple-system,sans-serif;color:#f7f8fa;background:#101519}
 *{box-sizing:border-box}body{margin:0;min-height:100vh}button{font:inherit;touch-action:manipulation;cursor:pointer}
 header{display:flex;justify-content:space-between;align-items:center;padding:10px 22px;background:#20272d}
-header strong{font-size:24px;display:flex;align-items:center;gap:10px}header .chess-brand-logo{width:clamp(40px,4.5vw,56px);height:clamp(40px,4.5vw,56px);object-fit:contain;flex:none;pointer-events:none}header a{color:#fff;text-decoration:none;border:2px solid #8998a4;border-radius:14px;padding:10px 20px;font-size:20px;font-weight:800}
-main{max-width:1500px;margin:auto;padding:10px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.52fr);/*diego-fallback*/--diego-gap:26px;grid-gap:26px;/*end-fallback*/gap:26px;align-items:center}
+header strong{font-size:24px;display:flex;align-items:center;grid-gap:10px;gap:10px}header .chess-brand-logo{width:4.5vw;width:clamp(40px,4.5vw,56px);height:4.5vw;height:clamp(40px,4.5vw,56px);object-fit:contain;flex:none;pointer-events:none}header a{color:#fff;text-decoration:none;border:2px solid #8998a4;border-radius:14px;padding:10px 20px;font-size:20px;font-weight:800}
+main{max-width:1500px;margin:auto;padding:10px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.52fr);/*diego-fallback*/grid-gap:26px;/*end-fallback*/gap:26px;align-items:center}
 .board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));/*diego-fallback*/width:76vh;/*end-fallback*/width:min(76vh,76vw,850px);max-width:100%;aspect-ratio:1;border:8px solid #e7e2d4;border-radius:12px;overflow:hidden;box-shadow:0 7px 32px #0009}
 .sq{border:0;border-radius:0;position:relative;padding:0;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden}
 .light{background:#f1e4c9}.dark{background:#87a48c}
 .piece{display:block;width:78%;height:78%;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none}
 .sq.active{box-shadow:inset 0 0 0 7px #f2c230}.star{display:block;width:82%;height:82%;max-width:82%;max-height:82%;object-fit:contain;filter:drop-shadow(0 2px 2px #664);pointer-events:none}
-.controls{display:flex;flex-direction:column;/*diego-fallback*/--diego-gap:15px;grid-gap:15px;/*end-fallback*/gap:15px;align-items:stretch}.controls h1{/*diego-fallback*/font-size:3.6vw;/*end-fallback*/font-size:clamp(30px,3.6vw,60px);margin:0}.instruction{/*diego-fallback*/font-size:2.4vw;/*end-fallback*/font-size:clamp(24px,2.4vw,39px);font-weight:900;min-height:2em;color:#ffe076}
-.pick{display:flex;/*diego-fallback*/--diego-gap:10px;grid-gap:10px;/*end-fallback*/gap:10px}.pick{flex-wrap:wrap}.pick button{flex:1 1 30%;min-width:0;min-height:78px;border:3px solid #64727c;border-radius:18px;background:#232c32;color:#fff;font-size:24px;font-weight:800}
+.controls{display:flex;flex-direction:column;/*diego-fallback*/grid-gap:15px;/*end-fallback*/gap:15px;align-items:stretch}.controls h1{/*diego-fallback*/font-size:3.6vw;/*end-fallback*/font-size:clamp(30px,3.6vw,60px);margin:0}.instruction{/*diego-fallback*/font-size:2.4vw;/*end-fallback*/font-size:clamp(24px,2.4vw,39px);font-weight:900;min-height:2em;color:#ffe076}
+.pick{display:flex;/*diego-fallback*/grid-gap:10px;/*end-fallback*/gap:10px}.pick{flex-wrap:wrap}.pick button{flex:1 1 30%;min-width:0;min-height:78px;border:3px solid #64727c;border-radius:18px;background:#232c32;color:#fff;font-size:24px;font-weight:800}
 .pick button.on{border-color:#ffd34d;background:#39442d}.pick img.pick-piece{display:block;width:50px;height:50px;object-fit:contain;margin:0 auto 3px;pointer-events:none}
-.modes{display:flex;/*diego-fallback*/--diego-gap:12px;grid-gap:12px;/*end-fallback*/gap:12px}.modes button{flex:1;min-width:0;min-height:75px;border:3px solid #79858d;border-radius:18px;background:#27323b;color:#fff;font-weight:850;font-size:18px}
+.modes{display:flex;/*diego-fallback*/grid-gap:12px;/*end-fallback*/gap:12px}.modes button{flex:1;min-width:0;min-height:75px;border:3px solid #79858d;border-radius:18px;background:#27323b;color:#fff;font-weight:850;font-size:18px}
 .modes button.on{border-color:#f6cd48;background:#56461e}
 .again{min-height:68px;border:0;background:#ffd34d;color:#1b1b1b;border-radius:18px;font-size:26px;font-weight:900}
 .progress{font-size:25px;font-weight:800}.hint{font-size:19px;color:#aebcc4}
-@media(max-width:850px){main{grid-template-columns:1fr;justify-items:center;padding:12px;/*diego-fallback*/--diego-gap:10px;grid-gap:10px;/*end-fallback*/gap:10px}.board{/*diego-fallback*/width:90vw;/*end-fallback*/width:min(90vw,62vh)}.controls{width:100%;max-width:620px}.controls h1{font-size:26px}.instruction{min-height:0;font-size:25px}.pick button{min-height:57px}.pick img.pick-piece{display:inline-block;vertical-align:middle;width:31px;height:31px;margin:0 5px 0 0}.modes button{min-height:55px;font-size:13px;padding:5px 2px}.hint{font-size:15px}}
+@media(max-width:850px){main{grid-template-columns:1fr;justify-items:center;padding:12px;/*diego-fallback*/grid-gap:10px;/*end-fallback*/gap:10px}.board{/*diego-fallback*/width:90vw;/*end-fallback*/width:min(90vw,62vh)}.controls{width:100%;max-width:620px}.controls h1{font-size:26px}.instruction{min-height:0;font-size:25px}.pick button{min-height:57px}.pick img.pick-piece{display:inline-block;vertical-align:middle;width:31px;height:31px;margin:0 5px 0 0}.modes button{min-height:55px;font-size:13px;padding:5px 2px}.hint{font-size:15px}}
 
-.flow-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;
+.flow-strip{display:flex;align-items:center;justify-content:space-between;grid-gap:12px;gap:12px;
+  font-size:1.8vw;
   font-size:clamp(19px,1.8vw,27px);font-weight:900;color:#FFF9EC;letter-spacing:.07em}
-#flowDots{font-size:clamp(16px,1.6vw,25px);color:#FFEFAE;white-space:nowrap}
+#flowDots{font-size:1.6vw;font-size:clamp(16px,1.6vw,25px);color:#FFEFAE;white-space:nowrap}
 .teacher-tools{align-self:flex-end;width:100%;margin-top:2px}
 .teacher-tools>summary{display:block;cursor:pointer;width:54px;height:52px;line-height:49px;
  text-align:center;border-radius:13px;background:#23596C;border:2px solid #B4CDC2;
@@ -31,13 +32,14 @@ main{max-width:1500px;margin:auto;padding:10px 24px;display:grid;grid-template-c
 .teacher-tools>summary::-webkit-details-marker{display:none}
 .teacher-tools:not([open])>.teacher-panel{display:none!important}
 .teacher-panel{background:#12354E;border:2px solid #B4CDC2;border-radius:15px;
- padding:10px;display:flex;flex-direction:column;gap:8px}
+ padding:10px;display:flex;flex-direction:column;grid-gap:8px;gap:8px}
 .teacher-panel .pick button,.teacher-panel .modes button{min-height:52px}
 .teacher-panel .pick img.pick-piece{height:35px;width:35px}
-.teacher-steps{display:flex;gap:10px}
+.teacher-steps{display:flex;grid-gap:10px;gap:10px}
 .teacher-steps button,.auto-resume{flex:1;min-height:50px;border:2px solid #B4CDC2;border-radius:12px;
  background:#FFEFAE;color:#12354E;font-weight:900;font-size:24px}
 .star-celebrate{position:fixed;left:50%;top:49%;z-index:8;color:#F99D1B;
+ font-size:8vw;
  font-size:clamp(70px,8vw,145px);text-shadow:0 3px 1px #12354E;
  transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none}
 .star-celebrate.show{animation:chess-reward .55s ease-out both}
@@ -47,7 +49,7 @@ main{max-width:1500px;margin:auto;padding:10px 24px;display:grid;grid-template-c
 .sq.hint-square{box-shadow:inset 0 0 0 6px #0093A5,0 0 0 2px #FFEFAE}
 @media(max-width:850px){.teacher-tools>summary{width:47px;height:44px;line-height:40px}
  .teacher-panel .pick button,.teacher-panel .modes button{font-size:14px;min-height:45px}
- .controls{gap:5px}.controls h1{font-size:24px}.progress{font-size:21px}}
+ .controls{grid-gap:5px;gap:5px}.controls h1{font-size:24px}.progress{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.star-celebrate.show{animation:none}}
 </style><link rel="stylesheet" href="diego-runtime.css"><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-games.css"><script src="diego-runtime.js"></script><link rel="stylesheet" href="diego-flusso.css"><link rel="stylesheet" href="diego-premio.css"><script src="diego-flusso.js"></script><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita-carta-v1.css"><style>
 /* LIM: usa l'altezza reale, senza tetto in pixel o clamp obbligatorio. */
@@ -56,13 +58,14 @@ html[data-diego-game=scacchi] header .chess-brand-logo{width:48px;height:48px}
 html[data-diego-game=scacchi] main{max-width:none;width:100%;padding:10px 16px;justify-items:center}
 html[data-diego-game=scacchi] .board{max-width:100%;margin:0 auto}
 @media(min-width:851px) and (orientation:landscape){
- html[data-diego-game=scacchi] main{display:flex;justify-content:center;align-items:center;gap:0;grid-gap:0}
+ html[data-diego-game=scacchi] main{display:flex;justify-content:center;align-items:center;grid-gap:0;gap:0;grid-gap:0}
  html[data-diego-game=scacchi] .board{flex:none;margin:0}
  html[data-diego-game=scacchi] .controls{flex:none;width:160px;max-width:160px;margin-left:20px}
  html[data-diego-game=scacchi] .teacher-tools[open]{width:100%;position:relative;z-index:5}
- html[data-diego-game=scacchi] .teacher-tools[open] .teacher-panel{position:fixed;right:16px;top:76px;width:280px;max-height:calc(100vh - 92px);overflow:auto}
+ html[data-diego-game=scacchi] .teacher-tools[open] .teacher-panel{position:fixed;right:16px;top:132px;width:400px;max-height:calc(100vh - 148px);overflow:auto}
 }
-@media(max-width:850px){html[data-diego-game=scacchi] main{grid-template-columns:1fr}}
+@media(max-width:850px){html[data-diego-game=scacchi] main{grid-template-columns:1fr;padding-bottom:96px}}
+@media(max-height:500px){html[data-diego-game=scacchi] main{padding-top:2px;padding-bottom:2px}html[data-diego-game=scacchi] .board{border-width:4px}html[data-diego-game=scacchi] header{padding-top:2px;padding-bottom:2px}}
 /* Il premio non deve entrare nel flusso della scacchiera: diego-premio.css
    applica position:relative quando il premio viene attivato. Override locale
    anche con CSS condivisi ancora in cache sulla Flip. */
@@ -77,6 +80,13 @@ html[data-diego-game=scacchi] body > .diego-flusso-premio .diego-premio-oggetto{
 }
 html[data-diego-game=scacchi] body > .diego-flusso-premio .diego-premio-play{
  width:100%;max-width:100%;
+}
+html[data-diego-game=scacchi] .teacher-panel>*{flex-shrink:0}
+html[data-diego-game=scacchi] .teacher-panel .pick button{font-size:18px;padding:4px 2px}
+html[data-diego-game=scacchi] .teacher-panel .modes button{font-size:17px;padding:4px 2px}
+@media(min-width:851px) and (min-height:500px){
+  html[data-diego-game=scacchi] .teacher-panel button{min-height:64px}
+  html[data-diego-game=scacchi] .teacher-tools>summary{width:64px;height:64px;line-height:60px}
 }
 html[data-diego-game=scacchi] body > .star-celebrate{
  position:fixed;left:50%;top:50%;font-size:100px;font-size:12vh;
@@ -146,7 +156,7 @@ function saveStage(){
 let autoFlow=true,
  flowIndex=Math.max(0,Math.min(flowSteps.length-1,
             chessParam('stage')!==''?Number(chessParam('stage'))||0:rememberedStage())),
- repeatCount=0,stallCount=0,mistakes=0,transit=0,assist=false,
+ stallCount=0,mistakes=0,transit=0,assist=false,
  piece=Object.prototype.hasOwnProperty.call(plans,requestedPiece)?requestedPiece:'rook',
  mode=['easy','two','challenge'].indexOf(requestedMode)>=0?requestedMode:'two',
  position,step,selected,locked=false,remaining=[],dragFrom=null,ignoreClickUntil=0;
@@ -159,7 +169,7 @@ function fitChessboard(){
  const vh=window.innerHeight||document.documentElement.clientHeight;
  const header=document.querySelector('header').getBoundingClientRect().bottom;
  const wide=vw>850&&vw>vh;
- const available=wide?Math.min(vw-212,vh-header-28):Math.min(vw-36,vh-header-105);
+ const available=wide?Math.min(vw-212,vh-header-(vh<500?8:28)):Math.min(vw-24,vh-header-105);
  const size=Math.max(80,Math.floor(available));
  board.style.width=size+'px';
  board.style.height=size+'px';
@@ -194,12 +204,12 @@ function reset(){
   piece=current.piece;
   mode=current.parallel?'two':'easy';
  }
- position=activeFlow().start.slice();step=0;assist=false;mistakes=0;transit=0;dragFrom=null;
+ position=(autoFlow?activeFlow().start:plans[piece].start).slice();step=0;assist=false;mistakes=0;transit=0;dragFrom=null;
  selected=oneTouch();locked=false;
  remaining=(autoFlow?activeFlow().stars:mode==='challenge'?plans[piece].challenge:plans[piece].targets).map(p=>p.slice());
  document.getElementById('starCelebrate').classList.remove('show');
  instruction.textContent=promptText();
- showFlow();draw();
+ showFlow();draw();fitChessboard();
 }
 function moveCloser(){var stars=availableStars();var q=[{a:position,first:null}],seen={};for(var i=0;i<q.length;i++){var n=q[i],key=n.a.join(',');if(seen[key])continue;seen[key]=1;for(var r=0;r<8;r++)for(var c=0;c<8;c++){var b=[r,c];if(!legal(piece,n.a,b,stars))continue;var first=n.first||b;if(stars.some(function(t){return same(t,b)}))return first;if(activeFlow().route>1)q.push({a:b,first:first});}}return null;}
 function wrongMove(){
@@ -211,49 +221,49 @@ function advanceFlow(){
  if(!autoFlow)return;
  // Ripetere una prova gia difficile se sono stati necessari vari aiuti.
  if(mistakes>=3){
-  repeatCount=0;stallCount++;
+  stallCount++;
   if(stallCount>=2){flowIndex=Math.max(0,flowIndex-1);stallCount=0;}
   saveStage();reset();return;
  }
  stallCount=0;
- const repeats=1;
- repeatCount++;
- if(repeatCount>=repeats){
-  repeatCount=0;flowIndex=Math.min(flowIndex+1,flowSteps.length-1);
-  saveStage();
- }
+ flowIndex=Math.min(flowIndex+1,flowSteps.length-1);
+ saveStage();
  reset();
+}
+// Le caselle restano montate: il focus, gli handler e le dimensioni non cambiano
+// quando il pezzo e gli obiettivi si spostano.
+const cells=[];
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+ const cell=document.createElement('button');
+ cell.type='button';cell.className='sq '+((r+c)%2?'dark':'light');
+ cell.dataset.r=r;cell.dataset.c=c;
+ cell.addEventListener('click',()=>{if(Date.now()>=ignoreClickUntil)tap(r,c)});
+ cell.addEventListener('pointerdown',()=>{dragFrom=same([r,c],position)?[r,c]:null});
+ cells.push({node:cell,pos:[r,c],label:'Casella '+String.fromCharCode(97+c)+(8-r),art:''});
+ cell.setAttribute('aria-label',cells[cells.length-1].label);
+ board.appendChild(cell);
 }
 function draw(){
  progress.textContent='★ '+step+' / '+totalStars();
  for(const b of document.querySelectorAll('[data-piece]'))b.classList.toggle('on',b.dataset.piece===piece);
  for(const b of document.querySelectorAll('[data-mode]'))b.classList.toggle('on',b.dataset.mode===mode);
  const stars=availableStars(),toward=assist?moveCloser():null;
- while(board.firstChild)board.removeChild(board.firstChild);
- for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-  const cell=document.createElement('button');
-  cell.type='button';cell.className='sq '+((r+c)%2?'dark':'light');
-  cell.dataset.r=r;cell.dataset.c=c;cell.setAttribute('aria-label','Casella '+String.fromCharCode(97+c)+(8-r));
-  if(same([r,c],position)){
-   cell.classList.toggle('active',selected);
-   const p=document.createElement('img');p.className='piece';p.src=plans[piece].asset;p.alt='';p.setAttribute('aria-hidden','true');p.draggable=false;cell.append(p);
-  }else if(stars.some(p=>same(p,[r,c]))){
-   cell.setAttribute('aria-label','Obiettivo da raccogliere');
-   const allGoals=autoFlow?activeFlow().stars:mode==='challenge'?plans[piece].challenge:plans[piece].targets;
-   const iconIndex=allGoals.findIndex(p=>same(p,[r,c]));
-   const icon=document.createElement('img');
-   icon.className='star';icon.src=goalImages[((autoFlow?flowIndex:0)+Math.max(0,iconIndex))%goalImages.length];
-   icon.alt='';icon.draggable=false;icon.setAttribute('aria-hidden','true');
-   cell.append(icon);
+ const allGoals=autoFlow?activeFlow().stars:mode==='challenge'?plans[piece].challenge:plans[piece].targets;
+ for(const entry of cells){
+  const cell=entry.node,atPiece=same(entry.pos,position),atGoal=!atPiece&&stars.some(p=>same(p,entry.pos));
+  cell.classList.toggle('active',atPiece&&selected);
+  cell.classList.toggle('hint-square',!!(autoFlow&&toward&&same(toward,entry.pos)));
+  const goalIndex=atGoal?allGoals.findIndex(p=>same(p,entry.pos)):0;
+  const art=atPiece?plans[piece].asset:atGoal?goalImages[((autoFlow?flowIndex:0)+Math.max(0,goalIndex))%goalImages.length]:'';
+  if(entry.art===art)continue;
+  entry.art=art;
+  cell.setAttribute('aria-label',atGoal?'Obiettivo da raccogliere':entry.label);
+  if(cell.firstChild)cell.removeChild(cell.firstChild);
+  if(art){
+   const img=document.createElement('img');img.className=atPiece?'piece':'star';img.src=art;
+   img.alt='';img.draggable=false;img.setAttribute('aria-hidden','true');cell.appendChild(img);
   }
-  if(autoFlow&&assist){
-   if(toward&&same(toward,[r,c]))cell.classList.add('hint-square');
-  }
-  cell.addEventListener('click',()=>{if(Date.now()>=ignoreClickUntil)tap(r,c)});
-  cell.addEventListener('pointerdown',()=>{dragFrom=same([r,c],position)?[r,c]:null});
-  board.append(cell);
  }
- fitChessboard();
 }
 function tap(r,c){
  if(locked||step>=totalStars())return;
@@ -267,7 +277,7 @@ function tap(r,c){
  if(!allowed(position,dest)){wrongMove();return;}
  const stars=availableStars(),index=stars.findIndex(p=>same(p,dest));
  if(index<0){
-  if(activeFlow().route===1){wrongMove();return;}
+  if(!autoFlow||activeFlow().route===1){wrongMove();return;}
   if(piece==='pawn'&&stars.some(function(t){return t[0]>=dest[0]})){wrongMove();return;}
   position=dest;selected=true;transit++;
   if(autoFlow&&transit>4){assist=true;}
@@ -314,12 +324,12 @@ document.getElementById('again').addEventListener('click',reset);
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
  const k=(e.key||'').toLowerCase();
- if(k==='r'){e.preventDefault();repeatCount=0;reset()}
+ if(k==='r'){e.preventDefault();reset()}
  else if(k==='j'||k==='k'){
   e.preventDefault();
   if(autoFlow){
    flowIndex=Math.max(0,Math.min(flowSteps.length-1,flowIndex+(k==='j'?1:-1)));
-   repeatCount=0;stallCount=0;saveStage();
+   stallCount=0;saveStage();
   }else{
    const order=['king','rook','queen','bishop','knight','pawn'];
    piece=order[(order.indexOf(piece)+(k==='j'?1:order.length-1))%order.length];
@@ -328,7 +338,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 const chessFlow=DiegoFlusso.create('scacchi',function(){
- autoFlow=true;repeatCount=0;stallCount=0;
+ autoFlow=true;stallCount=0;
  flowIndex=Math.min(flowIndex+1,flowSteps.length-1);
  reset(); // Salta senza registrare un livello come conquistato.
 });

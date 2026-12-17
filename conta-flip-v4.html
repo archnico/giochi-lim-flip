@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it" data-diego-audio-no-toggle="true"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><title>Conta — Diego V4</title>
+<html lang="it" data-diego-audio-no-toggle="true"><head><script src="diego-runtime.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><title>Conta — Diego V4</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#F5EBDD;color:#12354E;font-family:Arial,sans-serif}
@@ -24,13 +24,14 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#F5EBDD;col
 (function(){
 "use strict";
 var types=DiegoBestiario.count();
-var deck=[],last=0,round=0,n=0,solved=0,stage=0,touched=0,locked=false,timer=0,voice=null;
+var deck=[],last=0,round=0,n=0,solved=0,stage=0,touched=0,locked=false;
+var scope=DiegoRuntime.createScope(),caps=[3,5,8],thresholds=[4,10];
 var art=document.getElementById('art'),answers=document.getElementById('answers'),buttons=answers.getElementsByClassName('number'),next=document.getElementById('next');
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=a[i];a[i]=a[j];a[j]=v;}return a;}
-function say(n){if(!DiegoAudio.isEnabled())return;try{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){window.speechSynthesis.cancel();voice=new SpeechSynthesisUtterance(['','uno','due','tre','quattro','cinque','sei','sette','otto'][n]);voice.lang='it-IT';window.speechSynthesis.speak(voice);}}catch(e){}}
+function say(n){DiegoAudio.speakLocal(['','uno','due','tre','quattro','cinque','sei','sette','otto'][n],{volume:.8})}
 function newRound(){
- clearTimeout(timer);try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
- var cap=solved<4?3:solved<10?5:8;
+ scope.reset();DiegoAudio.stopSpeech();
+ var cap=caps[DiegoRuntime.stage(solved,thresholds)];
  if(cap!==stage){stage=cap;deck=[];}
  if(!deck.length){for(var d=2;d<=cap;d++)deck.push(d);shuffle(deck);if(deck[deck.length-1]===last)deck.reverse();}
  n=deck.pop();last=n;locked=false;touched=0;
@@ -46,10 +47,10 @@ function newRound(){
  var pool=[];for(var k=2;k<=Math.max(4,cap);k++)if(k!==n)pool.push(k);shuffle(pool);var options=shuffle([n,pool[0],pool[1]]);
  for(var j=0;j<3;j++){buttons[j].className='number';buttons[j].textContent=options[j];buttons[j].setAttribute('data-n',options[j]);}
 }
-function answer(){if(locked)return;var b=this;if(Number(b.getAttribute('data-n'))===n){locked=true;b.className='number good';solved++;document.getElementById('stars').textContent=solved%5===0?'★★★★★':new Array(solved%5+1).join('★');try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}DiegoAudio.play('bravo');timer=setTimeout(newRound,780);}else{b.className='number bad';setTimeout(function(){if(b.className==='number bad')b.className='number';},450);}}
+function answer(){if(locked)return;var b=this;if(Number(b.getAttribute('data-n'))===n){locked=true;b.className='number good';solved++;DiegoRuntime.outcome('conta','ok');document.getElementById('stars').textContent=solved%5===0?'★★★★★':new Array(solved%5+1).join('★');DiegoAudio.stopSpeech();DiegoAudio.play('bravo');scope.later(newRound,780);}else{b.className='number bad';scope.later(function(){if(b.className==='number bad')b.className='number';},450);}}
 for(var j=0;j<3;j++)buttons[j].onclick=answer;
-next.onclick=newRound;
-document.getElementById('full').onclick=function(){var el=document.documentElement,fn=el.requestFullscreen||el.webkitRequestFullscreen||el.webkitRequestFullScreen;if(fn)try{fn.call(el);}catch(e){}};
+next.onclick=function(){if(!locked)DiegoRuntime.outcome('conta','salta');newRound()};
+document.getElementById('full').onclick=DiegoRuntime.fullscreen;
 newRound();
 })();
 </script></body></html>
