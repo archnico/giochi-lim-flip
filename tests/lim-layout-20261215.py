@@ -51,14 +51,14 @@ try:
                 print('PASS',mode,w,h,'Conta 12 successi',flush=True)
                 visit(base/'index.html')
                 if h>=540:
-                    for game in ['match','same','memory','odd','habitat1','habitat2','colori']:
+                    for game in ['match','same','memory','habitat1','habitat2','colori']:
                         js("start("+json.dumps(game)+")");audit(mode+':'+str(w)+':'+game)
                     visit(base/'scacchi-stelle.html')
                     r=js("var b=document.querySelector('.board').getBoundingClientRect();return [b.width,b.height,document.querySelectorAll('.sq').length,b.bottom,innerHeight]")
                     check(abs(r[0]-r[1])<2 and r[2]==64 and r[3]<=r[4]+1,str(r))
                     print('PASS',mode,w,h,'scacchi',r,flush=True)
                     audit(mode+':'+str(w)+':scacchi')
-                    for page in ['parole.html','unisci-quantita.html','trova-il-numero.html','pregrafismo.html','acqua.html?game=splash']:
+                    for page in ['parole.html','unisci-quantita.html','trova-il-numero.html','pregrafismo.html','acqua.html?game=splash','pesca.html']:
                         visit(base/page.split('?')[0]) if '?' not in page else cmd('POST','/url',{'url':(base/page.split('?')[0]).as_uri()+'?'+page.split('?')[1]})
                         audit(mode+':'+str(w)+':'+page)
 finally:

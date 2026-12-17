@@ -41,22 +41,26 @@ try:
             for w,h in [(1920,1080),(1280,720),(960,540),(873,393)]:
                 cmd('POST','/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':w,'height':h,'deviceScaleFactor':1,'mobile':False}})
                 visit(base/'index.html')
-                for game in ('memory','odd'):
-                    js("start('%s')"%game)
-                    time.sleep(.15)
-                    r=js('''var result={};for(var i=0;i<60;i++){if(current==='memory'){memoryRounds=i%6;renderMemory()}else renderOdd();var a=Array.from(document.querySelectorAll('.canonical-cards button')),keys=a.map(e=>e.dataset.v);if(a.some(e=>!e.querySelector('img')||!e.querySelector('img').src.includes('/menu-canonico-v2/')))throw Error('noncanonical');if(current==='memory'){if(keys.length!==2*(Math.min(4,2+Math.floor(memoryRounds/2)))||keys.some(k=>keys.filter(v=>v===k).length!==2)||a.some(e=>getComputedStyle(e.querySelector('img')).visibility!=='hidden'))throw Error('deck');}else{var animals=keys.filter(k=>canonicalAnimals.some(x=>x.file===k)).length;if(new Set(keys).size!==4||![1,3].includes(animals))throw Error('odd');var idx=keys.findIndex(k=>canonicalAnimals.some(x=>x.file===k)===(animals===1));result[idx]=(result[idx]||0)+1;}}return result''')
-                    if game=='odd':check(len(r)==4,str(r))
-                    time.sleep(.25)
-                    r=js('''return Array.from(document.querySelectorAll('.canonical-cards button,#nextBtn')).map(e=>{var b=e.getBoundingClientRect(),im=e.querySelector('img');return [!im||(im.complete&&im.naturalWidth>0),b.width,b.height,b.top,b.bottom,b.left,b.right,innerWidth,innerHeight]})''')
-                    check(all(x[0] and x[1]>=44 and x[2]>=44 and x[3]>=0 and x[4]<=x[8]+1 and x[5]>=0 and x[6]<=x[7]+1 for x in r),str((w,h,game,r)))
-                    if game=='memory':
-                        check(js('''var a=Array.from(document.querySelectorAll('.mem'));a[0].click();return getComputedStyle(a[0].querySelector('img')).visibility==='visible'&&a[0].getAttribute('aria-label')!=='Carta coperta' '''),'reveal')
-                        check(js('''var a=Array.from(document.querySelectorAll('.mem'));a.find((e,i)=>i>0&&e.dataset.v===a[0].dataset.v).click();return true'''),'pair')
-                        time.sleep(.45)
-                        check(js("return document.querySelectorAll('.mem.done').length===2"),'pair feedback')
-                    else:
-                        check(js('''var a=Array.from(document.querySelectorAll('.sortitem')),n=a.filter(e=>canonicalAnimals.some(x=>x.file===e.dataset.v)).length;var right=a.find(e=>canonicalAnimals.some(x=>x.file===e.dataset.v)===(n===1)),wrong=a.find(e=>e!==right);wrong.click();var bad=wrong.classList.contains('bad');right.click();return bad&&right.classList.contains('good')'''),'odd feedback')
-                    print('PASS',game,'modern' if base==root else 'legacy-css',w,h,[(round(x[1]),round(x[2])) for x in r],flush=True)
+                game='memory'
+                js("start('memory')")
+                time.sleep(.15)
+                js('''for(var i=0;i<60;i++){memoryRounds=i%6;renderMemory();var a=Array.from(document.querySelectorAll('.canonical-cards button')),keys=a.map(e=>e.dataset.v);if(a.some(e=>!e.querySelector('img')||!e.querySelector('img').src.includes('/menu-canonico-v2/')))throw Error('noncanonical');if(keys.length!==2*(Math.min(4,2+Math.floor(memoryRounds/2)))||keys.some(k=>keys.filter(v=>v===k).length!==2)||a.some(e=>getComputedStyle(e.querySelector('img')).visibility!=='hidden'))throw Error('deck');}return true''')
+                time.sleep(.25)
+                r=js('''return Array.from(document.querySelectorAll('.canonical-cards button,#nextBtn')).map(e=>{var b=e.getBoundingClientRect(),im=e.querySelector('img');return [!im||(im.complete&&im.naturalWidth>0),b.width,b.height,b.top,b.bottom,b.left,b.right,innerWidth,innerHeight]})''')
+                check(all(x[0] and x[1]>=44 and x[2]>=44 and x[3]>=0 and x[4]<=x[8]+1 and x[5]>=0 and x[6]<=x[7]+1 for x in r),str((w,h,game,r)))
+                check(js('''var a=Array.from(document.querySelectorAll('.mem'));a[0].click();return getComputedStyle(a[0].querySelector('img')).visibility==='visible'&&a[0].getAttribute('aria-label')!=='Carta coperta' '''),'reveal')
+                check(js('''var a=Array.from(document.querySelectorAll('.mem'));a.find((e,i)=>i>0&&e.dataset.v===a[0].dataset.v).click();return true'''),'pair')
+                time.sleep(.45)
+                check(js("return document.querySelectorAll('.mem.done').length===2"),'pair feedback')
+                print('PASS',game,'modern' if base==root else 'legacy-css',w,h,[(round(x[1]),round(x[2])) for x in r],flush=True)
+                visit(base/'pesca.html')
+                check(js("return splashExtra.state().mode==='fish' && !document.getElementById('fishBtn')"),'pesca diretta')
+                check(js('''var c=document.getElementById('sea').getBoundingClientRect(),a=splashExtra.point(0),b=splashExtra.point(1);return c.width>0&&c.height>0&&a.x>0&&a.y>0&&b.x<c.width&&b.y<c.height&&document.getElementById('next').getBoundingClientRect().bottom<=innerHeight+1'''),'lenza dentro lo schermo')
+                check(js('''var s=splashExtra,p=s.point(0);s.pointer(p.x,p.y,performance.now(),'start');for(var i=1;i<=40;i++){p=s.point(i/40);s.pointer(p.x,p.y,performance.now(),'move')}s.pointer(0,0,performance.now(),'end');return s.state().catches===1&&s.state().phase==='reel';'''),'cattura')
+                js("document.getElementById('next').click()")
+                check(js("return splashExtra.state().phase==='trace'&&splashExtra.state().progress===0"),'avanti pesca')
+                print('PASS pesca','modern' if base==root else 'legacy-css',w,h,flush=True)
+
 finally:
     if session:
         try:cmd('DELETE','')

@@ -33,7 +33,7 @@ try:
     session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':_co}}})['sessionId']
     for w,h in [(1920,1080),(873,393),(393,873),(360,800)]:
         cmd('POST','/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':w,'height':h,'deviceScaleFactor':1,'mobile':False}})
-        for page in ['index.html','parole.html','pregrafismo.html','acqua.html','scacchi-stelle.html','unisci-quantita.html','trova-il-numero.html','conta-flip-v4.html']:
+        for page in ['index.html','parole.html','pregrafismo.html','acqua.html','pesca.html','scacchi-stelle.html','unisci-quantita.html','trova-il-numero.html','conta-flip-v4.html']:
             visit(root/page)
             r=js("""return (function(){var e=document.querySelector('[data-diego-nav=home]'),b=e.getBoundingClientRect();return {w:b.width,h:b.height,left:b.left,right:b.right,top:b.top,bottom:b.bottom,icon:getComputedStyle(e).backgroundImage,label:e.getAttribute('aria-label')};})()""")
             check(r['w']>=44 and r['h']>=44 and r['left']>=-1 and r['right']<=w+1 and r['top']>=-1 and r['bottom']<=h+1 and 'comando-home.png' in r['icon'] and r['label']=='Menu principale',str((w,h,page,r)))
@@ -42,7 +42,7 @@ try:
                 time.sleep(.15)
                 check(js("return location.pathname.endsWith('/index.html')"),page+' home')
             print('PASS',w,h,page,'home',flush=True)
-        for game in ['same','memory','odd','habitat1','match']:
+        for game in ['same','memory','habitat1','match']:
             visit(root/'index.html')
             js("document.querySelector('[data-game="+game+"]').click()")
             check(js("return !!document.querySelector('[data-diego-nav=next]')"),game+' next')

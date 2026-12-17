@@ -38,7 +38,7 @@ try:
             r=js(measure);print(w,h,mode,json.dumps(r),flush=True);snap(f'{w}x{h}-{mode}-menu')
             if sys.argv[1]!='before' and (r['count']!=15 or r['x']<8 or r['y']<8 or r['inner']<5 or r['bad'] or r['overflow']):failures.append((w,h,mode,r))
         if sys.argv[1]!='before':
-            for game,sel in [('count','.number'),('diego','#board'),('scrivi','#board'),('scacchi','.sq'),('same','.answer'),('memory','.mem'),('odd','.sortitem'),('habitat1','.habitat-zone'),('colori','.colori-choice'),('parole','.tile'),('numeri','#sheet'),('unisci','.pair-tile'),('acqua','#fishBtn'),('pregrafismo','#board'),('match','.match-photo')]:
+            for game,sel in [('count','.number'),('diego','#board'),('scrivi','#board'),('scacchi','.sq'),('same','.answer'),('memory','.mem'),('pesca','#sea'),('habitat1','.habitat-zone'),('colori','.colori-choice'),('parole','.tile'),('numeri','#sheet'),('unisci','.pair-tile'),('acqua','#sea'),('pregrafismo','#board'),('match','.match-photo')]:
                 visit('index.html');js("document.querySelector('[data-game="+game+"]').click()");time.sleep(.25)
                 rr=js("return {url:location.pathname.split('/').pop(),n:[...document.querySelectorAll("+json.dumps(sel)+")].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).length,overflow:document.documentElement.scrollWidth>innerWidth+1}")
                 print('NAV',w,h,game,rr,flush=True)

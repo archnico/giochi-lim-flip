@@ -1,7 +1,7 @@
 // --- generato da scripts/rilascia.py ---
-var VERSION='896d64bbb14b15bd';
+var VERSION='c5e93e5264bb62cb';
 var FILES={
- "./acqua.html": "da0afc690cda10c182a10fb0e173fa46960d3576861cd4cac7ee92497b73e097",
+ "./acqua.html": "41b5e3458f0f22b95eb293bc978ba48f69ec1b67ae4dbf6709a7636e3522e0c7",
  "./assets/associazioni/auto.webp": "35a9c50ee1b17f86b0bfa991c8a7bdb79279c14de617bbe4ffb3544f8d22c398",
  "./assets/associazioni/bicicletta.webp": "a6cf988807f14f0f53a0b1d7c5efd65923bffb836ee3016e97717917ac2c4771",
  "./assets/associazioni/mela.webp": "a78cbb48e31990ccaf5394cd063bdfec5a43f4c1e40e8b8e5e6f8c207f1f4edf",
@@ -220,17 +220,18 @@ var FILES={
  "./diego-runtime.css": "ee436aa5dcc3abeeb0463abce27c4f3d6e4f2cd5b092166aa3c25367f8c82509",
  "./diego-runtime.js": "d2635f41f7ebdc956bd5f2dd765733b69f07aa355e274e4023a802d5811b8006",
  "./diego-spaziatura.css": "71684c7ccd34e993e78054dd527ee7e8bcc7bcc110ba8782affa4586e838fd18",
- "./diego-tema-carta-v2.css": "d7c1aee91b634384c3b3dceeedec7c4969e85d769add6d28a54b7c4961c7c916",
+ "./diego-tema-carta-v2.css": "bacabc69bf8d22635c2d6778fec143b770969d15a6ab8cff14bd19f4262c6c30",
  "./diegoland-arte-carta-v1.css": "2e02a0b83b850194de05062d39a4a9607d7f238a96ccca99c736393aac9bf796",
  "./diegoland-games.css": "57d068a4ee049d40be849349d68c0b66e485a22152c8e88e211d8d5e4fed614f",
  "./diegoland.css": "668c31ae1ec709ce9c35526f585096fc45185d277249b3d496613cd007c5f4f9",
  "./docs/bestiario.html": "e9cc1f7db2b726d38c2392b8a90cf13b9c7f0299cff47c9a38f8a9ba980b2a82",
  "./flip-ui.css": "84f227c7c3b27d0efb70a8171eaec7176b02a567b129ab93e84066d018a04bac",
- "./index.html": "c33b69a9a39fd68b9692e74543a5a370765f782799965af914a87a2bfd93d3b4",
+ "./index.html": "831c06ea51a83a0fe58adc3185e5a0cc1cbce49310e223b154bb1e321045e856",
  "./manifest.webmanifest": "dd584e715c0f484f672f608dbbfe9f96716e90454f7414687159af50ed18aaa8",
  "./offline-check.html": "0f6232453214e99ce2ee48366138b99515b0f0d0c3fb08e4ac02e9e325e80947",
  "./parole-layout.css": "fcfef2a7196274223d5e074cde4ad825bc1febc2f2eba43bbe0b77e521a5dd9c",
  "./parole.html": "1272d5d9260ebdfe9f8c5b19e41ebdeee6feeb7ffeed74ea2dc5926df6fce03b",
+ "./pesca.html": "267f88e8aea9140a9254cfb850e559a29b796bc3a351550b0ea3bcc4dd47e6cf",
  "./pregrafismo-diegoland-v2.css": "9ea5394861275417969dcf5a47a0aeb55f0f43583a40114563ad1a07f4ae2df7",
  "./pregrafismo-nuovi.js": "05427a1c8953be40830e16614379f3d6777f1781d82175f19ee260e1b6db67c6",
  "./pregrafismo-pc-data.js": "8891a05523b68df8a7dc1f1f6a4cb497d4fd745dcdf85079b5f5e07d894f57c9",

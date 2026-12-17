@@ -9,15 +9,10 @@ main{position:relative;min-height:0;overflow:hidden}.view{display:none;width:100
 @media(max-width:720px){#app{grid-template-rows:62px minmax(0,1fr)}header button{min-height:42px;padding:5px 10px}.menu-grid{grid-template-columns:1fr;overflow:auto}.mode{min-height:100px;flex-direction:row}.mode .art{font-size:60px}.animal{border-width:4px}.animal .name{font-size:22px}.poolscene{border-width:7px}}
 @media(max-height:650px){.menu h1{font-size:44px}.menu>p{font-size:18px}.mode{min-height:150px}.mode .art{font-size:65px}.tapbtn{min-height:70px}.pooltitle{font-size:27px}}
 .feedback{font-size:5.5vw;font-size:clamp(48px,5.5vw,88px);line-height:1;height:1.1em}
-#fishBtn{position:absolute;left:16px;bottom:18px;z-index:5;display:flex;align-items:center;justify-content:center;grid-gap:12px;gap:12px;min-width:174px;min-height:78px;padding:9px 18px;border:4px solid #12354e;border-radius:23px;background:#f1e3c6;color:#12354e;font-weight:950;font-size:2.2vw;font-size:clamp(21px,2.2vw,32px);box-shadow:0 6px 0 #082f4b;touch-action:manipulation}
-#fishBtn img{width:51px;height:51px;object-fit:contain;pointer-events:none}
-#fishBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #082f4b}
-#fishNotice{position:absolute;z-index:2;left:25%;right:8%;bottom:28px;text-align:center;font-weight:900;font-size:2.2vw;font-size:clamp(18px,2.2vw,31px);text-shadow:0 3px 5px #074c70;pointer-events:none;min-height:1.4em}
-@media(max-width:720px){#fishBtn{left:9px;bottom:9px;min-width:120px;min-height:61px;padding:6px 10px;grid-gap:5px;gap:5px;font-size:20px;border-width:3px;border-radius:18px}#fishBtn img{width:35px;height:35px}#fishNotice{left:42%;right:3%;bottom:14px;font-size:18px}}
 </style><link rel="stylesheet" href="diego-runtime.css"><link rel="stylesheet" href="diegoland.css"><link rel="stylesheet" href="diegoland-games.css"><script src="diego-runtime-v2.js"></script><link rel="stylesheet" href="diego-flusso.css"><link rel="stylesheet" href="diego-premio.css"><script src="diego-flusso.js"></script><link rel="stylesheet" href="diego-pittogrammi.css"><script src="diego-pittogrammi-carta-v1.js"></script><link rel="stylesheet" href="diego-focus.css"><link rel="stylesheet" href="diego-identita-carta-v1.css"><link rel="stylesheet" href="diego-nav-lim-v1.css"><link rel="stylesheet" href="diego-tema-carta-v2.css"><link rel="stylesheet" href="diego-spaziatura.css"><link rel="stylesheet" href="diego-navigazione.css"></head><body><div id="app"><header><strong aria-label="Diego · Acqua">DIEGO</strong><div class="right"><button id="sound" aria-pressed="true">🔊 SUONO</button><button id="back" data-diego-nav="home" title="Menu principale" aria-label="Menu principale">⌂</button></div></header><main>
 <section id="menu" class="view menu active"><h1>🌊 IL MONDO DELL'ACQUA</h1><p>TOCCA · ASCOLTA · GIOCA</p><div class="menu-grid">
 <button class="mode" data-go="splash"><span class="art">💦</span>TOCCA L'ACQUA</button><button class="mode" data-go="pool"><span class="art">🏊</span>LA PISCINA</button></div></section>
-<section id="splash" class="view"><canvas id="sea" aria-label="Tocca o trascina il dito sull'acqua per creare onde; in pesca segui la linea con il dito"></canvas><div class="overlay" id="splashInstruction" aria-label="Tocca il mare"></div><button id="fishBtn" type="button" aria-pressed="false" aria-label="Gioca a pescare"><img src="assets/diegoland/menu-canonico-v2/same.png" alt=""><span class="sr-only">PESCA</span></button><div id="fishNotice" aria-live="polite"></div></section>
+<section id="splash" class="view"><canvas id="sea" aria-label="Tocca o trascina il dito sull'acqua per creare onde"></canvas><div class="overlay" id="splashInstruction" aria-label="Tocca il mare"></div></section>
 <section id="pool" class="view"><div class="pooltitle" id="pooltitle">TIENI PREMUTO PER RIEMPIRE LA PISCINA!</div><div class="poolscene"><div class="poolwater" id="water"></div><div class="tapjet" id="jet"></div><div class="pooltoy" id="toy">🛟</div></div><button class="tapbtn" id="tapwater">🚰 APRI L'ACQUA</button></section>
 </main></div><script src="diego-audio-v2.js"></script><script src="diego-bestiario.js"></script><script src="diego-premio-carta-v1.js"></script><script src="diego-acqua-sorprese-carta-v1.js"></script><script>
 'use strict';
@@ -80,7 +75,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.g
    Nessun limite artificiale a 29 fps; il browser decide il ritmo. */
 const canvas=$('sea'),ctx=canvas.getContext('2d');
 let seaWidth=0,seaHeight=0,seaRect=null,lastSplashPoint=null;
-splashExtra=DiegoAcquaSorprese.create({wake:wakeSea,onBite:()=>playMarine('bolle',false),onCatch:()=>playMarine('bolle',false)});
+splashExtra=DiegoAcquaSorprese.create({wake:wakeSea,onBite:()=>playMarine('bolle',false)});
 function resizeSea(){
  if(!ctx)return;
  const r=canvas.getBoundingClientRect();
@@ -161,7 +156,7 @@ DiegoRuntime.press($('tapwater'),{start:startHold,end:stopHold});
 $('tapwater').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();startHold()}});
 window.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stopHold()});
 window.addEventListener('blur',()=>{stopHold();stopAllMarine()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stopHold();stopAllMarine();stopSea();waterNodes.slice().forEach(s=>{try{s.stop()}catch(e){}})}else if(view==='splash'){resizeSea();if(waves.length||droplets.length)wakeSea()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopHold();stopAllMarine();stopSea();waterNodes.slice().forEach(s=>{try{s.stop()}catch(e){}})}else if(view==='splash'){resizeSea();if(splashExtra)splashExtra.enter();wakeSea()}});
 window.addEventListener('pagehide',()=>{stopHold();stopAllMarine();stopSea()});
 DiegoRuntime.observeActivity(function(){return {animations:Number(!!seaFrame)+Number(!!holdFrame)}});
 
