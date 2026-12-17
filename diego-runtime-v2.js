@@ -13,7 +13,7 @@
     };
   }
   // L'audio non deve essere indispensabile per giocare.
-  if (!w.DiegoAudio) w.DiegoAudio = { play: function () {}, stop: function () {}, setEnabled: function () {}, isEnabled: function () { return false; }, subscribe: function () {} };
+  if (!w.DiegoAudio) w.DiegoAudio = { play: function () {}, stop: function () {}, stopSpeech: function () {}, speakLocal: function () { return false; }, playFile: function () { return false; }, setEnabled: function () {}, isEnabled: function () { return false; }, subscribe: function () {} };
   // Solo su richiesta del docente, per la scheda corrente del browser. Nessun log di tocchi o messaggi personali.
   var meterKey = 'diego-misure-v1', measuring = false, meter = {}, probes = [];
   var meterFrame = 0, inputStart = -1, firstFrame = false, lastFrame = 0, sampleUntil = 0;

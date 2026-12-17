@@ -29,7 +29,7 @@ def release():
     pages = [*ROOT.glob('*.html'), ROOT / 'docs/bestiario.html']
     # Tutti i CSS/JS caricati, compresi gli import CSS e gli script del docente.
     candidates = [*ROOT.glob('*.css'), *(p for p in ROOT.glob('*.js') if p != worker)]
-    used = set(pages) | {ROOT / 'manifest.webmanifest', ROOT / 'assets/diegoland/canonici/catalogo-runtime.json', ROOT / 'diego-runtime.js'}
+    used = set(pages) | {ROOT / 'manifest.webmanifest', ROOT / 'assets/diegoland/canonici/catalogo-runtime.json', ROOT / 'diego-runtime.js', ROOT / 'diego-audio.js'}
     while True:
         text = '\n'.join(p.read_text() for p in sorted(used) if p.suffix != '.json')
         extra = {p for p in candidates if re.search(r'(?<![\w.-])' + re.escape(p.name) + r'\b', text)} - used

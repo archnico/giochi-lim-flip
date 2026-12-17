@@ -147,6 +147,7 @@ def play_count(b, t, rounds):
         cap = 3 if i < 4 else 5 if i < 10 else 8
         check(2 <= state["n"] <= cap, "conta: quantita' %d fuori fascia al turno %d" % (state["n"], i))
         check(state["f"] == state["n"], "conta: figure %d per quantita' %d" % (state["f"], state["n"]))
+        check(b.wait("Array.prototype.every.call(document.querySelectorAll('#art img'),function(e){var r=e.getBoundingClientRect(),s=getComputedStyle(e);return e.complete&&e.naturalWidth>0&&r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0&&e.parentNode.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));})", 4), "conta: figure non visibili o risorsa non caricata al turno %d" % i)
         check(len(set(state["o"])) == 3 and state["n"] in state["o"] and min(state["o"]) >= 2, "conta: alternative errate %s" % state["o"])
         seen.append(state["n"])
         positions.append(state["o"].index(state["n"]))

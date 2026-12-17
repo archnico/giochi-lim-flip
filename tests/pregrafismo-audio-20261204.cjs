@@ -6,7 +6,7 @@ Audio.prototype.play=function(){this.paused=false;this.ended=false;return Promis
 Audio.prototype.pause=function(){this.paused=true};
 let document={documentElement:{getAttribute:()=> 'pregrafismo'},hidden:false,readyState:'loading',addEventListener(){}};
 let window={Audio,localStorage:{getItem:()=>null,setItem(){}},addEventListener(){}};
-vm.runInNewContext(fs.readFileSync(require('path').join(__dirname,'../diego-audio.js'),'utf8'),{window,document,Date:{now:()=>clock}});
+vm.runInNewContext(fs.readFileSync(require('path').join(__dirname,'../diego-audio-v2.js'),'utf8'),{window,document,Date:{now:()=>clock}});
 let a=window.DiegoAudio;
 assert(a.play('successo')); assert(!a.play('stella')); clock+=1000;
 assert(!a.play('stella')); instances[0].ended=true; assert(a.play('stella')); assert.equal(created,1);

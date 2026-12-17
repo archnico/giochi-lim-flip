@@ -132,7 +132,7 @@ button:focus-visible{outline:5px solid #fff07e;outline-offset:3px}
 </section>
 </main>
 </div>
-<script src="diego-runtime-v2.js"></script><script src="diego-audio.js"></script>
+<script src="diego-runtime-v2.js"></script><script src="diego-audio-v2.js"></script>
 <script src="diego-bestiario.js"></script><script src="diego-premio-carta-v1.js"></script>
 <script src="diego-lessico-carta-v1.js"></script>
 <script>
@@ -179,7 +179,7 @@ function speak(){
  revealTimer=setTimeout(finish,1000);
  function fallback(){
   if(finished||token!==audioToken)return;
-  if(!DiegoAudio.speakLocal(words[index].word.toLowerCase(),{done:finish}))finish();
+  try{if(!window.DiegoAudio||typeof DiegoAudio.speakLocal!=='function'||!DiegoAudio.speakLocal(words[index].word.toLowerCase(),{done:finish}))finish();}catch(e){finish();}
  }
  try{
   if(!window.DiegoAudio||!DiegoAudio.playFile('assets/parole/'+words[index].word.toLowerCase()+'.mp3',{interrupt:true,volume:.95,done:finish,error:fallback}))fallback();
