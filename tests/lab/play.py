@@ -44,8 +44,10 @@ SOUND_JS = ("window.__played=[];(function(){var p=HTMLMediaElement.prototype.pla
 
 
 def finale(b, game):
-    check(b.wait("__played.indexOf('fantastico.wav')>=0", 2), "%s: nessun suono di fine esercizio (%s)" % (game, b.js("__played.slice(-4).join()")))
-    b.js("__played.length=0")
+    played_ok = b.wait("typeof __played!='undefined'&&__played.indexOf('fantastico.wav')>=0", 2)
+    recent = b.js("typeof __played!='undefined'?__played.slice(-4).join():'n/d'")
+    check(played_ok, "%s: nessun suono di fine esercizio (%s)" % (game, recent))
+    b.js("if(typeof __played!='undefined')__played.length=0")
 
 
 # --- games hosted by index.html -----------------------------------------------------------
@@ -215,8 +217,8 @@ def play_scacchi(b, t, rounds):
 
 
 def play_bolle(b, t, rounds):
-    b.on_new_document(SOUND_JS)
     b.go(t.url("trova-il-numero.html"))
+    b.js(SOUND_JS)
     sizes = []
     for i in range(rounds):
         check(b.wait("target!==null && found===0 && document.querySelector('.number')", 8), "bolle: scheda %d assente" % i)
@@ -238,10 +240,10 @@ def play_bolle(b, t, rounds):
 
 
 def play_unisci(b, t, rounds):
-    b.on_new_document(SOUND_JS)
     b.go(t.url("unisci-quantita.html"))
     b.js("localStorage.clear()")
     b.go(t.url("unisci-quantita.html"))
+    b.js(SOUND_JS)
     levels = []
     for i in range(rounds):
         check(b.wait("document.querySelectorAll('.pair-tile.matched').length===0 && document.querySelector('.number-tile')", 6), "unisci: scheda %d assente" % i)

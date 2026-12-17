@@ -276,7 +276,10 @@ class ModernBrowser(Browser):
             raise RuntimeError(str(error)) from error
 
     def on_new_document(self, source):
-        self.context.add_init_script(script=source)
+        try:
+            self.call("Page.addScriptToEvaluateOnNewDocument", source=source)
+        except RuntimeError:
+            self.context.add_init_script(script=source)
 
     def go(self, url, ms=200):
         self.events = []
