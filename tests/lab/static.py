@@ -84,8 +84,12 @@ for names in by_hash.values():
     check(len(names) == 1, "copie identiche: " + " = ".join(names))
 loaded = " ".join(" ".join(p.refs) for p in parsed.values()) + " ".join(s.read_text() for s in STYLES)
 for source in STYLES + SCRIPTS:
-    if source.name != "sw.js":
+    if source.name not in ("sw.js", "diego-runtime.js"):
         check(source.name in loaded, "file non caricato da nessuna pagina: " + source.name)
+
+# New documents must bypass a legacy service worker that cached the old runtime URL.
+for name, parser in parsed.items():
+    check("diego-runtime.js" not in parser.refs, name + ": usa il runtime precedente in cache")
 
 # --- CSS that Chromium 63 silently drops ------------------------------------------------
 MODERN = re.compile(r"\b(?:clamp|min|max)\(|\d(?:dvh|svh|lvh)\b|\benv\(")

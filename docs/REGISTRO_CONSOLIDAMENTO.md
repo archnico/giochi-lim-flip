@@ -51,3 +51,7 @@ Le 46 copie rimosse fanno risparmiare **2.363.336 byte** di grafica distribuita;
 | Residuo | Bassa / attesa | Pesce palla senza file originale attestabile. Le due bozze di schede nuove (Habitat/Torre) restano proposte, senza cambiare gli obiettivi approvati. |
 
 Per riaprire una versione precedente già installata nel PC usare la sua istantanea con impronte intatte. Sul sito un rollback ripristina i file validati e rigenera il manifest; evitare di ricostruire il deploy dalla vecchia copia Flip. Vedere [sorgenti e rilascio](../README.md).
+
+## Correzione del primo aggiornamento Android
+
+La release precedente poteva servire HTML nuovo e JavaScript vecchio durante l'installazione del nuovo Service Worker. In Bolle il runtime precedente non esponeva `stage()`: la scheda si apriva senza bersagli. Le pagine correnti caricano ora `diego-runtime-v2.js`, URL estraneo alla vecchia cache. L'URL storico rimane un piccolo passaggio di compatibilità; il runtime ha un solo sorgente. Il test di migrazione mantiene deliberatamente attivo un worker legacy durante l'apertura dei nuovi giochi.

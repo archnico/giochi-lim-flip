@@ -38,6 +38,8 @@ def main():
             ('fitness', [python, str(LAB / 'fitness.py'), '--engine', args.engine]),
             ('offline', offline),
         ]
+        if 'modern' in args.engine.split(','):
+            steps.append(('migrazione-runtime', [python, str(LAB / 'migration.py')]))
         if suite not in ('tutte', 'rapida'):
             steps = []
         if suite in ('tutte', 'geometria'):
