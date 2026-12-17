@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Chess reward geometry regression, Chromium and legacy CSS simulation."""
 from pathlib import Path
-import json, socket, subprocess, time, urllib.request, tempfile, re, shutil
+import json, socket, subprocess, time, urllib.request, tempfile, re, shutil, os
 root=Path(__file__).resolve().parents[1]
 def port():
     with socket.socket() as s:
         s.bind(('127.0.0.1',0)); return s.getsockname()[1]
-p=port(); driver=subprocess.Popen(['chromedriver','--port='+str(p)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+p=port(); driver=subprocess.Popen([os.environ.get('DIEGO_CHROMEDRIVER','chromedriver'),'--port='+str(p)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 session=None
 def wd(method,url,payload=None):
     req=urllib.request.Request('http://127.0.0.1:'+str(p)+url,data=json.dumps(payload).encode() if payload is not None else None,method=method,headers={'Content-Type':'application/json'})
@@ -28,7 +28,9 @@ try:
     for _ in range(50):
         try: wd('GET','/status');break
         except Exception:time.sleep(.1)
-    session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-gpu']}}}})['sessionId']
+    _co={'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files','--disable-gpu']};_b=os.environ.get('DIEGO_CHROMIUM','')
+    if _b:_co['binary']=_b
+    session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':_co}}})['sessionId']
     with tempfile.TemporaryDirectory() as td:
         old=Path(td)
         for f in root.iterdir():

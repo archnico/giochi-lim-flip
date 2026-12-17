@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify whitelist, checksums, image decode and actual browser offline cache."""
 from pathlib import Path
-import hashlib, json, re, threading, functools
+import hashlib, json, re, threading, functools, os
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from PIL import Image
 root=Path(__file__).resolve().parents[1]
@@ -30,7 +30,9 @@ try:
     for _ in range(50):
         try: wd('GET','/status');break
         except Exception:time.sleep(.1)
-    session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':{'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage']}}}})['sessionId']
+    _co={'args':['--headless=new','--no-sandbox','--disable-dev-shm-usage']};_b=os.environ.get('DIEGO_CHROMIUM','')
+    if _b:_co['binary']=_b
+    session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':_co}}})['sessionId']
     cmd('POST','/url',{'url':url+'index.html'})
     for _ in range(100):
         if js('return !!navigator.serviceWorker.controller'):break
