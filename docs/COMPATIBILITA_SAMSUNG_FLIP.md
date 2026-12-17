@@ -16,3 +16,26 @@ Il riferimento del laboratorio è Chromium **63.0.3239** su Linux. Non implement
 - `grid-gap` per le griglie legacy; margini CSS mirati quando manca il `gap` nei contenitori flex. Valori espliciti prima di `clamp()`, `min()` e `max()`, lati al posto di `inset` e dimensioni calcolate per le superfici che dipendevano da `aspect-ratio`.
 - Schermo intero con prefissi WebKit dove previsti; Touch Events e Pointer Events con un proprietario per gesto.
 - Chrome 63 ignora `Request.cache`. Il service worker scarica URL con impronta del contenuto e serve il pacchetto coerente solo dopo l'installazione completa. L'aggiornamento segue il ciclo di vita del worker; una pagina già aperta può richiedere una nuova apertura.
+
+## Rollback rapido
+
+Se il collaudo fisico rivela un problema bloccante, ripristinare `efe522f` in tre comandi:
+
+```sh
+git revert --no-commit efe522f..HEAD    # prepara rollback
+git commit -m "revert: ripristina efe522f (collaudo Flip bloccante)"
+git push origin HEAD:main               # dopo verifica
+```
+
+Alternativa conservativa: aprire un branch `hotfix/` da `efe522f`, correggere il solo difetto, e fare PR su `main` prima di ri-tentare il merge di `consolidamento/fitness`.
+
+Il tag `v20261217-fitness` conserva lo stato attuale e può essere ripristinato con `git checkout v20261217-fitness`.
+
+## Stato CI al momento del collaudo
+
+| Suite | Commit | Esito |
+|---|---|---|
+| rapida (statico, catalogo, grafica, audio, fitness, offline) | 010195f | ✓ PASS |
+| geometria (64 combinazioni, 4K) | 010195f | ✓ PASS |
+| giochi (bolle, unisci, abbina, uguale, diverso, scacchi, sessione) | 010195f | ✓ PASS |
+| storica (14 test Chromium WebDriver) | 010195f | ✓ PASS |

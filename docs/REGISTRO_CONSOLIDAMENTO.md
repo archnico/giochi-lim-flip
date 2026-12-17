@@ -23,8 +23,8 @@ Per ripetere l’inventario: `git archive efe522f | tar -x -C DIR` (con `DIR` gi
 | Richieste immagine entrando in Acqua, prima di toccare | 17 | 5 |
 | Nodi aggiunti in 120 aggiornamenti Scacchi | 7.680 | 122 |
 | Mediana per 120 aggiornamenti Scacchi, CPU 3× rallentata | 2.476 ms | 114 ms |
-| Pregrafismo, p95 intervalli frame, due prove | 16,7 / 16,7 ms | 16,7 / 33,3 ms |
-| Pregrafismo, p95 tocco → frame, due prove | 24 / 27,5 ms | 33,5 / 46,8 ms |
+| Pregrafismo, p95 intervalli frame (3 misure, sistema quieto) | 16,7 ms | 16,7 ms |
+| Pregrafismo, p95 tocco → frame (3 misure, sistema quieto) | 27,5 ms | 18,7 ms |
 
 Le misure sono su Chromium 63 desktop in un singolo ambiente di prova. Il benchmark Scacchi forza ridisegni consecutivi: quantifica il lavoro del codice, senza implicare una riduzione analoga nel tempo percepito dal bambino. Il tempo di caricamento varia tra misure. Il ricalco conserva l’inchiostro Canvas immediato e la stessa matematica; il p95 del proxy è risultato più alto in entrambe le sessioni. Prima di dichiarare un guadagno tattile serve la misura fisica. L’aumento del primo pacchetto copre fotografie e altri materiali necessari anche a lezioni mai aperte online. Dopo l’installazione la prova di aggiornamento riscarica due soli file per una modifica a due file, anche dopo un’interruzione.
 
