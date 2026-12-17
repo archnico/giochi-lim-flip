@@ -23,10 +23,12 @@ Per ripetere l’inventario: `git archive efe522f | tar -x -C DIR` (con `DIR` gi
 | Richieste immagine entrando in Acqua, prima di toccare | 17 | 5 |
 | Nodi aggiunti in 120 aggiornamenti Scacchi | 7.680 | 122 |
 | Mediana per 120 aggiornamenti Scacchi, CPU 3× rallentata | 2.476 ms | 114 ms |
-| Pregrafismo, p95 intervalli frame nel gesto di prova | 16,7 ms | 16,7 ms |
-| Pregrafismo, p95 tocco → frame nel gesto di prova | 24 ms | 33,5 ms |
+| Pregrafismo, p95 intervalli frame, due prove | 16,7 / 16,7 ms | 16,7 / 33,3 ms |
+| Pregrafismo, p95 tocco → frame, due prove | 24 / 27,5 ms | 33,5 / 46,8 ms |
 
-Le misure sono su Chromium 63 desktop in un singolo ambiente di prova. Il benchmark Scacchi forza ridisegni consecutivi: quantifica il lavoro del codice, senza implicare una riduzione analoga nel tempo percepito dal bambino. Il tempo di caricamento varia tra misure; il ricalco conserva l’inchiostro Canvas immediato e la stessa matematica, ma qui non risulta dimostrato un guadagno di latenza al p95. L’aumento del primo pacchetto copre fotografie e altri materiali necessari anche a lezioni mai aperte online. Dopo l’installazione la prova di aggiornamento riscarica due soli file per una modifica a due file, anche dopo un’interruzione.
+Le misure sono su Chromium 63 desktop in un singolo ambiente di prova. Il benchmark Scacchi forza ridisegni consecutivi: quantifica il lavoro del codice, senza implicare una riduzione analoga nel tempo percepito dal bambino. Il tempo di caricamento varia tra misure. Il ricalco conserva l’inchiostro Canvas immediato e la stessa matematica; il p95 del proxy è risultato più alto in entrambe le sessioni. Prima di dichiarare un guadagno tattile serve la misura fisica. L’aumento del primo pacchetto copre fotografie e altri materiali necessari anche a lezioni mai aperte online. Dopo l’installazione la prova di aggiornamento riscarica due soli file per una modifica a due file, anche dopo un’interruzione.
+
+Prove aggiuntive: 64 combinazioni a 3840×2160 senza difetti geometrici bloccanti su entrambi i motori; 1.500 schede per attività in nove attività su Chromium 63, nessun timer gestito residuo prima e dopo, e 180 cambi tra giochi con zero premi o timer residui su entrambi i motori.
 
 Le 46 copie rimosse fanno risparmiare **2.363.336 byte** di grafica distribuita; i due piccoli SVG equivalenti sono sorgenti mantenute sui loro percorsi. `scripts/asset-aliases.json` attesta l’identità e il worker può servire i vecchi URL quando puntano a una risorsa del pacchetto. Il catalogo valida 28 soggetti, SHA‑256 e formato; rigenera JS e atlante. `scripts/catalogo.py --deriva ID --out DIR` prepara menu, esercizio, LIM e stampa da un master attestato, senza ingrandire oltre la fonte. Le versioni colorabili sono quelle B/N approvate; due PDF rigenerati uguali ai canonici al confronto raster a 150 DPI.
 

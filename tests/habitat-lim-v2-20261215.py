@@ -3,8 +3,8 @@
 from pathlib import Path
 import json, socket, subprocess, time, urllib.request, tempfile, re
 root=Path(__file__).resolve().parents[1]
-# Reuse the local WebDriver helpers from the Conta regression.
-src=(root/'tests/conta-lim-v3-20261215.py').read_text()
+# Reuse the local WebDriver helpers from the layout regression.
+src=(root/'tests/lim-layout-20261215.py').read_text()
 exec(src[src.index('def port():'):src.index('\ntry:\n    for _ in range(50)')])
 try:
     for _ in range(50):

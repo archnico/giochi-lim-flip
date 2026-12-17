@@ -34,7 +34,7 @@ try:
         for page,selector,expected in [
             ('index','.diego-menu-card','rgb(255, 249, 236)'),
             ('conta-flip-v4','.number','rgb(255, 239, 174)'),
-            ('colori-animali','.choice','rgb(255, 249, 236)'),
+            ('colori-animali','.colori-choice','rgb(255, 249, 236)'),
             ('parole','#app','rgb(18, 53, 78)'),
             ('pregrafismo','.top','rgb(18, 53, 78)'),
             ('scacchi-stelle','.sq.light','rgb(255, 249, 236)'),
@@ -42,6 +42,10 @@ try:
             ('unisci-quantita','.pair-tile','rgb(255, 249, 236)'),
             ('acqua','#menu','rgb(18, 53, 78)')]:
             visit(root/(page+'.html'))
+            if page=='colori-animali':
+                for _ in range(25):
+                    if js("return !!document.querySelector('.colori-choice')"):break
+                    time.sleep(.1)
             r=js("return {sheet:[...document.styleSheets].some(s=>s.href&&s.href.endsWith('diego-tema-carta-v2.css')),color:(document.querySelector("+json.dumps(selector)+")?getComputedStyle(document.querySelector("+json.dumps(selector)+")).backgroundColor:null)}")
             check(r['sheet'],str((page,r)))
             if page=='index':
