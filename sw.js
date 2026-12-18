@@ -1,5 +1,5 @@
 // --- generato da scripts/rilascia.py ---
-var VERSION='40c52966f26c021a';
+var VERSION='bda41c0c442b6f24';
 var FILES={
  "./acqua.html": "41b5e3458f0f22b95eb293bc978ba48f69ec1b67ae4dbf6709a7636e3522e0c7",
  "./assets/associazioni/auto.webp": "35a9c50ee1b17f86b0bfa991c8a7bdb79279c14de617bbe4ffb3544f8d22c398",
@@ -226,7 +226,7 @@ var FILES={
  "./diegoland.css": "668c31ae1ec709ce9c35526f585096fc45185d277249b3d496613cd007c5f4f9",
  "./docs/bestiario.html": "e9cc1f7db2b726d38c2392b8a90cf13b9c7f0299cff47c9a38f8a9ba980b2a82",
  "./flip-ui.css": "84f227c7c3b27d0efb70a8171eaec7176b02a567b129ab93e84066d018a04bac",
- "./index.html": "058062f35a95b3750821c140b4bccdc6c45bcbaa833cb8e7b837a3e68fa95fb6",
+ "./index.html": "c59556c9f3e46d5d259bd1bd27dafc59261981a3b52c4055df26140dd56d6544",
  "./manifest.webmanifest": "dd584e715c0f484f672f608dbbfe9f96716e90454f7414687159af50ed18aaa8",
  "./offline-check.html": "0f6232453214e99ce2ee48366138b99515b0f0d0c3fb08e4ac02e9e325e80947",
  "./parole-layout.css": "fcfef2a7196274223d5e074cde4ad825bc1febc2f2eba43bbe0b77e521a5dd9c",
@@ -237,7 +237,7 @@ var FILES={
  "./pregrafismo-pc-data.js": "8891a05523b68df8a7dc1f1f6a4cb497d4fd745dcdf85079b5f5e07d894f57c9",
  "./pregrafismo-scene.js": "360b235a3c5b7dffe4a985080b9f9966c3e879eefb4553c2008244aa13a4af8c",
  "./pregrafismo-v2.css": "a2f57926efa4ec0cd5910d16b539f5692ee8d5ac491493e1207e2437ec0f35dd",
- "./pregrafismo.html": "3b354c8d17a0210004895629faf042016a30052f5a439228477f2f79f3115f67",
+ "./pregrafismo.html": "9ac7e8b1ed049ee84899f6ac4ea300051640fa9bf990d25bad92b0746b4acad8",
  "./prova-suoni.html": "2c91434f6c86b4a6a41bc553cffeb690633f2e2b6e64d397a16928318aab2294",
  "./scacchi-stelle.html": "0d86605331115a5744c4c29ce1ba4151ec23ce51e569f8b7ebed508aaee474ce",
  "./test-lim.html": "c52c4e7d6ebe57c11fc8573449d0e547c33d257f5609e801524c06f288ca5aa8",

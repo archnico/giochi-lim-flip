@@ -164,7 +164,7 @@ html[data-diego-edition=flip] .gamewrap.lesson-wide{position:relative!important;
 const games=[
   {id:'pregrafismo',icon:'✏️',title:'Pregrafismo',desc:'96 percorsi motori'},
   {id:'diego',icon:'ABC',title:'Diego',desc:'Ripassa il tuo nome in stampatello'},
-  {id:'scrivi',icon:'ABC',title:'Lettere e numeri',desc:'26 lettere maiuscole e 10 cifre da tracciare'},
+  {id:'scrivi',icon:'ABC',title:'Caratteri',desc:'26 lettere maiuscole e 10 cifre da tracciare'},
   {id:'parole',icon:'🔤',title:'Componi la parola',desc:'Ascolta e ordina le lettere · senza intrusi'},
   {id:'scacchi',icon:'♖',title:'Scacchi',desc:'Sei pezzi: prendi sottomarini, squali e berretti'},
   {id:'match',icon:'🧩',title:'Abbina',desc:'Una parola grande · scegli fra due foto'},
@@ -291,7 +291,7 @@ function home(){
   // Una sola schermata per l'adulto: nessun passaggio categoria -> sotto-menu.
   // Habitat 2 arriva automaticamente dopo habitat 1; non e' un gioco separato.
   const visibleGames=games.filter(function(g){return g.id!=='habitat2'});
-  const shortNames={pregrafismo:'Segni',scrivi:'Lettere e numeri',parole:'Parole',scacchi:'Scacchi',
+  const shortNames={pregrafismo:'Segni',scrivi:'Caratteri',parole:'Parole',scacchi:'Scacchi',
     match:'Abbina',count:'Conta',unisci:'Unisci',numeri:'Bolle',same:'Uguale',
     memory:'Ricorda',pesca:'Pesca',habitat1:'Animali',colori:'Colori',acqua:'Acqua'};
   const cards=visibleGames.map(function(g){
