@@ -166,7 +166,7 @@ html[data-diego-page=pregrafismo] #play.marine-stage .board-wrap{
       <button id="deckPC" type="button" class="deck-tab selected" aria-pressed="true">CLASSICI · 32</button>
       <button id="deckExtra" type="button" class="deck-tab" aria-pressed="false">PERCORSI · 56</button>
       <button id="deckNuovi" type="button" class="deck-tab" aria-pressed="false">DISEGNI · 8</button>
-      <button id="deckScrivi" type="button" class="deck-tab" aria-pressed="false">SCRIVI · ABC 123</button>
+      <button id="deckScrivi" type="button" class="deck-tab" aria-pressed="false">CARATTERI</button>
       <button id="deckDiego" type="button" class="deck-tab" aria-pressed="false">DIEGO</button>
     </div>
     <div id="chapters" class="chapters"></div>
@@ -1072,12 +1072,12 @@ window.addEventListener('pagehide',function(){clearTimers();if(resizeFrame)cance
 var initialRoute=diegoEntry?diegoPath:writingEntry?writingPath:learningPath;
 if(diegoEntry){document.title='Diego · Scrivi il tuo nome';document.querySelector('.pregra-brand').lastChild.nodeValue=' DIEGO';document.querySelector('.pregra-brand img').src='assets/diegoland/menu-canonico-v2/acqua.png';document.querySelector('.pg-intro-illustration').src='assets/diegoland/menu-canonico-v2/acqua.png';['deckPC','deckExtra','deckNuovi','deckScrivi'].forEach(function(id){document.getElementById(id).hidden=true});state.deck='diego';}
 if(writingEntry){
- document.querySelector('.pregra-brand').lastChild.nodeValue=' LETTERE E NUMERI';
+ document.querySelector('.pregra-brand').lastChild.nodeValue=' CARATTERI';
  document.querySelector('.pregra-brand img').src='assets/diegoland/menu-canonico-v2/gabbiano-01.png';
  document.querySelector('.pg-intro-illustration').src='assets/diegoland/menu-canonico-v2/gabbiano-01.png';
- document.title='Diego · Lettere e numeri';
+ document.title='Diego · Caratteri';
  ['deckPC','deckExtra','deckNuovi','deckDiego'].forEach(function(id){document.getElementById(id).hidden=true});
- document.getElementById('deckScrivi').textContent='LETTERE E NUMERI';
+ document.getElementById('deckScrivi').textContent='CARATTERI';
  state.deck='scrivi';
 }
 var firstRoute=0;

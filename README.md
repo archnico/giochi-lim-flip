@@ -41,7 +41,7 @@ Non creare spazio decorativo a scapito dei bersagli, dei pulsanti o del tracciat
   Evitare fondali nelle griglie dense e nei giochi sensoriali gia' illustrati.
 - Preset condivisi in `diego-tema-carta-v2.css`: baia (`diego-sea-cove`),
   laguna (`diego-sea-lagoon`), acqua calma (`diego-sea-calm`).
-  Prima applicazione: Segni/Lettere e numeri, Parole, Numeri, Unisci, Conta.
+  Prima applicazione: Segni/Caratteri, Parole, Numeri, Unisci, Conta.
   Il capitolo Diego mantiene il fondale approvato. Scacchi e griglie dense
   rimangono invariati finche' non si individua spazio effettivamente libero.
 - Verificare sempre resa su telefono (verticale e orizzontale) e Samsung Flip;

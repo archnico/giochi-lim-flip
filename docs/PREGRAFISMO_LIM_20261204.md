@@ -8,3 +8,7 @@
 
 ## 9 dicembre — accesso autonomo Lettere e numeri
 Nuova tessera nel menu principale, accanto a Segni. Accesso diretto ai 36 tracciati esistenti, con sequenza autonoma (prime due lettere semplici, cifre 1–5, altre lettere, cifre 6–0), avanzamento e ripresa dai progressi già registrati. Segni mantiene i 96 percorsi motori. Nessun nuovo asset decorativo: la tessera usa ABC / 123.
+
+## 18 dicembre — Caratteri
+
+La raccolta Lettere e numeri si chiama **Caratteri**. Icona, tracciati, progressione e indirizzo `?raccolta=scrivi` rimangono invariati.

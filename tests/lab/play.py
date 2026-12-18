@@ -291,6 +291,9 @@ def play_pregrafismo(b, t, rounds, entry="", levels=None):
 
 def play_scrivi(b, t, rounds):
     play_pregrafismo(b, t, rounds, "?raccolta=scrivi", min(rounds, 36))
+    check(b.js("document.title") == "Diego · Caratteri", "caratteri: titolo inatteso")
+    check(b.js("document.querySelector('.pregra-brand').textContent.trim()") == "CARATTERI", "caratteri: intestazione inattesa")
+    check(b.js("document.getElementById('deckScrivi').textContent") == "CARATTERI", "caratteri: nome raccolta inatteso")
 
 
 def play_nome(b, t, rounds):
@@ -369,7 +372,7 @@ def play_pesca(b, t, rounds):
 
 
 # Le quindici tessere della home, nell'ordine in cui compaiono.
-ETICHETTE = ["Segni", "Diego", "Lettere e numeri", "Parole", "Scacchi", "Abbina", "Conta", "Unisci", "Bolle", "Uguale",
+ETICHETTE = ["Segni", "Diego", "Caratteri", "Parole", "Scacchi", "Abbina", "Conta", "Unisci", "Bolle", "Uguale",
              "Ricorda", "Pesca", "Animali", "Colori", "Acqua"]
 
 
