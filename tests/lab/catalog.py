@@ -8,7 +8,7 @@ SCREENS = [
     ("topic-animali", "index.html?topic=animali", None),
     ("abbina", "index.html?game=match", None),
     ("uguale", "index.html?game=same", None),
-    ("memoria", "index.html?game=memory", None),
+    ("ricorda", "index.html?game=memory", None),
     ("pesca", "pesca.html", None),
     ("animali-1", "index.html?game=habitat1", None),
     ("animali-2", "index.html?game=habitat2", None),

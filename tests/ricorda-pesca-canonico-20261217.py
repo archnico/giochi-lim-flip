@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LIM desktop and simulated old-Tizen CSS regression (not a physical Flip)."""
+"""Ricorda e Pesca: LIM desktop and simulated old-Tizen CSS regression (not a physical Flip)."""
 from pathlib import Path
 import json, socket, subprocess, time, urllib.request, tempfile, re, shutil, os
 root=Path(__file__).resolve().parents[1]
@@ -41,9 +41,10 @@ try:
             for w,h in [(1920,1080),(1280,720),(960,540),(873,393)]:
                 cmd('POST','/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':w,'height':h,'deviceScaleFactor':1,'mobile':False}})
                 visit(base/'index.html')
-                game='memory'
+                game='ricorda'
                 js("start('memory')")
                 time.sleep(.15)
+                check(js("return document.getElementById('status').textContent")=='Ricorda','nome del gioco nella barra')
                 js('''for(var i=0;i<60;i++){memoryRounds=i%6;renderMemory();var a=Array.from(document.querySelectorAll('.canonical-cards button')),keys=a.map(e=>e.dataset.v);if(a.some(e=>!e.querySelector('img')||!e.querySelector('img').src.includes('/menu-canonico-v2/')))throw Error('noncanonical');if(keys.length!==2*(Math.min(4,2+Math.floor(memoryRounds/2)))||keys.some(k=>keys.filter(v=>v===k).length!==2)||a.some(e=>getComputedStyle(e.querySelector('img')).visibility!=='hidden'))throw Error('deck');}return true''')
                 time.sleep(.25)
                 r=js('''return Array.from(document.querySelectorAll('.canonical-cards button,#nextBtn')).map(e=>{var b=e.getBoundingClientRect(),im=e.querySelector('img');return [!im||(im.complete&&im.naturalWidth>0),b.width,b.height,b.top,b.bottom,b.left,b.right,innerWidth,innerHeight]})''')

@@ -1,5 +1,5 @@
 // --- generato da scripts/rilascia.py ---
-var VERSION='c5e93e5264bb62cb';
+var VERSION='40c52966f26c021a';
 var FILES={
  "./acqua.html": "41b5e3458f0f22b95eb293bc978ba48f69ec1b67ae4dbf6709a7636e3522e0c7",
  "./assets/associazioni/auto.webp": "35a9c50ee1b17f86b0bfa991c8a7bdb79279c14de617bbe4ffb3544f8d22c398",
@@ -226,7 +226,7 @@ var FILES={
  "./diegoland.css": "668c31ae1ec709ce9c35526f585096fc45185d277249b3d496613cd007c5f4f9",
  "./docs/bestiario.html": "e9cc1f7db2b726d38c2392b8a90cf13b9c7f0299cff47c9a38f8a9ba980b2a82",
  "./flip-ui.css": "84f227c7c3b27d0efb70a8171eaec7176b02a567b129ab93e84066d018a04bac",
- "./index.html": "831c06ea51a83a0fe58adc3185e5a0cc1cbce49310e223b154bb1e321045e856",
+ "./index.html": "058062f35a95b3750821c140b4bccdc6c45bcbaa833cb8e7b837a3e68fa95fb6",
  "./manifest.webmanifest": "dd584e715c0f484f672f608dbbfe9f96716e90454f7414687159af50ed18aaa8",
  "./offline-check.html": "0f6232453214e99ce2ee48366138b99515b0f0d0c3fb08e4ac02e9e325e80947",
  "./parole-layout.css": "fcfef2a7196274223d5e074cde4ad825bc1febc2f2eba43bbe0b77e521a5dd9c",

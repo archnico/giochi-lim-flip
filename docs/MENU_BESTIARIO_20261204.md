@@ -24,3 +24,7 @@ Le corrispondenze sono stabili. I comandi funzionali non sono sostituiti da anim
 
 ## Correzione cache
 Le icone del menu hanno URL nuovi e immutabili (menu-canonico-v1), così un service worker precedente non può restituire la vecchia grafica con lo stesso nome. Navigazione online con rivalidazione; installazione cache con reload; fallback offline conservato. Per nuove revisioni grafiche cambiare la versione della directory.
+
+## Aggiornamento del 17 dicembre 2026
+
+Memory si chiama **Ricorda** (Belafonte, invariata). Diverso (Chitarra) è uscito dal menu; **Pesca** prende il suo posto con il Pesce luna. La Chitarra e la sua illustrazione (`odd.png`) restano nel bestiario canonico: sono voci del catalogo, non solo una tessera.

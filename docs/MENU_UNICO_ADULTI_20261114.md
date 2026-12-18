@@ -11,9 +11,10 @@ Perciò viene eliminata la distinzione fra poche macroaree e una schermata
 3. **Scacchi** → Scacchi (apertura diretta)
 4. **Matematica** → Conta, Trova il numero, Unisci numeri e quantità
 5. **Animali e natura** → Dove vive? L1/L2, I colori degli animali
-6. **Attenzione** → Trova uguale, L'intruso
+6. **Attenzione** → Trova uguale (L'intruso, tolto il 17 dicembre 2026)
 7. **Associazioni** → Abbina (apertura diretta)
-8. **Memoria** → Memory (apertura diretta)
+8. **Ricorda** (già Memoria) → Memory (apertura diretta)
+9. **Pesca** → Pesca (apertura diretta, dal 17 dicembre 2026; prima era dentro Acqua)
 
 Ogni gioco è disponibile esattamente in una categoria. Le categorie con un
 solo gioco partono con **un tocco**; le altre aprono la scelta delle singole
@@ -42,3 +43,7 @@ validi.
   i giochi nelle otto categorie, asset, cache, JavaScript e immagini canoniche.
 - Test fotografici desktop/headless non sostituiscono collaudo tattile su
   Samsung Flip 2 WM55R e telefono.
+
+## Aggiornamento del 17 dicembre 2026
+
+Le categorie sono nove: Memoria è diventata **Ricorda**, Attenzione contiene solo Trova uguale e **Pesca** ha una categoria propria. Il menu principale della Flip mostra comunque le quindici tessere dei giochi, senza passaggio per categoria (vedi `MENU_EQUILIBRATO_20261216.md`).

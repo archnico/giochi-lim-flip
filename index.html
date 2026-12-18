@@ -130,7 +130,7 @@ html[data-diego-edition=flip] .habitat-wide .habitat-zone.good{border-color:#77d
 html[data-diego-edition=flip] .habitat-wide .habitat-zone.wrong{border-color:#ff8b7a}
 html[data-diego-edition=flip] .habitat-wide #nextBtn{line-height:1!important;bottom:auto!important;right:auto!important;z-index:2}
 </style><style>
-/* Memoria: geometria esplicita, senza aspect-ratio o flex sizing. */
+/* Ricorda: geometria esplicita, senza aspect-ratio o flex sizing. */
 html .gamewrap.canonical-wide{position:relative!important;display:block!important;box-sizing:border-box!important;max-width:none!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0 auto!important;overflow:hidden!important}
 html .canonical-wide .gamehead{display:none!important}
 html .canonical-wide .stage,html .canonical-wide .canonical-cards,html .canonical-wide .canonical-cards button,html .canonical-wide #nextBtn{position:absolute!important;display:block!important;box-sizing:border-box!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
@@ -172,7 +172,7 @@ const games=[
   {id:'unisci',icon:'🔗',title:'Unisci numeri e quantità',desc:'Collega i numeri ai pallini · 1–5'},
   {id:'numeri',icon:'🔎',title:'Bolle',desc:'10 capitoli · Tocca le bolle con il numero uguale'},
   {id:'same',icon:'👀',title:'Trova uguale',desc:'Tocca la figura identica'},
-  {id:'memory',icon:'🧠',title:'Memoria',desc:'Trova le coppie'},
+  {id:'memory',icon:'🧠',title:'Ricorda',desc:'Trova le coppie'},
   {id:'pesca',icon:'🎣',title:'Pesca',desc:'Segui la lenza e pesca una sorpresa'},
   {id:'habitat1',icon:'🐬',title:'Dove vive? — Livello 1',desc:'Mare e terra · 8 animali'},
   {id:'habitat2',icon:'🦅',title:'Dove vive? — Livello 2',desc:'Mare, terra e cielo · 12 animali'},
@@ -251,7 +251,7 @@ const topics=[
   {id:'animali',icon:'🐬',title:'Animali e natura',desc:'Animali, colori e ambienti',ids:['habitat1','habitat2','colori']},
   {id:'attenzione',icon:'👀',title:'Attenzione',desc:'Trova la figura uguale',ids:['same']},
   {id:'associazioni',icon:'🧩',title:'Associazioni',desc:'Abbina figure e parole',ids:['match']},
-  {id:'memoria',icon:'🧠',title:'Memoria',desc:'Trova le coppie',ids:['memory']},
+  {id:'memoria',icon:'🧠',title:'Ricorda',desc:'Trova le coppie',ids:['memory']},
   {id:'pesca',icon:'🎣',title:'Pesca',desc:'Segui la lenza',ids:['pesca']}
 ];
 let topic=null;
@@ -293,7 +293,7 @@ function home(){
   const visibleGames=games.filter(function(g){return g.id!=='habitat2'});
   const shortNames={pregrafismo:'Segni',scrivi:'Lettere e numeri',parole:'Parole',scacchi:'Scacchi',
     match:'Abbina',count:'Conta',unisci:'Unisci',numeri:'Bolle',same:'Uguale',
-    memory:'Memoria',pesca:'Pesca',habitat1:'Animali',colori:'Colori',acqua:'Acqua'};
+    memory:'Ricorda',pesca:'Pesca',habitat1:'Animali',colori:'Colori',acqua:'Acqua'};
   const cards=visibleGames.map(function(g){
     var picture=flipVisual[g.id]||flipVisual.attenzione;
     return '<button type="button" class="diego-menu-card flip-'+g.id+'" data-game="'+g.id+
@@ -402,7 +402,7 @@ function renderSequence(){
   const q=seqs[Math.floor(Math.random()*seqs.length)];shell('Sequenze','Quale figura viene dopo?',`<div style="width:100%"><div class="sequence">${q.s.join(' ')} <span class="blank">?</span></div><div style="height:36px"></div><div class="answers">${shuffle(q.opts).map(x=>`<button class="answer" data-a="${x}">${x}</button>`).join('')}</div></div>`);
   let answered=false;document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{if(answered)return;if(b.dataset.a===q.a){answered=true;point();later(renderSequence,750)}else{b.style.borderColor='var(--bad)';say('Guarda il ritmo')}})
 }
-// Memoria condivide le stesse illustrazioni approvate di Uguale.
+// Ricorda condivide le stesse illustrazioni approvate di Uguale.
 const canonicalAnimals=sameItems.filter(x=>x.kind==='animal');
 function canonicalArt(item){return sameArt(item).replace('same-art','canonical-card-art')}
 function layoutCanonicalCards(){
@@ -426,7 +426,7 @@ let memoryRounds=0;
 function renderMemory(){
   const pairsNow=Math.min(4,2+Math.floor(memoryRounds/2));
   const vals=shuffle(canonicalAnimals).slice(0,pairsNow);const deck=shuffle([...vals,...vals]);let open=[],lock=false,done=0;
-  shell('MEMORIA','','<div class="memgrid canonical-cards">'+deck.map((v,i)=>'<button type="button" class="mem closed" data-v="'+v.file+'" data-i="'+i+'" aria-label="Carta coperta">'+canonicalArt(v)+'</button>').join('')+'</div>');prepareCanonicalCards();
+  shell('RICORDA','','<div class="memgrid canonical-cards">'+deck.map((v,i)=>'<button type="button" class="mem closed" data-v="'+v.file+'" data-i="'+i+'" aria-label="Carta coperta">'+canonicalArt(v)+'</button>').join('')+'</div>');prepareCanonicalCards();
   document.querySelectorAll('.mem').forEach(b=>b.onclick=()=>{if(lock||!b.classList.contains('closed'))return;b.classList.remove('closed');b.setAttribute('aria-label',canonicalAnimals.find(x=>x.file===b.dataset.v).name);open.push(b);if(open.length===2){lock=true;if(open[0].dataset.v===open[1].dataset.v){later(()=>{open.forEach(x=>x.classList.add('done'));open=[];lock=false;done++;point();if(done===pairsNow){roundSolved();memoryRounds++;later(renderMemory,800)}},350)}else{later(()=>{open.forEach(x=>{x.classList.add('closed');x.setAttribute('aria-label','Carta coperta')});open=[];lock=false},650)}}})
 }
 function layoutHabitat(){
