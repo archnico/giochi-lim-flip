@@ -130,7 +130,7 @@ html[data-diego-edition=flip] .habitat-wide .habitat-zone.good{border-color:#77d
 html[data-diego-edition=flip] .habitat-wide .habitat-zone.wrong{border-color:#ff8b7a}
 html[data-diego-edition=flip] .habitat-wide #nextBtn{line-height:1!important;bottom:auto!important;right:auto!important;z-index:2}
 </style><style>
-/* Memory e Diverso: geometria esplicita, senza aspect-ratio o flex sizing. */
+/* Ricorda: geometria esplicita, senza aspect-ratio o flex sizing. */
 html .gamewrap.canonical-wide{position:relative!important;display:block!important;box-sizing:border-box!important;max-width:none!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0 auto!important;overflow:hidden!important}
 html .canonical-wide .gamehead{display:none!important}
 html .canonical-wide .stage,html .canonical-wide .canonical-cards,html .canonical-wide .canonical-cards button,html .canonical-wide #nextBtn{position:absolute!important;display:block!important;box-sizing:border-box!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
@@ -172,8 +172,8 @@ const games=[
   {id:'unisci',icon:'🔗',title:'Unisci numeri e quantità',desc:'Collega i numeri ai pallini · 1–5'},
   {id:'numeri',icon:'🔎',title:'Bolle',desc:'10 capitoli · Tocca le bolle con il numero uguale'},
   {id:'same',icon:'👀',title:'Trova uguale',desc:'Tocca la figura identica'},
-  {id:'memory',icon:'🧠',title:'Memoria',desc:'Trova le coppie'},
-  {id:'odd',icon:'🔎',title:'L’intruso',desc:'Trova quello diverso'},
+  {id:'memory',icon:'🧠',title:'Ricorda',desc:'Trova le coppie'},
+  {id:'pesca',icon:'🎣',title:'Pesca',desc:'Segui la lenza e pesca una sorpresa'},
   {id:'habitat1',icon:'🐬',title:'Dove vive? — Livello 1',desc:'Mare e terra · 8 animali'},
   {id:'habitat2',icon:'🦅',title:'Dove vive? — Livello 2',desc:'Mare, terra e cielo · 12 animali'},
   {id:'colori',icon:'🎨',title:'I colori degli animali',desc:'Scegli uno o due colori · disegni grandi'},
@@ -249,9 +249,10 @@ const topics=[
   {id:'scacchi',icon:'♖',title:'Scacchi',desc:'Prendi gli oggetti con sei pezzi',ids:['scacchi']},
   {id:'matematica',icon:'🔢',title:'Matematica',desc:'Numeri, quantità e conteggio',ids:['count','numeri','unisci']},
   {id:'animali',icon:'🐬',title:'Animali e natura',desc:'Animali, colori e ambienti',ids:['habitat1','habitat2','colori']},
-  {id:'attenzione',icon:'👀',title:'Attenzione',desc:'Uguale, diverso e intruso',ids:['same','odd']},
+  {id:'attenzione',icon:'👀',title:'Attenzione',desc:'Trova la figura uguale',ids:['same']},
   {id:'associazioni',icon:'🧩',title:'Associazioni',desc:'Abbina figure e parole',ids:['match']},
-  {id:'memoria',icon:'🧠',title:'Memoria',desc:'Trova le coppie',ids:['memory']}
+  {id:'memoria',icon:'🧠',title:'Ricorda',desc:'Trova le coppie',ids:['memory']},
+  {id:'pesca',icon:'🎣',title:'Pesca',desc:'Segui la lenza',ids:['pesca']}
 ];
 let topic=null;
 // EDIZIONE FLIP: navigazione visuale indipendente dalla versione PC.
@@ -273,7 +274,7 @@ const flipVisual={
   numeri:'assets/diegoland/menu-canonico-v2/numeri.png',
   unisci:'assets/diegoland/menu-canonico-v2/unisci.png',
   same:'assets/diegoland/menu-canonico-v2/same.png',
-  odd:'assets/diegoland/menu-canonico-v2/odd.png',
+  pesca:'assets/diegoland/menu-canonico-v2/pesce-luna-01.png',
   habitat1:'assets/diegoland/menu-canonico-v2/habitat1.png',
   habitat2:'assets/diegoland/menu-canonico-v2/colori.png',
   colori:'assets/diegoland/menu-canonico-v2/colori.png',
@@ -292,7 +293,7 @@ function home(){
   const visibleGames=games.filter(function(g){return g.id!=='habitat2'});
   const shortNames={pregrafismo:'Segni',scrivi:'Lettere e numeri',parole:'Parole',scacchi:'Scacchi',
     match:'Abbina',count:'Conta',unisci:'Unisci',numeri:'Bolle',same:'Uguale',
-    memory:'Memoria',odd:'Diverso',habitat1:'Animali',colori:'Colori',acqua:'Acqua'};
+    memory:'Ricorda',pesca:'Pesca',habitat1:'Animali',colori:'Colori',acqua:'Acqua'};
   const cards=visibleGames.map(function(g){
     var picture=flipVisual[g.id]||flipVisual.attenzione;
     return '<button type="button" class="diego-menu-card flip-'+g.id+'" data-game="'+g.id+
@@ -321,8 +322,8 @@ function openTopic(id){
   main.querySelectorAll('button[data-game]').forEach(function(b){b.onclick=function(){start(b.dataset.game)}});
 }
 
-function start(id){if(id==='diego'){location.href='pregrafismo.html?raccolta=diego';return;}if(id==='count'){location.href='conta-flip-v4.html';return;}if(id==='scrivi'){location.href='pregrafismo.html?raccolta=scrivi';return}if(id==='pregrafismo'){location.href='pregrafismo.html';return}if(id==='parole'){location.href='parole.html';return}if(id==='scacchi'){location.href='scacchi-stelle.html';return}if(id==='acqua'){location.href='acqua.html?game=splash';return}if(id==='numeri'){location.href='trova-il-numero.html';return}if(id==='unisci'){location.href='unisci-quantita.html';return}current=id;stars=0;if(id==='colori'){coloriSolved=0;coloriDeck=[];coloriStage=0}if(id==='memory'){memoryRounds=0}statusEl.textContent=games.find(g=>g.id===id).title;if(id==='habitat1'||id==='habitat2'){habitatDeck=[];habitatCorrect=0}render()}
-function render(){roundToken++;if(current==='match')renderMatch();if(current==='same')renderSame();if(current==='memory')renderMemory();if(current==='odd')renderOdd();if(current==='habitat1'||current==='habitat2')renderHabitat();if(current==='colori')renderColori()}
+function start(id){if(id==='pesca'||id==='odd'){location.href='pesca.html';return;}if(id==='diego'){location.href='pregrafismo.html?raccolta=diego';return;}if(id==='count'){location.href='conta-flip-v4.html';return;}if(id==='scrivi'){location.href='pregrafismo.html?raccolta=scrivi';return}if(id==='pregrafismo'){location.href='pregrafismo.html';return}if(id==='parole'){location.href='parole.html';return}if(id==='scacchi'){location.href='scacchi-stelle.html';return}if(id==='acqua'){location.href='acqua.html?game=splash';return}if(id==='numeri'){location.href='trova-il-numero.html';return}if(id==='unisci'){location.href='unisci-quantita.html';return}current=id;stars=0;if(id==='colori'){coloriSolved=0;coloriDeck=[];coloriStage=0}if(id==='memory'){memoryRounds=0}statusEl.textContent=games.find(g=>g.id===id).title;if(id==='habitat1'||id==='habitat2'){habitatDeck=[];habitatCorrect=0}render()}
+function render(){roundToken++;if(current==='match')renderMatch();if(current==='same')renderSame();if(current==='memory')renderMemory();if(current==='habitat1'||current==='habitat2')renderHabitat();if(current==='colori')renderColori()}
 
 function layoutLesson(){
  if(current!=='match'&&current!=='same')return;
@@ -401,12 +402,11 @@ function renderSequence(){
   const q=seqs[Math.floor(Math.random()*seqs.length)];shell('Sequenze','Quale figura viene dopo?',`<div style="width:100%"><div class="sequence">${q.s.join(' ')} <span class="blank">?</span></div><div style="height:36px"></div><div class="answers">${shuffle(q.opts).map(x=>`<button class="answer" data-a="${x}">${x}</button>`).join('')}</div></div>`);
   let answered=false;document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{if(answered)return;if(b.dataset.a===q.a){answered=true;point();later(renderSequence,750)}else{b.style.borderColor='var(--bad)';say('Guarda il ritmo')}})
 }
-// Memory e Diverso condividono le stesse illustrazioni approvate di Uguale.
+// Ricorda condivide le stesse illustrazioni approvate di Uguale.
 const canonicalAnimals=sameItems.filter(x=>x.kind==='animal');
-const canonicalObjects=sameItems.filter(x=>x.kind==='object');
 function canonicalArt(item){return sameArt(item).replace('same-art','canonical-card-art')}
 function layoutCanonicalCards(){
- if(current!=='memory'&&current!=='odd')return;
+ if(current!=='memory')return;
  var wrap=main.querySelector('.canonical-wide');if(!wrap)return;
  var stage=wrap.querySelector('.stage'),board=wrap.querySelector('.canonical-cards'),next=wrap.querySelector('#nextBtn'),cards=board.querySelectorAll('button'),m=main.getBoundingClientRect(),cs=getComputedStyle(main);
  var W=Math.floor(Math.min(main.clientWidth,innerWidth-m.left)-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)),H=Math.floor(Math.min(main.clientHeight,innerHeight-m.top)-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0));
@@ -426,7 +426,7 @@ let memoryRounds=0;
 function renderMemory(){
   const pairsNow=Math.min(4,2+Math.floor(memoryRounds/2));
   const vals=shuffle(canonicalAnimals).slice(0,pairsNow);const deck=shuffle([...vals,...vals]);let open=[],lock=false,done=0;
-  shell('MEMORIA','','<div class="memgrid canonical-cards">'+deck.map((v,i)=>'<button type="button" class="mem closed" data-v="'+v.file+'" data-i="'+i+'" aria-label="Carta coperta">'+canonicalArt(v)+'</button>').join('')+'</div>');prepareCanonicalCards();
+  shell('RICORDA','','<div class="memgrid canonical-cards">'+deck.map((v,i)=>'<button type="button" class="mem closed" data-v="'+v.file+'" data-i="'+i+'" aria-label="Carta coperta">'+canonicalArt(v)+'</button>').join('')+'</div>');prepareCanonicalCards();
   document.querySelectorAll('.mem').forEach(b=>b.onclick=()=>{if(lock||!b.classList.contains('closed'))return;b.classList.remove('closed');b.setAttribute('aria-label',canonicalAnimals.find(x=>x.file===b.dataset.v).name);open.push(b);if(open.length===2){lock=true;if(open[0].dataset.v===open[1].dataset.v){later(()=>{open.forEach(x=>x.classList.add('done'));open=[];lock=false;done++;point();if(done===pairsNow){roundSolved();memoryRounds++;later(renderMemory,800)}},350)}else{later(()=>{open.forEach(x=>{x.classList.add('closed');x.setAttribute('aria-label','Carta coperta')});open=[];lock=false},650)}}})
 }
 function layoutHabitat(){
@@ -543,19 +543,12 @@ function renderColori(){
  });
 }
 
-function renderOdd(){
-  // Tre soggetti della stessa categoria, un solo intruso: animali/oggetti.
-  const invert=Math.random()<.25,group=invert?canonicalObjects:canonicalAnimals.filter(x=>x.name!=='conchiglia'),outside=invert?canonicalAnimals.filter(x=>x.name!=='conchiglia'):canonicalObjects;
-  const target=shuffle(outside)[0],q={items:shuffle(group).slice(0,3).concat(target),answer:target.file};
-  shell('DIVERSO','','<div class="sortarea canonical-cards">'+shuffle(q.items).map(x=>'<button type="button" class="sortitem" data-v="'+x.file+'" aria-label="'+x.name+'">'+canonicalArt(x)+'</button>').join('')+'</div>');prepareCanonicalCards();
-  let answered=false;document.querySelectorAll('.sortitem').forEach(b=>b.onclick=()=>{if(answered)return;if(b.dataset.v===q.answer){answered=true;b.classList.add('good');point();later(renderOdd,900)}else{b.classList.add('bad');say('Prova ancora');later(()=>b.classList.remove('bad'),550)}})
-}
 document.getElementById('testBtn').onclick=()=>{location.href='test-lim.html'};
 document.getElementById('homeBtn').onclick=home;
 document.getElementById('fullBtn').onclick=()=>{if(!DiegoRuntime.fullscreen())say('Schermo intero: usa il menu del browser')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current)home()});
 const startupGame=new URLSearchParams(location.search).get('game');
-if(games.some(g=>g.id===startupGame))start(startupGame);else {const requestedTopic=new URLSearchParams(location.search).get('topic');if(topics.some(t=>t.id===requestedTopic))openTopic(requestedTopic);else home()}
+if(startupGame==='odd'||games.some(g=>g.id===startupGame))start(startupGame);else {const requestedTopic=new URLSearchParams(location.search).get('topic');if(topics.some(t=>t.id===requestedTopic))openTopic(requestedTopic);else home()}
 </script>
 </body>
 </html>

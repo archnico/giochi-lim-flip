@@ -50,7 +50,7 @@ def main():
                       ('scacchi-percorso', [python, str(LAB / 'play.py'), '--engine', args.engine, '--game', 'scacchi', '--rounds', '.54', '--out', str(out / 'scacchi')]),
                       ('sessione-lunga', [python, str(LAB / 'play.py'), '--engine', args.engine, '--game', 'sessione', '--out', str(out / 'sessione')])]
             if 'modern' in args.engine.split(','):
-                steps.append(('menu-telefono', [python, str(LAB / 'play.py'), '--engine', 'modern', '--game', 'menu',
+                steps.append(('menu-telefono', [python, str(LAB / 'play.py'), '--engine', 'modern', '--game', 'menu,pesca',
                                                 '--viewport', 'telefono-vert,telefono-orizz', '--out', str(out / 'telefono')]))
         if suite in ('tutte', 'storica') and 'modern' in args.engine.split(','):
             steps += [(test.stem, [python, str(test)] + (['ci'] if test.stem.startswith('spaziatura') else []))

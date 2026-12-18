@@ -14,7 +14,7 @@ from common import Browser, ROOT, engine_binary, site_module
 
 PAGES = ('index.html', 'index.html?game=match', 'index.html?game=habitat2', 'index.html?game=memory',
          'conta-flip-v4.html', 'pregrafismo.html', 'scacchi-stelle.html', 'parole.html',
-         'trova-il-numero.html', 'unisci-quantita.html', 'acqua.html', 'docs/bestiario.html')
+         'trova-il-numero.html', 'unisci-quantita.html', 'acqua.html', 'pesca.html', 'docs/bestiario.html')
 
 
 def copy(source, target):

@@ -83,17 +83,9 @@ def play_same(b, t, rounds):
     return positions, 3
 
 
-def play_odd(b, t, rounds):
-    b.go(t.url("index.html?game=odd"))
-    answer = ("(function(){var animals=canonicalAnimals.map(function(x){return x.file}),items=Array.prototype.slice.call(document.querySelectorAll('.sortitem'));"
-              "var a=items.filter(function(e){return animals.indexOf(e.dataset.v)>=0});return a.length===1?a[0]:items.filter(function(e){return animals.indexOf(e.dataset.v)<0})[0]})()")
-    positions = []
-    lesson(b, rounds, answer, None, "!!document.querySelector('.sortitem.good')", positions, ".sortitem")
-    return positions, 4
-
-
 def play_memory(b, t, rounds):
     b.go(t.url("index.html?game=memory"))
+    check(b.js("document.getElementById('status').textContent") == "Ricorda", "ricorda: la barra non mostra il nome del gioco")
     sizes = []
     for i in range(rounds):
         check(b.wait("document.querySelector('.mem.closed') && !document.querySelector('.mem.done')", 6), "mazzo %d assente" % i)
@@ -105,7 +97,7 @@ def play_memory(b, t, rounds):
                 tap(b, "document.querySelectorAll('.mem')[%d]" % index)
             check(b.wait("document.querySelectorAll('.mem.done').length>=2 || !document.querySelector('.mem.done')", 3), "coppia non riconosciuta")
             b.settle(380)
-    check(sizes == [min(4, 2 + i // 2) for i in range(rounds)], "progressione Memoria inattesa: %s" % sizes)
+    check(sizes == [min(4, 2 + i // 2) for i in range(rounds)], "progressione Ricorda inattesa: %s" % sizes)
 
 
 def play_habitat(b, t, rounds):
@@ -305,23 +297,36 @@ def play_nome(b, t, rounds):
     play_pregrafismo(b, t, rounds, "?raccolta=diego", 1)
 
 
+def acqua_senza_pesca(b, where):
+    """La pesca ha un gioco suo: in Acqua non restano ne' pulsante ne' parole ne' identificatori."""
+    found = b.js(r"""(function(){var re=/pesca|lenza|fish/i,hits=[],t=document.body.innerText;
+      if(re.test(t))hits.push('testo: '+t.match(re)[0]);
+      Array.prototype.forEach.call(document.querySelectorAll('[aria-label],[title],[alt],[id]'),function(e){
+        ['aria-label','title','alt','id'].forEach(function(a){var v=e.getAttribute(a);if(v&&re.test(v))hits.push(a+': '+v)})});
+      return hits})()""")
+    check(not found, "acqua (%s): la pesca e' ancora presente %s" % (where, found))
+
+
+def nomi_visibili(b, where):
+    """Testo che si vede, etichette accessibili, titoli e testi alternativi: nessun nome vecchio."""
+    found = b.js(r"""(function(){var re=/\b(memoria|diverso)\b/i,hits=[],t=document.body.innerText;
+      if(re.test(t))hits.push('testo: '+t.match(re)[0]);
+      if(re.test(document.title))hits.push('titolo: '+document.title);
+      Array.prototype.forEach.call(document.querySelectorAll('[aria-label],[title],[alt]'),function(e){
+        ['aria-label','title','alt'].forEach(function(a){var v=e.getAttribute(a);if(v&&re.test(v))hits.push(a+': '+v)})});
+      return hits})()""")
+    check(not found, "%s: nome vecchio visibile %s" % (where, found))
+
+
 def play_acqua(b, t, rounds):
     b.go(t.url("acqua.html"))
+    acqua_senza_pesca(b, "acqua.html")
     w, h = b.js("[innerWidth,innerHeight]")
     for i in range(rounds):
         b.tap(w * (.2 + .6 * ((i * 37) % 100) / 100), h * (.3 + .4 * ((i * 53) % 100) / 100))
     check(b.js("waves.length<=22 && droplets.length<=56"), "acqua: effetti senza limite")
     check(b.wait("seaFrame===0", 4), "acqua: l'animazione non si ferma a mare calmo")
-    tap(b, q("#fishBtn"))
-    for attempt in range(2):
-        check(b.wait("splashExtra.state().phase==='trace'", 6), "pesca: non riparte")
-        rect = b.js("(function(){var r=document.getElementById('sea').getBoundingClientRect();return [r.left,r.top]})()")
-        points = b.js("(function(){var a=[];for(var i=0;i<=40;i++){var p=splashExtra.point(i/40);a.push([p.x,p.y])}return a})()")
-        b.touch("touchStart", points[0][0] + rect[0], points[0][1] + rect[1])
-        for x, y in points[1:]:
-            b.touch("touchMove", x + rect[0], y + rect[1])
-        b.touch("touchEnd")
-        check(b.wait("splashExtra.state().catches===%d" % (attempt + 1), 3), "pesca: la linea seguita non fa abboccare (%s)" % b.js("JSON.stringify(splashExtra.state())"))
+    check(b.js("!document.getElementById('fishBtn') && splashExtra.state().mode==='water'"), "acqua: pesca ancora presente")
     b.go(t.url("acqua.html?game=pool"))
     # Tizen: pointer first, the finger then arrives as touch and a stale pointerup follows: keep filling
     b.js("(function(){var el=document.getElementById('tapwater'),o={bubbles:true,cancelable:true,pointerId:7,pointerType:'touch',button:0};"
@@ -339,10 +344,49 @@ def play_acqua(b, t, rounds):
     check(b.wait("!!document.querySelector('.diego-premio-oggetto')", 3), "piscina: nessun premio")
 
 
+def play_pesca(b, t, rounds):
+    b.go(t.url("pesca.html"))
+    check(b.wait("splashExtra.state().mode==='fish' && frameId===0", 5), "pesca: non apre direttamente la lenza o il canvas non si ferma")
+    check(b.js("!document.getElementById('fishBtn')"), "pesca: commutatore acqua ancora presente")
+    catches=[]
+    for attempt in range(min(rounds,4)):
+        check(b.wait("splashExtra.state().phase==='trace'", 6), "pesca: non riparte")
+        rect = b.js("(function(){var r=document.getElementById('sea').getBoundingClientRect();return [r.left,r.top]})()")
+        points = b.js("(function(){var a=[];for(var i=0;i<=40;i++){var p=splashExtra.point(i/40);a.push([p.x,p.y])}return a})()")
+        b.touch("touchStart", points[0][0] + rect[0], points[0][1] + rect[1])
+        for x, y in points[1:]:
+            b.touch("touchMove", x + rect[0], y + rect[1])
+        b.touch("touchEnd")
+        check(b.wait("splashExtra.state().catches===%d" % (attempt + 1), 3), "pesca: la linea seguita non fa abboccare (%s)" % b.js("JSON.stringify(splashExtra.state())"))
+        catches.append(b.js("splashExtra.state().catchName"))
+    check(all(a and c and a!=c for a,c in zip(catches,catches[1:])), "pesca: premio ripetuto o mancante")
+    tap(b, q("#next"))
+    check(b.wait("splashExtra.state().phase==='trace' && splashExtra.state().progress===0 && frameId===0", 4), "pesca: avanti non ripristina la lenza")
+    tap(b, q("#home"))
+    check(b.wait("!!document.querySelector('[data-game=pesca]') && !document.querySelector('[data-game=odd]')", 5), "pesca: menu non aggiornato")
+    b.go(t.url("index.html?game=odd"))
+    check(b.wait("location.pathname.endsWith('/pesca.html') && splashExtra.state().mode==='fish'", 5), "pesca: vecchio link Diverso non reindirizzato")
+
+
+# Le quindici tessere della home, nell'ordine in cui compaiono.
+ETICHETTE = ["Segni", "Diego", "Lettere e numeri", "Parole", "Scacchi", "Abbina", "Conta", "Unisci", "Bolle", "Uguale",
+             "Ricorda", "Pesca", "Animali", "Colori", "Acqua"]
+
+
 def play_menu(b, t, rounds):
     b.go(t.url("index.html"))
     ids = b.js("Array.prototype.map.call(document.querySelectorAll('.diego-menu-card'),function(e){return e.dataset.game})")
-    check(len(ids) == 15, "menu: %d tessere" % len(ids))
+    check(len(ids) == 15 and "pesca" in ids and "odd" not in ids, "menu: attesi 15 esercizi, Pesca al posto di Diverso")
+    labels = b.js("Array.prototype.map.call(document.querySelectorAll('.diego-menu-card h2'),function(e){return e.textContent})")
+    check(labels == ETICHETTE, "menu: etichette o ordine inattesi %s" % labels)
+    check(labels.index("Pesca") == 11 and ids[10] == "memory", "menu: Pesca non occupa il posto che era di Diverso")
+    pesca = b.js("(function(){var s=document.querySelector('.diego-menu-card[data-game=pesca] img').getAttribute('src');"
+                 "return [s,Array.prototype.filter.call(document.querySelectorAll('.diego-menu-card img'),function(i){return i.getAttribute('src')===s}).length,"
+                 "DiegoBestiario.cards().some(function(c){return s.slice(-(c.file.length+5))==='/'+c.file+'.png'})]})()")
+    check(pesca[0].endswith("/pesce-luna-01.png") and pesca[1] == 1 and pesca[2], "menu: l'illustrazione di Pesca non e' canonica o e' condivisa %s" % pesca)
+    check(b.js("document.querySelector('.diego-menu-card[data-game=memory] img').getAttribute('src').slice(-11)==='/memory.png'"), "menu: Ricorda ha cambiato illustrazione")
+    check(not b.js(r"/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(document.body.innerText)"), "menu: emoji visibile")
+    nomi_visibili(b, "index.html")
     for game in ids:
         check(b.wait("!!document.querySelector('.diego-menu-card')", 5), "menu non tornato prima di " + game)
         card = q('.diego-menu-card[data-game="%s"]' % game)
@@ -353,6 +397,25 @@ def play_menu(b, t, rounds):
         tap(b, q("[data-diego-nav=home]"))
         check(b.wait("!!document.querySelector('.diego-menu-card')", 8), "HOME da %s non torna al menu" % game)
         b.settle(100)
+
+
+def play_nomi(b, t, rounds):
+    """Ricorda e Pesca hanno preso il posto di Memoria e Diverso: nessuna schermata usa piu' i nomi vecchi."""
+    b.go(t.url("index.html"))
+    topics = b.js("topics.map(function(x){return x.id})")
+    check("memoria" in topics and "pesca" in topics, "argomenti: attesi Ricorda (id memoria) e Pesca %s" % topics)
+    pages = ["pesca.html", "acqua.html", "acqua.html?game=splash", "acqua.html?game=pool"]
+    pages += ["index.html?topic=" + x for x in topics] + ["index.html?game=" + g for g in ("match", "same", "memory", "habitat1", "colori")]
+    for page in pages:
+        b.go(t.url(page))
+        nomi_visibili(b, page)
+        if page.startswith("acqua"):
+            acqua_senza_pesca(b, page)
+    b.go(t.url("index.html?topic=memoria"))
+    check(b.js("document.querySelector('h1').textContent") == "Ricorda", "argomento Ricorda: titolo inatteso")
+    b.go(t.url("index.html?game=odd"))
+    check(b.wait("location.pathname.endsWith('/pesca.html')", 5), "il vecchio indirizzo di Diverso non porta a Pesca")
+    nomi_visibili(b, "index.html?game=odd")
 
 
 def play_casualita(b, t, rounds):
@@ -390,7 +453,7 @@ def play_sessione(b, t, rounds):
 
     found = {}
     for name, page, deal in (("uguale", "index.html?game=same", "renderSame()"), ("abbina", "index.html?game=match", "renderMatch()"),
-                             ("memoria", "index.html?game=memory", "renderMemory()"), ("animali", "index.html?game=habitat2", "renderHabitat()"),
+                             ("ricorda", "index.html?game=memory", "renderMemory()"), ("animali", "index.html?game=habitat2", "renderHabitat()"),
                              ("conta", "conta-flip-v4.html", "document.getElementById('next').click()"), ("bolle", "trova-il-numero.html", "draw()"),
                              ("unisci", "unisci-quantita.html", "document.getElementById('again').click()"),
                              ("scacchi", "scacchi-stelle.html", "reset()"), ("segni", "pregrafismo.html", "PregrafismoTest.openAt(Math.floor(Math.random()*60))")):
@@ -410,8 +473,8 @@ def play_sessione(b, t, rounds):
 
 
 GAMES = collections.OrderedDict([("casualita", (play_casualita, 1)), ("sessione", (play_sessione, 300)),
-    ("menu", (play_menu, 1)), ("abbina", (play_match, 24)), ("uguale", (play_same, 30)), ("diverso", (play_odd, 30)),
-    ("memoria", (play_memory, 7)), ("animali", (play_habitat, 12)), ("colori", (play_colori, 18)), ("conta", (play_count, 36)),
+    ("menu", (play_menu, 1)), ("nomi", (play_nomi, 1)), ("abbina", (play_match, 24)), ("uguale", (play_same, 30)), ("pesca", (play_pesca, 4)),
+    ("ricorda", (play_memory, 7)), ("animali", (play_habitat, 12)), ("colori", (play_colori, 18)), ("conta", (play_count, 36)),
     ("parole", (play_parole, 10)), ("scacchi", (play_scacchi, 66)), ("bolle", (play_bolle, 10)), ("unisci", (play_unisci, 8)),
     ("segni", (play_pregrafismo, 96)), ("lettere", (play_scrivi, 36)), ("nome", (play_nome, 1)), ("acqua", (play_acqua, 40)),
 ])

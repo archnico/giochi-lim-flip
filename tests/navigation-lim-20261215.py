@@ -33,7 +33,7 @@ try:
     session=wd('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':_co}}})['sessionId']
     for w,h in [(1920,1080),(1280,720),(960,540),(873,393)]:
         cmd('POST','/goog/cdp/execute',{'cmd':'Emulation.setDeviceMetricsOverride','params':{'width':w,'height':h,'deviceScaleFactor':1,'mobile':False}})
-        for page in ['index.html','parole.html','pregrafismo.html','acqua.html','scacchi-stelle.html','unisci-quantita.html','trova-il-numero.html','colori-animali.html','conta-flip-v4.html']:
+        for page in ['index.html','parole.html','pregrafismo.html','acqua.html','pesca.html','scacchi-stelle.html','unisci-quantita.html','trova-il-numero.html','conta-flip-v4.html']:
             visit(root/page)
             r=js("""return Array.from(document.querySelectorAll('header button,header a,.top .toolbar button,.top a.back,#head #home,#head #full')).filter(e=>{var b=e.getBoundingClientRect();return b.width>0&&b.height>0&&getComputedStyle(e).visibility!=='hidden'}).map(e=>{var b=e.getBoundingClientRect();return [e.id||e.className,Math.round(b.width),Math.round(b.height),Math.round(b.left),Math.round(b.right),Math.round(b.bottom)]})""")
             if h>=500:
